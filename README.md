@@ -106,16 +106,14 @@ Les espacements sont ceux de Tailwind (pas de 4 px), communs aux deux styles. Un
 ## Démonstration
 
 ```bash
-npm install
-npm run demo
-python3 -m http.server 8765
+./demo.sh
 ```
 
-Puis ouvrir `http://localhost:8765/demo-dist/atelier.html` (ajouter `?theme=dark` ou `?layout=page`) et `http://localhost:8765/demo-dist/organic.html`. La même galerie s'affiche dans les deux styles : c'est la preuve que les composants ne supposent rien du style.
+Le script charge Node par nvm si le terminal ne le connaît pas, installe les dépendances au premier lancement, construit la page, la sert en local et l'ouvre dans le navigateur (Ctrl+C pour arrêter). Variantes : `./demo.sh organic`, `./demo.sh dark`, `./demo.sh page`.
 
-```bash
-npm run typecheck
-```
+La même galerie s'affiche dans les deux styles : c'est la preuve que les composants ne supposent rien du style.
+
+Vérifier les types : `npm run typecheck`.
 
 ## Polices
 
