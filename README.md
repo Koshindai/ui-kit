@@ -69,6 +69,7 @@ import { cn } from 'ui-kit/lib/cn'
 - Densité, en variables : `h-(--control-height)`, `h-(--field-height)`.
 - Mode sombre : `dark:` (suit `data-theme="dark"`). À éviter dans les composants : les jetons basculent seuls.
 - Lien d'évitement : `skip-link` (déjà posé par `AppShell` et `PageShell`).
+- Mouvement : `transition-control` (transitions courtes des contrôles), `pressable` (léger enfoncement à l'appui), `select-chevron`, `dialog-motion`. Avec « réduire les animations » sur l'ordinateur, plus d'échelle ni de déplacement : seuls de courts fondus restent.
 
 ## Le contrat
 
@@ -80,7 +81,8 @@ import { cn } from 'ui-kit/lib/cn'
 | Forme | `radius-inner`, `radius-control`, `radius-surface`, `radius-overlay`, `radius-pill`, `card-border` |
 | Densité | `control-height`, `field-height`, `control-weight`, `body-size`, `body-leading` |
 | Ombres | `shadow-sm`, `shadow-md`, `shadow-lg`, `shadow-lift` |
-| Coque Atelier | `appbar-height`, `rail-width`, `inspector-width`, `statusbar-height` |
+| Gabarits | `appbar-height`, `rail-width`, `inspector-width`, `statusbar-height` |
+| Mouvement (défauts dans `base.css`) | `duration-fast` (120 ms), `duration-base` (180 ms), `ease-standard`, `press-scale`, `enter-scale`, `enter-offset` |
 
 Les espacements sont ceux de Tailwind (pas de 4 px), communs aux deux styles. Un jeton propre à une app (`measure` pour les cotes de nestwright et Benchwright) reste dans cette app.
 
@@ -94,7 +96,7 @@ Les espacements sont ceux de Tailwind (pas de 4 px), communs aux deux styles. Un
 | `ui/input`, `ui/select` | `Input`, `Select` | `Select` natif. |
 | `ui/pill` | `Pill`, `pillVariants` | tons `neutral`, `brand`, `success`, `caution`, `warning`, `destructive` (Badge chez shadcn). |
 | `ui/kbd` | `Kbd` | |
-| `ui/card` | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`, `Panel` | filet `card-border`, absent en Organic. |
+| `ui/card` | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`, `Panel` | filet `card-border` et ombre `shadow-sm` donnés par le style ; `interactive` pour une carte cliquable (levée au survol, appui). |
 | `ui/table` | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`, `DataTable` | chiffres tabulaires, colonnes `numeric` à droite. |
 | `ui/dialog` | `Dialog` | sur `<dialog>` natif : focus, Échap et fond inerte gérés par le navigateur. |
 | `ui/icon` | `Icon`, `iconNames` | icônes de nestwright ; sinon Lucide au trait 1,7. |

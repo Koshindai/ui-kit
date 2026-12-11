@@ -60,11 +60,14 @@
   --radius-overlay: 14px;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 1px 2px light-dark(rgba(31, 38, 35, 0.06), rgba(0, 0, 0, 0.3));
-  --shadow-md: 0 1px 2px light-dark(rgba(31, 38, 35, 0.06), rgba(0, 0, 0, 0.3)),
-    0 8px 24px light-dark(rgba(31, 38, 35, 0.08), rgba(0, 0, 0, 0.35));
-  --shadow-lg: 0 12px 32px light-dark(rgba(31, 38, 35, 0.16), rgba(0, 0, 0, 0.45));
-  --shadow-lift: 0 24px 64px light-dark(rgba(31, 38, 35, 0.28), rgba(0, 0, 0, 0.5));
+  /* Ombres : discrètes en clair (filet + ombre courte, comme nestwright), plus denses en
+     sombre, où une ombre claire ne se voit pas. lift = celle de la palette de nestwright. */
+  --shadow-sm: 0 1px 2px light-dark(rgba(31, 38, 35, 0.07), rgba(0, 0, 0, 0.4));
+  --shadow-md: 0 1px 2px light-dark(rgba(31, 38, 35, 0.06), rgba(0, 0, 0, 0.35)),
+    0 6px 18px light-dark(rgba(31, 38, 35, 0.1), rgba(0, 0, 0, 0.45));
+  --shadow-lg: 0 2px 4px light-dark(rgba(31, 38, 35, 0.05), rgba(0, 0, 0, 0.35)),
+    0 12px 32px light-dark(rgba(31, 38, 35, 0.16), rgba(0, 0, 0, 0.55));
+  --shadow-lift: 0 24px 64px light-dark(rgba(31, 38, 35, 0.28), rgba(0, 0, 0, 0.6));
 }
 
 :root {
@@ -73,16 +76,25 @@
   --foreground: light-dark(#1f2623, #e3ebe8);
   --card: light-dark(#ffffff, #1a2120);
   --card-foreground: var(--foreground);
-  --popover: var(--card);
+  /* Sombre : un cran au-dessus de card, pour que le dialogue se détache du fond voilé. */
+  --popover: light-dark(#ffffff, #1f2726); /* foreground 15,4 / 12,6:1 ; muted-fg 6,3 / 6,1:1 */
   --popover-foreground: var(--foreground);
   --muted: light-dark(#efebe2, #232c2b);
   --muted-foreground: light-dark(#5b625e, #98a7a2);
   --secondary: var(--muted);
   --secondary-foreground: var(--foreground);
-  --accent: light-dark(#f3f2ed, #232c2b); /* survol, PAS la couleur de l'app */
+  /* Survol, PAS la couleur de l'app. Plus foncé que muted pour se voir sur la page, la carte
+     et un bouton secondary : clair 1,29:1 sur card, 1,15 sur page, 1,09 sur muted ;
+     sombre 1,29 sur card, 1,43 sur page, 1,13 sur muted.
+     Texte dessus : foreground 11,95 / 10,46:1, muted-fg 4,84 / 5,06:1, primary 4,68 / 5,93:1. */
+  --accent: light-dark(#e7e2d6, #2a3533);
   --accent-foreground: var(--foreground);
-  --border: light-dark(#e2dccf, #2e3937);
-  --input: var(--border);
+  /* Filet : clair = --line de nestwright ; sombre un peu renforcé (1,51:1 sur card, 1,67 sur page,
+     contre 1,38 / 1,52 avant) pour que cartes et séparateurs tiennent sur le fond sombre. */
+  --border: light-dark(#e2dccf, #33403d);
+  /* Bord des champs : 3:1 au moins (contrôle) — clair 3,59 sur card, 3,18 sur page, 3,02 sur muted ;
+     sombre 3,45 sur card, 3,21 sur popover, 3,81 sur page. */
+  --input: light-dark(#8a877e, #687672);
 
   /* Couleur de l'app : vert de nestwright par défaut, redéfinie par chaque app. */
   --primary: light-dark(#2e6e52, #5cc49a);

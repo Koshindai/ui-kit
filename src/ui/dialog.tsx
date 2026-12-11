@@ -14,7 +14,8 @@ export interface DialogProps {
 }
 
 /* Sur <dialog> natif : piège du focus, Échap, fond inerte et retour du focus fournis par
-   le navigateur. Clic sur le voile : ferme. */
+   le navigateur. Clic sur le voile : ferme. Ouverture et fermeture animées en CSS
+   (`dialog-motion`, base.css), réduites à un fondu si l'utilisateur limite les animations. */
 export function Dialog({ open, onOpenChange, title, description, footer, children, className }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
@@ -37,7 +38,7 @@ export function Dialog({ open, onOpenChange, title, description, footer, childre
         if (e.target === e.currentTarget) onOpenChange(false)
       }}
       className={cn(
-        'm-auto mt-[72px] w-[440px] max-w-[calc(100%-24px)] overflow-hidden rounded-overlay border border-(--card-border) bg-popover p-0 text-popover-foreground shadow-lift backdrop:bg-scrim',
+        'm-auto mt-[72px] w-[440px] max-w-[calc(100%-24px)] overflow-hidden rounded-overlay border border-(--card-border) bg-popover p-0 text-popover-foreground shadow-lift dialog-motion',
         className
       )}
     >

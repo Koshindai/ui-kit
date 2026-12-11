@@ -10,7 +10,18 @@ export function Table({ className, ...props }: HTMLAttributes<HTMLTableElement>)
   )
 }
 export const TableHeader = (p: HTMLAttributes<HTMLTableSectionElement>) => <thead {...p} />
-export const TableBody = (p: HTMLAttributes<HTMLTableSectionElement>) => <tbody {...p} />
+/* Survol discret des lignes du corps (pas de l'en-tête). */
+export function TableBody({ className, ...props }: HTMLAttributes<HTMLTableSectionElement>) {
+  return (
+    <tbody
+      className={cn(
+        '[&>tr]:transition-colors [&>tr]:duration-(--duration-fast) [&>tr]:ease-(--ease-standard) [&>tr:hover]:bg-[color-mix(in_oklab,var(--accent)_70%,transparent)]',
+        className
+      )}
+      {...props}
+    />
+  )
+}
 export function TableRow({ className, ...props }: HTMLAttributes<HTMLTableRowElement>) {
   return <tr className={cn('border-b border-border', className)} {...props} />
 }

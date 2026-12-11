@@ -89,3 +89,82 @@
   color: var(--background);
   &:focus { top: 8px; }
 }
+
+/* Mouvement : durées, courbe et amplitudes communes aux composants. Valeurs par défaut du
+   contrat ; un style peut les redéfinir dans son :root (il passe devant cette couche). */
+@layer base {
+  :where(:root) {
+    --duration-fast: 120ms;   /* survol, appui, couleurs */
+    --duration-base: 180ms;   /* entrées et sorties (modale, indicateur du segmenté) */
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --press-scale: 0.97;      /* bouton enfoncé */
+    --enter-scale: 0.96;      /* modale : départ de l'apparition */
+    --enter-offset: 8px;      /* modale : décalage vertical de départ */
+  }
+}
+
+/* Transition des contrôles : couleurs, bord, ombre, échelle. */
+@utility transition-control {
+  transition-property: color, background-color, border-color, outline-color, box-shadow, opacity, scale, translate,
+    --chevron;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-standard);
+}
+
+/* Appui : léger enfoncement, sauf contrôle désactivé. */
+@utility pressable {
+  &:active:not(:disabled, [aria-disabled='true']) { scale: var(--press-scale); }
+}
+
+/* Flèche des <select> : un chevron au trait dessiné en dégradés, couleur `--chevron`
+   (muted-foreground, foreground au survol). Aucune couleur en dur. */
+@property --chevron { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@utility select-chevron {
+  --chevron: var(--muted-foreground);
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent calc(50% - 0.8px), var(--chevron) calc(50% - 0.8px), var(--chevron) calc(50% + 0.8px), transparent calc(50% + 0.8px)),
+    linear-gradient(135deg, transparent calc(50% - 0.8px), var(--chevron) calc(50% - 0.8px), var(--chevron) calc(50% + 0.8px), transparent calc(50% + 0.8px));
+  background-size: 5px 5px, 5px 5px;
+  background-position: calc(100% - 17px) 55%, calc(100% - 12.5px) 55%;
+  background-repeat: no-repeat;
+  &:hover:not(:disabled) { --chevron: var(--foreground); }
+}
+
+/* Modale native : fondu, légère montée et mise à l'échelle du panneau, fondu du voile, à
+   l'ouverture comme à la fermeture (@starting-style + transition-behavior: allow-discrete).
+   Sans prise en charge, elle s'ouvre simplement d'un coup. */
+@utility dialog-motion {
+  opacity: 0;
+  scale: var(--enter-scale);
+  translate: 0 var(--enter-offset);
+  transition-property: opacity, scale, translate, overlay, display;
+  transition-duration: var(--duration-base);
+  transition-timing-function: var(--ease-standard);
+  transition-behavior: allow-discrete;
+  &[open] { opacity: 1; scale: 1; translate: 0 0; }
+  @starting-style {
+    &[open] { opacity: 0; scale: var(--enter-scale); translate: 0 var(--enter-offset); }
+  }
+  &::backdrop {
+    background-color: transparent;
+    transition-property: background-color, overlay, display;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-standard);
+    transition-behavior: allow-discrete;
+  }
+  &[open]::backdrop { background-color: var(--scrim); }
+  @starting-style {
+    &[open]::backdrop { background-color: transparent; }
+  }
+}
+
+/* Mouvement réduit : plus d'échelle ni de déplacement, les fondus restent (courts). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --press-scale: 1;
+    --enter-scale: 1;
+    --enter-offset: 0px;
+    --duration-base: var(--duration-fast);
+  }
+}

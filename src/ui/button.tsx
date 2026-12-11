@@ -7,16 +7,20 @@ import { Icon, type IconName } from './icon'
    rayon `rounded-control`, police `font-control`. Atelier : rectangle de 30 px en Inter ;
    Organic : pilule de 36 px en Caprasimo. */
 export const buttonVariants = cva(
-  'inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-control border font-control font-(--control-weight) transition-colors disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none',
+  'transition-control inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-control border font-control font-(--control-weight) disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 [&_svg]:pointer-events-none',
   {
     variants: {
       variant: {
-        default: 'border-transparent bg-primary text-primary-foreground hover:bg-primary/90',
-        outline: 'border-border bg-card text-card-foreground hover:bg-accent',
-        secondary: 'border-transparent bg-secondary text-secondary-foreground hover:bg-accent',
-        ghost: 'border-transparent bg-transparent text-foreground hover:bg-accent',
-        destructive: 'border-transparent bg-destructive-soft text-destructive hover:bg-destructive hover:text-white',
-        link: 'h-auto border-transparent px-0 text-primary underline-offset-4 hover:underline',
+        default:
+          'pressable border-transparent bg-primary text-primary-foreground shadow-sm hover:bg-primary/88 hover:shadow-md active:bg-primary active:shadow-none',
+        outline:
+          'pressable border-border bg-card text-card-foreground shadow-sm hover:border-[color-mix(in_oklab,var(--border),var(--foreground)_18%)] hover:bg-accent active:bg-[color-mix(in_oklab,var(--accent),var(--foreground)_5%)] active:shadow-none',
+        secondary: 'pressable border-transparent bg-secondary text-secondary-foreground hover:bg-accent active:bg-[color-mix(in_oklab,var(--accent),var(--foreground)_5%)]',
+        ghost: 'pressable border-transparent bg-transparent text-foreground hover:bg-accent active:bg-[color-mix(in_oklab,var(--accent),var(--foreground)_5%)]',
+        destructive:
+          'pressable border-transparent bg-destructive-soft text-destructive hover:bg-destructive hover:text-destructive-soft active:bg-destructive/90',
+        /* Un lien ne s'enfonce pas : soulignement seulement. */
+        link: 'h-auto border-transparent px-0 text-primary decoration-1 underline-offset-4 hover:underline active:opacity-80',
       },
       size: {
         default: 'h-(--control-height) px-2.5 text-[13px]',
@@ -64,7 +68,10 @@ export function IconButton({ label, icon, size = 'default', variant = 'ghost', c
       title={props.title ?? label}
       variant={variant}
       size={size === 'sm' ? 'icon-sm' : 'icon'}
-      className={cn('text-muted-foreground hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground', className)}
+      className={cn(
+        'text-muted-foreground hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground aria-pressed:shadow-[inset_0_0_0_1px_var(--border)]',
+        className
+      )}
       {...props}
     >
       {icon ? <Icon name={icon} /> : children}

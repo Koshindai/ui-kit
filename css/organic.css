@@ -56,31 +56,40 @@
   --radius-overlay: 28px;
   --radius-pill: 999px;
 
-  /* Deux couches par ombre, contact et ambiance, teintées du brun #3d2a18. */
-  --shadow-sm: 0 1px 2px rgba(61, 42, 24, 0.12), 0 2px 6px -2px rgba(61, 42, 24, 0.1);
-  --shadow-md: 0 1px 2px rgba(61, 42, 24, 0.08), 0 8px 24px -8px rgba(61, 42, 24, 0.24);
-  --shadow-lg: 0 2px 4px rgba(61, 42, 24, 0.08), 0 24px 48px -16px rgba(61, 42, 24, 0.32);
-  --shadow-lift: 0 2px 4px rgba(61, 42, 24, 0.08), 0 24px 48px -16px rgba(61, 42, 24, 0.32);
+  /* Deux couches par ombre, contact et ambiance, teintées du brun #3d2a18 (jamais de gris :
+     il salit le crème). Les cartes claires posées sur le crème ont besoin d'un contact net
+     (sm), les menus d'une ambiance plus large (md, lg), les modales d'une vraie levée (lift). */
+  --shadow-sm: 0 1px 1px rgba(61, 42, 24, 0.06), 0 1px 3px rgba(61, 42, 24, 0.08),
+    0 4px 10px -4px rgba(61, 42, 24, 0.1);
+  --shadow-md: 0 1px 2px rgba(61, 42, 24, 0.07), 0 4px 8px -2px rgba(61, 42, 24, 0.08),
+    0 12px 28px -10px rgba(61, 42, 24, 0.2);
+  --shadow-lg: 0 2px 4px rgba(61, 42, 24, 0.07), 0 10px 20px -6px rgba(61, 42, 24, 0.12),
+    0 28px 56px -18px rgba(61, 42, 24, 0.3);
+  --shadow-lift: 0 0 0 1px rgba(61, 42, 24, 0.05), 0 4px 8px rgba(61, 42, 24, 0.06),
+    0 16px 32px -8px rgba(61, 42, 24, 0.18), 0 40px 80px -24px rgba(61, 42, 24, 0.36);
 }
 
 :root,
 :root[data-theme] {
   color-scheme: light; /* pas de sombre : on ignore data-theme */
 
+  /* Contrastes calculés (WCAG 2.x) ; « fond » = #f5ead8, « card » = #fcf8f1. */
   --background: #f5ead8;
-  --foreground: #201e1d;
-  --card: #ebddc5;              /* surface pleine (cagnotte --color-surface) */
+  --foreground: #201e1d;        /* 14,0:1 sur le fond, 15,7:1 sur card */
+  /* Cartes PLUS claires que le fond, comme les panneaux crème de cagnotte : le beige
+     #ebddc5, plus sombre que la page, rendait les cartes ternes et plates. */
+  --card: #fcf8f1;              /* 1,12:1 contre le fond : la séparation vient du filet et de l'ombre */
   --card-foreground: var(--foreground);
-  --popover: #f9f4ed;           /* neutral-100 : modales et menus, plus clairs que le fond */
+  --popover: #fffbf5;           /* au-dessus des cartes : modales et menus ; texte 16,1:1 */
   --popover-foreground: var(--foreground);
-  --muted: #eee7db;             /* neutral-200 */
-  --muted-foreground: #645c50;  /* neutral-700 : 5,5:1 sur le fond, 4,9:1 sur card */
+  --muted: #efe3cf;             /* rail des segmentés, pastille neutre, pied de modale ; texte 13,1:1 */
+  --muted-foreground: #645c50;  /* neutral-700 : 5,5:1 fond, 6,2:1 card, 6,4:1 popover, 5,2:1 muted, 4,8:1 accent */
   --secondary: var(--muted);
   --secondary-foreground: var(--foreground);
-  --accent: #e6dbca;            /* survol : l'encre à 7 % sur le fond */
+  --accent: #eadbc3;            /* survol, l'encre ~10 % : lisible sur card (1,29:1) comme sur le fond (1,14:1) ; texte 12,2:1 */
   --accent-foreground: var(--foreground);
-  --border: #d6cbb9;            /* l'encre à 16 % sur le fond (cagnotte --color-divider) */
-  --input: var(--border);
+  --border: #e3d6c1;            /* filets et séparateurs, discrets sur card et fond */
+  --input: #8f836f;             /* bord des champs : 3,5:1 sur card, 3,1:1 sur le fond */
 
   /* Couleur de l'app : la terre cuite. L'aplat prend la teinte 700 (#c67139 ne donnait que 3,0:1). */
   --primary: #8c491a;           /* blanc dessus : 6,8:1 ; sur le fond : 5,7:1 */
@@ -97,15 +106,31 @@
   --warning-soft: #fbf1e8;
   --destructive: #a83a2e;       /* 5,3:1 sur le fond */
   --destructive-soft: #f7e1dd;
-  --scrim: rgba(32, 30, 29, 0.32);
+  --scrim: rgba(61, 42, 24, 0.34); /* voile brun, pas gris : le gris ternissait le crème */
 
   --display-weight: 400;
   --display-case: none;
   --display-tracking: -0.015em;
-  --card-border: transparent;
+  /* Pas un vrai filet : l'encre à ~7 %, le bord qu'ajoute cagnotte (.card-edge) pour que les
+     cartes claires ne fondent pas dans le crème. */
+  --card-border: #e9ddc9;
   --control-height: 36px;
   --field-height: 36px;
   --control-weight: 400;
   --body-size: 15px;
   --body-leading: 1.55;
+  /* Gabarits : barre un peu plus haute qu'en Atelier (contrôles de 36 px) ; coque reprise d'Atelier. */
+  --appbar-height: 56px;
+  --rail-width: 72px;
+  --inspector-width: 356px;
+  --statusbar-height: 32px;
+}
+
+/* Grain de papier (bruit SVG répété, encre à 4 % au plus) sur le fond de page seulement,
+   repris de cagnotte. `:root body` passe devant le `body` de base.css, importé après. */
+@layer base {
+  :root body {
+    background-color: var(--background);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.16 0 0 0 0 0.09 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
 }

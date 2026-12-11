@@ -20,40 +20,46 @@ export interface AppBarProps {
   crumbLabel?: string
 }
 
+/* Séparateur du fil : un chevron fin, plus net qu'une barre oblique en petite taille. */
+const sep = (
+  <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 shrink-0 text-muted-foreground/60" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+    <path d="m6 3.5 4.5 4.5L6 12.5" />
+  </svg>
+)
+
 /** Barre du haut de la coque Atelier : logo, fil d'Ariane, actions, recherche. */
 export function AppBar({
   title, page, children, actions, logo = 'home', onSearch,
   searchText = 'Aller à, chercher…', searchLabel = 'Chercher ou lancer une commande',
   shortcut = '⌘ K', crumbLabel = "Fil d'Ariane",
 }: AppBarProps) {
-  const sep = <span aria-hidden="true" className="text-muted-foreground/50">/</span>
   return (
-    <header className="flex h-(--appbar-height) shrink-0 items-center gap-3 border-b border-border bg-card pl-3.5 pr-3">
-      <div aria-hidden="true" className="grid size-[26px] shrink-0 place-items-center rounded-control bg-foreground text-card">
+    <header className="relative z-10 flex h-(--appbar-height) shrink-0 items-center gap-3 border-b border-border bg-card pl-3 pr-3 max-md:gap-2">
+      <div aria-hidden="true" className="grid size-[26px] shrink-0 place-items-center rounded-control bg-foreground text-card shadow-sm">
         <Icon name={logo} className="size-4" strokeWidth={2} />
       </div>
-      <nav aria-label={crumbLabel} className="flex min-w-0 items-center gap-1.5 font-medium">
-        <h1 className="m-0 whitespace-nowrap text-base tracking-[calc(var(--display-tracking)-0.02em)]">{title}</h1>
-        {children ? <>{sep}{children}</> : null}
+      <nav aria-label={crumbLabel} className="flex min-w-0 items-center gap-1 font-medium">
+        <h1 className="m-0 min-w-0 truncate whitespace-nowrap px-1 text-base tracking-[calc(var(--display-tracking)-0.02em)]">{title}</h1>
+        {children ? <>{sep}<span className="flex min-w-0 items-center">{children}</span></> : null}
         {page ? (
           <>
             {sep}
-            <span aria-current="page" className="truncate text-muted-foreground">{page}</span>
+            <span aria-current="page" className="min-w-0 truncate px-1 text-muted-foreground">{page}</span>
           </>
         ) : null}
       </nav>
-      <div className="ml-auto flex items-center gap-2">
+      <div className="ml-auto flex shrink-0 items-center gap-2">
         {actions}
         {onSearch ? (
           <button
             type="button"
             onClick={onSearch}
             aria-label={searchLabel}
-            className="flex h-(--control-height) min-w-[190px] cursor-pointer items-center gap-2 rounded-control border border-border bg-card px-2.5 text-muted-foreground hover:bg-accent max-md:min-w-0"
+            className="group flex h-(--control-height) min-w-[200px] cursor-pointer items-center gap-2 rounded-control border border-border bg-background px-2.5 text-muted-foreground hover:border-ring/40 hover:bg-card hover:text-foreground hover:shadow-sm motion-safe:transition-[background-color,border-color,color,box-shadow] motion-safe:duration-150 max-md:size-(--control-height) max-md:min-w-0 max-md:justify-center max-md:px-0"
           >
-            <Icon name="search" size="sm" />
+            <Icon name="search" size="sm" className="shrink-0" />
             <span className="max-md:sr-only">{searchText}</span>
-            <Kbd className="ml-auto max-md:hidden">{shortcut}</Kbd>
+            <Kbd className="ml-auto opacity-80 group-hover:opacity-100 motion-safe:transition-opacity max-md:hidden">{shortcut}</Kbd>
           </button>
         ) : null}
       </div>

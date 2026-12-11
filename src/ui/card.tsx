@@ -2,11 +2,22 @@ import type { HTMLAttributes, ReactNode } from 'react'
 import { cn } from '../lib/cn'
 
 /* Les morceaux de shadcn (Card, CardHeader, CardTitle…) et un raccourci, Panel.
-   Filet `--card-border` : visible en Atelier, transparent en Organic (surface pleine). */
-export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+   Filet `--card-border` et ombre `shadow-sm` : leur force vient du style. */
+export interface CardProps extends HTMLAttributes<HTMLDivElement> {
+  /** Carte cliquable (lien ou action sur toute la carte) : levée au survol, appui, curseur.
+      Pour le clavier, mettre un vrai <a> ou <button> dedans, ou `tabIndex` et `role`. */
+  interactive?: boolean
+}
+
+export function Card({ className, interactive, ...props }: CardProps) {
   return (
     <div
-      className={cn('rounded-surface border border-(--card-border) bg-card text-card-foreground', className)}
+      className={cn(
+        'rounded-surface border border-(--card-border) bg-card shadow-sm text-card-foreground',
+        interactive &&
+          'transition-control cursor-pointer hover:border-[color-mix(in_oklab,var(--card-border),var(--foreground)_12%)] hover:shadow-md focus-within:shadow-md active:shadow-sm motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0',
+        className
+      )}
       {...props}
     />
   )
@@ -36,7 +47,7 @@ export interface PanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
 export function Panel({ title, description, className, children, ...props }: PanelProps) {
   return (
     <section
-      className={cn('rounded-surface border border-(--card-border) bg-card px-4.5 py-4 text-card-foreground', className)}
+      className={cn('rounded-surface border border-(--card-border) bg-card shadow-sm px-4.5 py-4 text-card-foreground', className)}
       {...props}
     >
       {title ? <h2 className="m-0 mb-2.5 text-[1.15rem] leading-tight">{title}</h2> : null}
