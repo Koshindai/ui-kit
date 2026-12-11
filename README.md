@@ -109,7 +109,9 @@ Les espacements sont ceux de Tailwind (pas de 4 px), communs aux deux styles. Un
 ./demo.sh
 ```
 
-Le script charge Node par nvm si le terminal ne le connaît pas, installe les dépendances au premier lancement, construit la page, la sert en local et l'ouvre dans le navigateur (Ctrl+C pour arrêter). Variantes : `./demo.sh organic`, `./demo.sh dark`, `./demo.sh page`.
+Le script charge Node par nvm si le terminal ne le connaît pas, installe les dépendances au premier lancement, construit la page, la sert en local et l'ouvre dans le navigateur (Ctrl+C pour arrêter).
+
+Tout se règle ensuite dans la page, par le panneau en bas à droite : **style** (Atelier, Organic), **gabarit** (coque avec rail et inspecteur, ou page simple) et **mode** (système, clair, sombre). Les réglages restent dans l'adresse (`?style=organic&mode=dark&layout=page`), qu'on peut garder en favori. `./demo.sh organic`, `./demo.sh dark` et `./demo.sh page` ouvrent directement une combinaison.
 
 La même galerie s'affiche dans les deux styles : c'est la preuve que les composants ne supposent rien du style.
 

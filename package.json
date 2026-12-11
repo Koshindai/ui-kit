@@ -18,7 +18,8 @@
     "typecheck": "tsc --noEmit",
     "demo:css": "tailwindcss -i demo/atelier.css -o demo-dist/atelier.css && tailwindcss -i demo/organic.css -o demo-dist/organic.css",
     "demo:js": "esbuild demo/demo.tsx --bundle --format=esm --jsx=automatic --outfile=demo-dist/demo.js --define:process.env.NODE_ENV='\"production\"'",
-    "demo": "npm run demo:css && npm run demo:js"
+    "demo:html": "cp demo/index.html demo-dist/index.html",
+    "demo": "npm run demo:css && npm run demo:js && npm run demo:html"
   },
   "peerDependencies": {
     "react": ">=19",

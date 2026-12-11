@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ui-kit</title>
+  <link id="style-css" rel="stylesheet" href="./atelier.css">
+  <script>
+    /* Charge le bon style avant le premier rendu, pour éviter un éclair du mauvais. */
+    var s = new URLSearchParams(location.search).get('style');
+    if (s === 'organic') document.getElementById('style-css').href = './organic.css';
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

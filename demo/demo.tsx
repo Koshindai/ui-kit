@@ -1,6 +1,7 @@
-/* Démonstration : la même galerie dans les deux styles, et la coque Atelier.
-   Construite par `npm run demo` dans demo-dist/ (ouvrir atelier.html ou organic.html). */
-import { useState } from 'react'
+/* Démonstration : la même galerie dans les deux styles, les deux gabarits et les deux modes,
+   avec un sélecteur en bas à droite. Construite par `npm run demo` dans demo-dist/,
+   lancée par ./demo.sh. Réglages repris dans l'adresse : ?style=organic&mode=dark&layout=page */
+import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Button, IconButton } from '../src/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Panel } from '../src/ui/card'
@@ -20,10 +21,15 @@ import { Rail } from '../src/shell/rail'
 import { StatusBar } from '../src/shell/status-bar'
 import { PageShell } from '../src/page/page-shell'
 
+type Style = 'atelier' | 'organic'
+type Mode = 'system' | 'light' | 'dark'
+type Layout = 'shell' | 'page'
+
 const params = new URLSearchParams(location.search)
-const style = document.documentElement.dataset.style
-const theme = params.get('theme')
-if (theme) document.documentElement.dataset.theme = theme
+const pick = <T extends string>(key: string, allowed: readonly T[], fallback: T): T => {
+  const v = params.get(key) as T | null
+  return v && allowed.includes(v) ? v : fallback
+}
 
 const parts = [
   { id: 1, part: 'Top', qty: 1, size: '1200 × 450 × 27', status: <Pill tone="success">Fits</Pill> },
@@ -96,7 +102,7 @@ function Gallery() {
   )
 }
 
-function AtelierDemo() {
+function ShellDemo() {
   const [section, setSection] = useState('plan')
   return (
     <AppShell
@@ -129,10 +135,10 @@ function AtelierDemo() {
   )
 }
 
-function PageDemo() {
+function PageDemo({ name }: { name: string }) {
   return (
     <PageShell
-      brand={<><span className="grid size-[26px] place-items-center rounded-control bg-foreground text-card"><Icon name="home" className="size-4" /></span><b className="font-display text-lg">Cagnotte</b></>}
+      brand={<><span className="grid size-[26px] place-items-center rounded-control bg-foreground text-card"><Icon name="home" className="size-4" /></span><b className="font-display text-lg">{name}</b></>}
       nav={<><a href="#" aria-current="page">Projects</a><a href="#">Members</a><a href="#">History</a></>}
       actions={<Button variant="default" size="sm">New project</Button>}
     >
@@ -142,6 +148,75 @@ function PageDemo() {
   )
 }
 
-createRoot(document.getElementById('root')!).render(
-  style === 'atelier' && params.get('layout') !== 'page' ? <AtelierDemo /> : <PageDemo />
-)
+/* Sélecteur de la démo : style, mode et gabarit. Fait avec les composants du kit. */
+function Switcher(props: {
+  style: Style; mode: Mode; layout: Layout
+  onStyle: (s: Style) => void; onMode: (m: Mode) => void; onLayout: (l: Layout) => void
+}) {
+  const [open, setOpen] = useState(true)
+  return (
+    <aside
+      aria-label="Réglages de la démo"
+      className="fixed bottom-12 right-4 z-50 flex flex-col gap-2.5 rounded-surface border border-border bg-popover p-3 text-popover-foreground shadow-lg max-[900px]:bottom-20"
+    >
+      <div className="flex items-center justify-between gap-6">
+        <b className="text-xs uppercase tracking-[0.06em] text-muted-foreground">Démo ui-kit</b>
+        <Button size="sm" variant="ghost" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Réduire' : 'Ouvrir'}</Button>
+      </div>
+      {open ? (
+        <>
+          <Row label="Style">
+            <Segmented label="Style" value={props.style} onChange={props.onStyle}
+              options={[{ value: 'atelier', label: 'Atelier' }, { value: 'organic', label: 'Organic' }]} />
+          </Row>
+          <Row label="Gabarit">
+            <Segmented label="Gabarit" value={props.layout} onChange={props.onLayout}
+              options={[{ value: 'shell', label: 'Coque' }, { value: 'page', label: 'Page' }]} />
+          </Row>
+          <Row label="Mode">
+            <Segmented label="Mode" value={props.mode} onChange={props.onMode}
+              options={[{ value: 'system', label: 'Système' }, { value: 'light', label: 'Clair' }, { value: 'dark', label: 'Sombre' }]} />
+          </Row>
+          {props.style === 'organic' && props.mode === 'dark' ? (
+            <p className="m-0 max-w-[260px] text-xs text-muted-foreground">Organic n'a pas encore de mode sombre : il reste clair.</p>
+          ) : null}
+        </>
+      ) : null}
+    </aside>
+  )
+}
+
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-4">
+      <span className="text-xs text-muted-foreground">{label}</span>
+      {children}
+    </div>
+  )
+}
+
+function Demo() {
+  const [style, setStyle] = useState<Style>(pick('style', ['atelier', 'organic'] as const, 'atelier'))
+  const [mode, setMode] = useState<Mode>(pick('mode', ['system', 'light', 'dark'] as const, 'system'))
+  const [layout, setLayout] = useState<Layout>(pick('layout', ['shell', 'page'] as const, style === 'organic' ? 'page' : 'shell'))
+
+  useEffect(() => {
+    const link = document.getElementById('style-css') as HTMLLinkElement
+    if (!link.href.endsWith(`/${style}.css`)) link.href = `./${style}.css`
+    const root = document.documentElement
+    if (mode === 'system') delete root.dataset.theme
+    else root.dataset.theme = mode
+    document.title = `ui-kit · ${style === 'atelier' ? 'Atelier' : 'Organic'}`
+    const q = new URLSearchParams({ style, mode, layout })
+    history.replaceState(null, '', `?${q}`)
+  }, [style, mode, layout])
+
+  return (
+    <>
+      {layout === 'shell' ? <ShellDemo /> : <PageDemo name={style === 'organic' ? 'Cagnotte' : 'Workshop'} />}
+      <Switcher style={style} mode={mode} layout={layout} onStyle={setStyle} onMode={setMode} onLayout={setLayout} />
+    </>
+  )
+}
+
+createRoot(document.getElementById('root')!).render(<Demo />)
