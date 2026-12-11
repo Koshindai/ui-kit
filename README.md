@@ -25,7 +25,7 @@ Le style n'est pas le gabarit : `AppShell` (rail et inspecteur) sert aux apps de
 npm install github:Koshindai/ui-kit#v0.2.0
 ```
 
-Toujours un tag exact, jamais `#main` : on monte de version exprès, dans un commit à part (voir « Versions »). Pas de `npm link` ni de `file:../ui-kit` : ils doublent React. *(Le dépôt GitHub n'est pas encore créé.)*
+Toujours un tag exact, jamais `#main` : on monte de version exprès, dans un commit à part (voir « Versions »). Pas de `npm link` ni de `file:../ui-kit` : ils doublent React.
 
 Le paquet est livré en TypeScript, sans étape de construction : Vite le compile avec l'app. Dans une app avec rendu côté serveur (SSR), ajouter dans `vite.config.ts` :
 

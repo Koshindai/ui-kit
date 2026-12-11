@@ -6,7 +6,9 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
-Première version à publier : 0.2.0. Rien n'est encore tagué ni installé par une app.
+## [0.2.0] — 11/12/2026
+
+Première version publiée (`github:Koshindai/ui-kit#v0.2.0`).
 
 ### Ajouté
 - `contract.json` : la liste qui fait foi des jetons (groupes, qui les définit, paires de contraste).
