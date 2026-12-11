@@ -14,13 +14,20 @@
     "./shell/*": "./src/shell/*.tsx",
     "./page/*": "./src/page/*.tsx",
     "./lib/*": "./src/lib/*.ts",
-    "./apps.json": "./apps.json"
+    "./apps.json": "./apps.json",
+    "./contract.json": "./contract.json"
   },
   "scripts": {
     "dev": "vite",
     "demo": "vite",
     "demo:build": "vite build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run check:contract && npm run check:contrast",
+    "check:contract": "node scripts/check-contract.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "check:visual": "node scripts/visual.mjs",
+    "visual:update": "node scripts/visual.mjs --update",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "peerDependencies": {
     "react": ">=19",

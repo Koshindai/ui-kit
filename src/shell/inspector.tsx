@@ -54,9 +54,10 @@ export function Inspector({ tabs, tab, defaultTab, onTabChange, children, label 
       : e.key === 'Home' ? 0
       : e.key === 'End' ? tabs.length - 1
       : -1
-    if (next < 0) return
+    const target = tabs[next]
+    if (!target) return
     e.preventDefault()
-    select(tabs[next].id)
+    select(target.id)
     listRef.current?.querySelectorAll<HTMLButtonElement>('[role=tab]')[next]?.focus()
   }
 

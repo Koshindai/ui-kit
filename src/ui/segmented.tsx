@@ -67,9 +67,10 @@ export function Segmented<T extends string>({ label, options, value, defaultValu
       : e.key === 'Home' ? 0
       : e.key === 'End' ? n - 1
       : -1
-    if (next < 0) return
+    const target = options[next]
+    if (!target) return
     e.preventDefault()
-    select(options[next].value)
+    select(target.value)
     groupRef.current?.querySelectorAll<HTMLButtonElement>('[role=radio]')[next]?.focus()
   }
 

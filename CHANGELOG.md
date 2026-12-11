@@ -1,0 +1,34 @@
+# Changelog
+
+Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon la table « Versions » du README.
+Rubriques : Ajouté, Modifié, Visuel (change l'apparence des apps), Déprécié, Supprimé, Corrigé.
+Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
+
+## [Non publié]
+
+Première version à publier : 0.2.0. Rien n'est encore tagué ni installé par une app.
+
+### Ajouté
+- `contract.json` : la liste qui fait foi des jetons (groupes, qui les définit, paires de contraste).
+- `npm run check` : typecheck strict, `check:contract` (chaque style définit tous les jetons, rien hors contrat, aucune couleur en dur ni `dark:` dans `src/`) et `check:contrast` (paires WCAG par style et par mode, accents d'`apps.json`). Lancé par un hook pre-commit (`.githooks/`).
+- `npm run check:visual` : 16 captures de référence de la démo (style × mode × gabarit × bureau/mobile).
+- `CLAUDE.md` : règles pour les agents.
+- Jetons `--segmented-active`, `--segmented-active-foreground`, `--segmented-active-edge` (groupe des jetons de composant).
+- Jetons `--rule`, `--icon-stroke`, `--control-font-size`, `--field-font-size`, `--destructive-foreground`, `--control-height-sm`.
+- `Button` : variante `destructive-soft`. `Table` : export `Unit`. `Inspector` : prop `defaultOpen`.
+- Densité tactile : au doigt, contrôles et champs à 44 px, texte des champs à 16 px.
+
+### Modifié
+- `tsconfig.json` reprend les options strictes des apps (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`) : le kit compile sous les réglages de nestwright.
+- `Segmented` est un groupe de boutons radio (flèches, Début, Fin).
+- `Button` `destructive` est un aplat plein. Pour l'ancien rendu doux : `variant="destructive"` → `variant="destructive-soft"`.
+- `Field` ne pose `aria-describedby` et `aria-invalid` que s'ils ont une valeur.
+
+### Visuel
+- Inspecteur en tiroir sous 900 px (il était masqué).
+- Option choisie du segmenté : carte bordée en Atelier, aplat terre cuite en Organic.
+- Organic : rouge `destructive` plus froid, pastilles plus visibles, icônes au trait plus gras.
+
+## [0.1.0] — 11/12/2026, non tagué
+
+Premier jet : contrat de jetons, styles Atelier et Organic, composants, coque Atelier, page simple, démo.

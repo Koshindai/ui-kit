@@ -64,7 +64,8 @@ export interface DataTableProps<Row> {
 /* Chiffres à droite ; une colonne alignée à gauche qui suit des chiffres prend de l'air,
    sinon « 27 » et la pastille suivante se lisent d'un bloc. */
 function colClass<Row>(columns: Column<Row>[], j: number) {
-  return cn(columns[j].numeric && 'text-right', !columns[j].numeric && columns[j - 1]?.numeric && 'pl-6')
+  const numeric = columns[j]?.numeric
+  return cn(numeric && 'text-right', !numeric && columns[j - 1]?.numeric && 'pl-6')
 }
 
 export function DataTable<Row extends Record<string, unknown>>({ columns, rows, caption, rowKey }: DataTableProps<Row>) {

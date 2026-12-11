@@ -23,7 +23,8 @@ export function Field({ label, hint, error, children, className }: FieldProps) {
       <label htmlFor={id} className="text-xs font-semibold text-foreground">
         {label}
       </label>
-      {cloneElement(children, { id, 'aria-describedby': describedBy, 'aria-invalid': error ? true : undefined })}
+      {/* Attributs posés seulement s'ils ont une valeur (exactOptionalPropertyTypes). */}
+      {cloneElement(children, { id, ...(describedBy && { 'aria-describedby': describedBy }), ...(error && { 'aria-invalid': true }) })}
       {error ? (
         <span id={`${id}-error`} className="flex items-start gap-1 text-xs font-medium text-destructive">
           <Icon name="alert" size="sm" className="mt-px size-[14px]" />

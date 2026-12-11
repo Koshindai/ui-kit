@@ -1,0 +1,5 @@
+#!/bin/sh
+# Vérifications rapides avant chaque commit : typecheck strict, contrat, contrastes.
+# Activé par `npm install` (script prepare : git config core.hooksPath .githooks).
+[ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm/nvm.sh" >/dev/null 2>&1
+npm run --silent check || { echo "\nnpm run check a échoué : commit refusé."; exit 1; }

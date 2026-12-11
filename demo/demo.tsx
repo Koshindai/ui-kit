@@ -149,7 +149,7 @@ function Gallery({ c }: { c: Copy }) {
       <Section id="buttons" title="Buttons" description="One component; height, radius and font come from the style.">
         <Panel>
           <Specimen label="Variants">
-            {variants.map((v) => <Button key={v} variant={v}>{v[0].toUpperCase() + v.slice(1).replace('-', ' ')}</Button>)}
+            {variants.map((v) => <Button key={v} variant={v}>{v.charAt(0).toUpperCase() + v.slice(1).replace('-', ' ')}</Button>)}
           </Specimen>
           <Specimen label="Sizes">
             <Button size="sm" variant="default">Small</Button>
@@ -180,7 +180,7 @@ function Gallery({ c }: { c: Copy }) {
       <Section id="status" title="Status" description="Pills always carry a word, never colour alone.">
         <Panel>
           <Specimen label="Tones">
-            {tones.map((t) => <Pill key={t} tone={t}>{t[0].toUpperCase() + t.slice(1)}</Pill>)}
+            {tones.map((t) => <Pill key={t} tone={t}>{t.charAt(0).toUpperCase() + t.slice(1)}</Pill>)}
           </Specimen>
           <Specimen label="In context">
             {c.inContext}

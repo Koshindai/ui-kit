@@ -22,8 +22,10 @@ Le style n'est pas le gabarit : `AppShell` (rail et inspecteur) sert aux apps de
 ## Installer dans une app
 
 ```bash
-npm install git+https://github.com/<compte>/ui-kit.git
+npm install github:Koshindai/ui-kit#v0.2.0
 ```
+
+Toujours un tag exact, jamais `#main` : on monte de version exprès, dans un commit à part (voir « Versions »). Pas de `npm link` ni de `file:../ui-kit` : ils doublent React. *(Le dépôt GitHub n'est pas encore créé.)*
 
 Le paquet est livré en TypeScript, sans étape de construction : Vite le compile avec l'app. Dans une app avec rendu côté serveur (SSR), ajouter dans `vite.config.ts` :
 
@@ -73,6 +75,8 @@ import { cn } from 'ui-kit/lib/cn'
 
 ## Le contrat
 
+La liste qui fait foi est [`contract.json`](contract.json) ; `npm run check:contract` vérifie les styles et les composants contre elle. Le tableau ci-dessous en est le résumé.
+
 | Famille | Noms |
 |---|---|
 | Couleurs | `background`, `foreground`, `card`, `card-foreground`, `popover`, `popover-foreground`, `muted`, `muted-foreground`, `secondary`, `secondary-foreground`, `accent` (survol, pas la couleur de l'app), `accent-foreground`, `border`, `input`, `ring`, `primary`, `primary-foreground`, `primary-soft`, `primary-ink`, `success`, `success-soft`, `caution`, `caution-soft`, `warning`, `warning-soft`, `destructive`, `destructive-soft`, `destructive-foreground`, `scrim`, `rule` (filet entre lignes, pied de carte), `segmented-active`, `segmented-active-foreground`, `segmented-active-edge` (option choisie d'un segmenté : carte bordée en Atelier, aplat de l'app en Organic) |
@@ -104,6 +108,33 @@ Les espacements sont ceux de Tailwind (pas de 4 px), communs aux deux styles. Un
 | `page/page-shell` | `PageShell` | gabarit Page. |
 
 À venir : `CommandPalette` (⌘K), menus, info-bulles, toasts.
+
+## Versions
+
+Semver appliqué au design system. Tant qu'on est en `0.x`, une rupture fait monter le **mineur** (0.2 → 0.3), le reste le correctif. On passera en 1.0.0 quand nestwright et cagnotte utiliseront le kit.
+
+| Niveau | Exemples |
+|---|---|
+| **Rupture** (majeur, mineur en 0.x) | renommer ou supprimer un jeton ; changer le sens d'un jeton ; ajouter un jeton que l'app doit définir ; renommer ou supprimer un composant, une prop, une variante ou un chemin d'export ; changer une valeur par défaut ; changer l'ordre d'import ; relever React ou Tailwind |
+| **Mineur** (correctif en 0.x) | nouveau jeton défini par tous les styles ; nouveau composant, prop facultative ou variante ; nouveau style |
+| **Correctif** | bug, accessibilité, valeur retouchée sans changer le sens du jeton ni passer sous un seuil de contraste |
+
+Un changement visible est noté dans la rubrique « Visuel » du [CHANGELOG](CHANGELOG.md), même quand c'est un correctif : il change toutes les apps.
+
+**Déprécier** (une version de délai) : un jeton garde son ancien nom en alias (`--old: var(--new);`, listé dans `deprecated` de `contract.json`) ; une prop ou un composant prend `/** @deprecated use X */`. Le CHANGELOG donne la ligne « rechercher → remplacer ».
+
+**Publier** : `npm run check` et `npm run check:visual`, le CHANGELOG passé de « Non publié » à la version, `npm version x.y.z` (commit et tag), puis push du tag.
+
+**Monter une app** : un commit dédié « ui-kit 0.2.0 → 0.3.0 ». Changer le tag dans `package.json`, `npm install`, appliquer les lignes du CHANGELOG entre les deux versions, puis typecheck, lint, build et un tour des écrans.
+
+## Vérifications
+
+| Commande | Ce qu'elle vérifie |
+|---|---|
+| `npm run check` | typecheck strict + contrat + contrastes, en quelques secondes. Lancée aussi par le hook pre-commit (`.githooks/`, activé par `npm install`). |
+| `npm run check:contract` | chaque style définit tous les jetons de [`contract.json`](contract.json), aucun jeton hors contrat, couleurs reliées par `@theme inline`, et dans `src/` ni couleur en dur, ni `dark:`, ni jeton inconnu. |
+| `npm run check:contrast` | les paires de `contract.json` dans chaque style et chaque mode, et les accents d'`apps.json`. `--accent '#2e6e52' --style atelier` teste un accent avant de l'adopter. |
+| `npm run check:visual` | 16 captures de la démo (Atelier clair et sombre, Organic, Organic sous `data-theme="dark"`, coque et page, bureau et mobile), comparées aux références de `visual/`. Démo lancée (`./demo.sh`). `npm run visual:update` régénère les références après un changement voulu. |
 
 ## Démonstration
 

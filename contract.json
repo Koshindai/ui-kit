@@ -1,0 +1,83 @@
+{
+  "$comment": "Contrat de ui-kit : la liste qui fait foi des jetons. Vérifié par scripts/check-contract.mjs et scripts/check-contrast.mjs (npm run check). Ajouter, renommer ou supprimer un jeton : ce fichier, les deux styles, le README et le CHANGELOG dans le même commit.",
+  "styles": {
+    "atelier": { "file": "css/atelier.css", "modes": ["light", "dark"] },
+    "organic": { "file": "css/organic.css", "modes": ["light"] }
+  },
+  "groups": {
+    "color": {
+      "by": "style",
+      "theme": true,
+      "$comment": "Couleurs sémantiques : reliées en classes Tailwind par @theme inline dans base.css (bg-card, text-muted-foreground…).",
+      "tokens": [
+        "background", "foreground", "card", "card-foreground", "popover", "popover-foreground",
+        "muted", "muted-foreground", "secondary", "secondary-foreground", "accent", "accent-foreground",
+        "border", "input", "ring",
+        "primary", "primary-foreground", "primary-soft", "primary-ink",
+        "success", "success-soft", "caution", "caution-soft", "warning", "warning-soft",
+        "destructive", "destructive-soft", "destructive-foreground", "rule", "scrim"
+      ]
+    },
+    "component-color": {
+      "by": "style",
+      "theme": false,
+      "$comment": "Jetons de composant : lus par var() dans un seul composant, sans classe Tailwind. À garder rares : un nouveau jeton ici se justifie par une vraie différence entre styles.",
+      "tokens": ["card-border", "segmented-active", "segmented-active-foreground", "segmented-active-edge"]
+    },
+    "font": { "by": "style", "tokens": ["font-sans", "font-display", "font-control"] },
+    "radius": { "by": "style", "tokens": ["radius-inner", "radius-control", "radius-surface", "radius-overlay", "radius-pill"] },
+    "shadow": { "by": "style", "tokens": ["shadow-sm", "shadow-md", "shadow-lg", "shadow-lift"] },
+    "type": {
+      "by": "style",
+      "tokens": ["display-weight", "display-case", "display-tracking", "body-size", "body-leading", "control-weight", "control-font-size", "field-font-size"]
+    },
+    "control": { "by": "style", "tokens": ["control-height", "control-height-sm", "field-height", "icon-stroke"] },
+    "layout": { "by": "style", "tokens": ["appbar-height", "rail-width", "inspector-width", "statusbar-height"] },
+    "motion": {
+      "by": "base",
+      "$comment": "Valeurs par défaut posées par base.css ; un style peut les redéfinir.",
+      "tokens": ["duration-fast", "duration-base", "ease-standard", "press-scale", "enter-scale", "enter-offset"]
+    }
+  },
+  "app": {
+    "$comment": "Seuls jetons qu'une app définit (dans son CSS, après le style) : la couleur de l'app.",
+    "tokens": ["primary", "primary-foreground", "primary-soft", "primary-ink"]
+  },
+  "internal": {
+    "$comment": "Variables internes de base.css, hors contrat : une app ne les lit ni ne les définit.",
+    "tokens": ["chevron"]
+  },
+  "deprecated": {},
+  "contrast": {
+    "$comment": "Paires [texte ou trait, fond, seuil] vérifiées dans chaque style et chaque mode. 4.5 : texte (WCAG 1.4.3) ; 3 : bord de champ, anneau de focus, état (1.4.11).",
+    "pairs": [
+      ["foreground", "background", 4.5],
+      ["foreground", "card", 4.5],
+      ["popover-foreground", "popover", 4.5],
+      ["muted-foreground", "background", 4.5],
+      ["muted-foreground", "card", 4.5],
+      ["muted-foreground", "muted", 4.5],
+      ["muted-foreground", "popover", 4.5],
+      ["accent-foreground", "accent", 4.5],
+      ["secondary-foreground", "secondary", 4.5],
+      ["primary-foreground", "primary", 4.5],
+      ["primary-ink", "primary-soft", 4.5],
+      ["primary", "background", 3],
+      ["success", "success-soft", 4.5],
+      ["caution", "caution-soft", 4.5],
+      ["warning", "warning-soft", 4.5],
+      ["destructive", "destructive-soft", 4.5],
+      ["destructive", "card", 4.5],
+      ["destructive-foreground", "destructive", 4.5],
+      ["segmented-active-foreground", "segmented-active", 4.5],
+      ["input", "card", 3],
+      ["input", "background", 3],
+      ["ring", "card", 3],
+      ["ring", "background", 3]
+    ],
+    "accent": {
+      "$comment": "Accents d'apps.json : texte blanc sur l'aplat, et l'aplat contre le fond clair du style.",
+      "pairs": [["#ffffff", "accent", 4.5], ["accent", "background", 3]]
+    }
+  }
+}
