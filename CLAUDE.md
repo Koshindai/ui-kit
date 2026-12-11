@@ -27,7 +27,7 @@ Le style n'est pas le gabarit : `AppShell` et `PageShell` marchent dans les deux
 - Pas de version publiée, de tag ni de push sans l'accord de l'utilisateur.
 
 ## Avant de rendre la main
-- `npm run check` : typecheck strict, contrat, contrastes. Le hook pre-commit le lance aussi.
+- `npm run check` : typecheck strict, contrat, contrastes. Le hook pre-commit le lance aussi (activé une fois par `npm run hooks`).
 - Si tu as touché un composant, un style ou la démo : `npm run check:visual`, avec la démo lancée.
 - Node passe par nvm : dans un shell d'outil, `export NVM_DIR=$HOME/.nvm; . $NVM_DIR/nvm.sh` d'abord.
 

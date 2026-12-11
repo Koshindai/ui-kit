@@ -22,7 +22,7 @@ Le style n'est pas le gabarit : `AppShell` (rail et inspecteur) sert aux apps de
 ## Installer dans une app
 
 ```bash
-npm install github:Koshindai/ui-kit#v0.2.0
+npm install github:Koshindai/ui-kit#v0.2.1
 ```
 
 Toujours un tag exact, jamais `#main` : on monte de version exprès, dans un commit à part (voir « Versions »). Pas de `npm link` ni de `file:../ui-kit` : ils doublent React.
@@ -133,7 +133,7 @@ Un changement visible est noté dans la rubrique « Visuel » du [CHANGELOG](CHA
 
 | Commande | Ce qu'elle vérifie |
 |---|---|
-| `npm run check` | typecheck strict + contrat + contrastes, en quelques secondes. Lancée aussi par le hook pre-commit (`.githooks/`, activé par `npm install`). |
+| `npm run check` | typecheck strict + contrat + contrastes, en quelques secondes. Lancée aussi par le hook pre-commit (`.githooks/`, à activer une fois par `npm run hooks`). |
 | `npm run check:contract` | chaque style définit tous les jetons de [`contract.json`](contract.json), aucun jeton hors contrat, couleurs reliées par `@theme inline`, et dans `src/` ni couleur en dur, ni `dark:`, ni jeton inconnu. |
 | `npm run check:contrast` | les paires de `contract.json` dans chaque style et chaque mode, et les accents d'`apps.json`. `--accent '#2e6e52' --style atelier` teste un accent avant de l'adopter. |
 | `npm run check:visual` | 16 captures de la démo (Atelier clair et sombre, Organic, Organic sous `data-theme="dark"`, coque et page, bureau et mobile), comparées aux références de `visual/`. Démo lancée (`./demo.sh`). `npm run visual:update` régénère les références après un changement voulu. |

@@ -6,6 +6,12 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
+## [0.2.1] — 11/12/2026
+
+### Corrigé
+- Le paquet installé ne contient plus que `css/`, `fonts/`, `src/` et les fichiers du contrat (champ `files`) : ni la démo ni les captures.
+- Plus de script `prepare` : il obligeait npm à installer les outils de développement du kit dans chaque app. Le hook pre-commit s'active une fois par `npm run hooks`.
+
 ## [0.2.0] — 11/12/2026
 
 Première version publiée (`github:Koshindai/ui-kit#v0.2.0`).

@@ -4,6 +4,16 @@
   "private": true,
   "description": "Design system commun des apps perso : contrat de jetons, styles Atelier et Organic, composants React pour Tailwind 4.",
   "type": "module",
+  "files": [
+    "css",
+    "fonts",
+    "src",
+    "contract.json",
+    "apps.json",
+    "README.md",
+    "CHANGELOG.md",
+    "CLAUDE.md"
+  ],
   "sideEffects": [
     "*.css"
   ],
@@ -27,7 +37,7 @@
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:visual": "node scripts/visual.mjs",
     "visual:update": "node scripts/visual.mjs --update",
-    "prepare": "git config core.hooksPath .githooks || true"
+    "hooks": "git config core.hooksPath .githooks"
   },
   "peerDependencies": {
     "react": ">=19",
