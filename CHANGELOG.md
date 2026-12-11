@@ -15,6 +15,8 @@ Première version à publier : 0.2.0. Rien n'est encore tagué ni installé par 
 - `CLAUDE.md` : règles pour les agents.
 - Jetons `--segmented-active`, `--segmented-active-foreground`, `--segmented-active-edge` (groupe des jetons de composant).
 - Jetons `--rule`, `--icon-stroke`, `--control-font-size`, `--field-font-size`, `--destructive-foreground`, `--control-height-sm`.
+- Variantes `compact:` (sous 900 px) et `wide:` (900 px et plus), qui remplacent `max-[900px]:` dans les gabarits.
+- Petite échelle de texte : `text-caption` (11 px), `text-label` (0,8 rem), `text-dense` (13 px), déclarée aussi dans `cn()` pour tailwind-merge.
 - `Button` : variante `destructive-soft`. `Table` : export `Unit`. `Inspector` : prop `defaultOpen`.
 - Densité tactile : au doigt, contrôles et champs à 44 px, texte des champs à 16 px.
 
@@ -27,6 +29,7 @@ Première version à publier : 0.2.0. Rien n'est encore tagué ni installé par 
 ### Visuel
 - Inspecteur en tiroir sous 900 px (il était masqué).
 - Option choisie du segmenté : carte bordée en Atelier, aplat terre cuite en Organic.
+- `Kbd` : 11 px au lieu de 10,5 px (`text-caption`).
 - Organic : rouge `destructive` plus froid, pastilles plus visibles, icônes au trait plus gras.
 
 ## [0.1.0] — 11/12/2026, non tagué

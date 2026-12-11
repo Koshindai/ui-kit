@@ -69,6 +69,8 @@ import { cn } from 'ui-kit/lib/cn'
 - Polices : `font-sans`, `font-display`, `font-control`.
 - Ombres : `shadow-sm`, `shadow-md`, `shadow-lg`, `shadow-lift`.
 - Densité, en variables : `h-(--control-height)`, `h-(--field-height)`.
+- Petits textes : `text-caption` (11 px : pastilles, touches), `text-label` (0,8 rem : intitulés en capitales), `text-dense` (13 px : tableaux). Plutôt que `text-[11px]`.
+- Point de rupture des gabarits : `compact:` (sous 900 px) et `wide:` (900 px et plus). Plutôt que `max-[900px]:`.
 - Mode sombre : `dark:` (suit `data-theme="dark"`). À éviter dans les composants : les jetons basculent seuls.
 - Lien d'évitement : `skip-link` (déjà posé par `AppShell` et `PageShell`).
 - Mouvement : `transition-control` (transitions courtes des contrôles), `pressable` (léger enfoncement à l'appui), `select-chevron`, `dialog-motion`. Avec « réduire les animations » sur l'ordinateur, plus d'échelle ni de déplacement : seuls de courts fondus restent.

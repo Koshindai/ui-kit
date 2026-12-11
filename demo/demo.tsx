@@ -259,7 +259,7 @@ function Gallery({ c }: { c: Copy }) {
             {iconNames.map((n) => (
               <li key={n} className="flex flex-col items-center gap-1.5 py-2.5 text-muted-foreground">
                 <Icon name={n} />
-                <span className="text-[11px]">{n}</span>
+                <span className="text-caption">{n}</span>
               </li>
             ))}
           </ul>
@@ -369,7 +369,7 @@ function Switcher(props: {
   const summary = `${STYLE_LABEL[props.style]} · ${LAYOUT_LABEL[props.layout]} · ${MODE_LABEL[props.mode]}`
   /* Coque : au-dessus de la barre d'état ; sous 900 px, en haut à droite sous la barre d'app
      (le bas est pris par l'inspecteur en tiroir et le rail), le panneau s'ouvrant vers le bas. */
-  const place = props.layout === 'shell' ? 'bottom-[calc(var(--statusbar-height,--spacing(8))+--spacing(2))] max-[900px]:bottom-auto max-[900px]:top-[calc(var(--appbar-height)+--spacing(2))] max-[900px]:flex-col' : 'bottom-4'
+  const place = props.layout === 'shell' ? 'bottom-[calc(var(--statusbar-height,--spacing(8))+--spacing(2))] compact:bottom-auto compact:top-[calc(var(--appbar-height)+--spacing(2))] compact:flex-col' : 'bottom-4'
 
   return (
     /* Le bouton vient avant le panneau dans le DOM (Tab entre dans le panneau ouvert) ;
@@ -397,7 +397,7 @@ function Switcher(props: {
           id="demo-settings"
           className="flex w-[264px] flex-col gap-2 rounded-surface border border-border bg-popover p-3 text-popover-foreground shadow-lg motion-safe:origin-bottom-right motion-safe:transition-[opacity,scale] motion-safe:duration-(--duration-fast) motion-safe:ease-(--ease-standard) motion-safe:starting:scale-95 motion-safe:starting:opacity-0"
         >
-          <b className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">ui-kit demo</b>
+          <b className="text-caption font-semibold uppercase tracking-[0.06em] text-muted-foreground">ui-kit demo</b>
           <Row label="Style">
             <Segmented label="Style" value={props.style} onChange={props.onStyle}
               options={[{ value: 'atelier', label: 'Atelier' }, { value: 'organic', label: 'Organic' }]} />

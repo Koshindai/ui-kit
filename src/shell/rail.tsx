@@ -23,22 +23,22 @@ export interface RailProps {
    Sous 900 px : barre du bas, la section courante en pastille autour de l'icône (comme une
    barre d'onglets native), sans aplat sur toute la case. */
 const linkClass = [
-  'group relative flex w-[60px] cursor-pointer select-none flex-col items-center gap-[3px] rounded-surface pb-1.5 pt-2 text-[11px] font-medium text-muted-foreground no-underline',
+  'group relative flex w-[60px] cursor-pointer select-none flex-col items-center gap-[3px] rounded-surface pb-1.5 pt-2 text-caption font-medium text-muted-foreground no-underline',
   'transition-control pressable hover:bg-accent hover:text-foreground',
   'aria-[current=page]:bg-foreground aria-[current=page]:font-semibold aria-[current=page]:text-card',
-  'max-[900px]:w-auto max-[900px]:min-w-0 max-[900px]:flex-1 max-[900px]:gap-1 max-[900px]:rounded-control max-[900px]:pt-1.5 max-[900px]:pb-1 max-[900px]:text-[11px]',
-  'max-[900px]:hover:bg-transparent max-[900px]:aria-[current=page]:bg-transparent max-[900px]:aria-[current=page]:text-foreground',
+  'compact:w-auto compact:min-w-0 compact:flex-1 compact:gap-1 compact:rounded-control compact:pt-1.5 compact:pb-1 compact:text-caption',
+  'compact:hover:bg-transparent compact:aria-[current=page]:bg-transparent compact:aria-[current=page]:text-foreground',
 ].join(' ')
 
 const iconClass =
-  'grid place-items-center rounded-pill transition-control motion-safe:group-hover:-translate-y-px group-aria-[current=page]:translate-y-0 max-[900px]:h-7 max-[900px]:w-12 max-[900px]:group-hover:bg-accent max-[900px]:group-aria-[current=page]:bg-foreground max-[900px]:group-aria-[current=page]:text-card'
+  'grid place-items-center rounded-pill transition-control motion-safe:group-hover:-translate-y-px group-aria-[current=page]:translate-y-0 compact:h-7 compact:w-12 compact:group-hover:bg-accent compact:group-aria-[current=page]:bg-foreground compact:group-aria-[current=page]:text-card'
 
 /** Rail des sections, à gauche (en bas sous 900 px). */
 export function Rail({ items, current, label = 'Sections', renderLink, onSelect }: RailProps) {
   return (
     <nav
       aria-label={label}
-      className="flex w-(--rail-width) shrink-0 flex-col items-center gap-0.5 border-r border-border bg-card py-2.5 max-[900px]:w-auto max-[900px]:flex-row max-[900px]:justify-around max-[900px]:gap-1 max-[900px]:border-r-0 max-[900px]:border-t max-[900px]:px-1.5 max-[900px]:pt-1 max-[900px]:pb-[max(--spacing(1),env(safe-area-inset-bottom))]"
+      className="flex w-(--rail-width) shrink-0 flex-col items-center gap-0.5 border-r border-border bg-card py-2.5 compact:w-auto compact:flex-row compact:justify-around compact:gap-1 compact:border-r-0 compact:border-t compact:px-1.5 compact:pt-1 compact:pb-[max(--spacing(1),env(safe-area-inset-bottom))]"
     >
       {items.map((it, i) => {
         const props = {
@@ -62,7 +62,7 @@ export function Rail({ items, current, label = 'Sections', renderLink, onSelect 
         return (
           <Fragment key={it.id}>
             {it.secondary && prev && !prev.secondary ? (
-              <hr className="my-1.5 h-px w-8 border-0 bg-border max-[900px]:hidden" />
+              <hr className="my-1.5 h-px w-8 border-0 bg-border compact:hidden" />
             ) : null}
             {renderLink ? renderLink(it, props) : <a {...props} />}
           </Fragment>

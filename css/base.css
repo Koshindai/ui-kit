@@ -21,6 +21,19 @@
 :where(:root[data-theme='light']) { color-scheme: light; }
 :where(:root[data-theme='dark']) { color-scheme: dark; }
 
+/* Point de rupture des gabarits : sous 900 px, le rail passe en barre du bas et l'inspecteur
+   en tiroir. `compact:` et `wide:` partout plutôt que `max-[900px]:` recopié. */
+@custom-variant compact (@media (width < 900px));
+@custom-variant wide (@media (width >= 900px));
+
+/* Petite échelle de texte, commune aux deux styles : les composants l'utilisent plutôt que des
+   tailles arbitraires (text-[11px]…), et les apps aussi. Le reste suit l'échelle de Tailwind. */
+@theme {
+  --text-caption: 11px;   /* pastilles, touches, libellés du rail */
+  --text-label: 0.8rem;   /* intitulés en capitales (en-têtes de tableau) */
+  --text-dense: 13px;     /* texte dense : tableaux */
+}
+
 /* Contrat → classes : bg-background, text-muted-foreground, border-border, bg-primary-soft… */
 @theme inline {
   --color-background: var(--background);

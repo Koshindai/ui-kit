@@ -65,7 +65,7 @@ export function Inspector({ tabs, tab, defaultTab, onTabChange, children, label 
     <aside
       aria-label={label}
       data-open={open || undefined}
-      className="group/inspector flex min-h-0 w-(--inspector-width) shrink-0 flex-col border-l border-border bg-card max-[900px]:max-h-[50dvh] max-[900px]:w-full max-[900px]:border-t max-[900px]:border-l-0"
+      className="group/inspector flex min-h-0 w-(--inspector-width) shrink-0 flex-col border-l border-border bg-card compact:max-h-[50dvh] compact:w-full compact:border-t compact:border-l-0"
     >
       {/* Tiroir (sous 900 px seulement) : la ligne qui l'ouvre et le referme. */}
       <button
@@ -73,7 +73,7 @@ export function Inspector({ tabs, tab, defaultTab, onTabChange, children, label 
         aria-expanded={open}
         aria-controls={`${base}-body`}
         onClick={() => setOpen(!open)}
-        className="transition-control flex h-11 shrink-0 cursor-pointer items-center gap-2 px-3.5 text-left text-xs font-semibold text-foreground outline-offset-[-2px] hover:bg-accent min-[901px]:hidden"
+        className="transition-control flex h-11 shrink-0 cursor-pointer items-center gap-2 px-3.5 text-left text-xs font-semibold text-foreground outline-offset-[-2px] hover:bg-accent wide:hidden"
       >
         <span>{label}</span>
         {active && !open ? <span className="truncate font-normal text-muted-foreground">· {active.label}</span> : null}
@@ -81,7 +81,7 @@ export function Inspector({ tabs, tab, defaultTab, onTabChange, children, label 
           <path d="M6 15l6-6 6 6" />
         </svg>
       </button>
-      <div id={`${base}-body`} className="flex min-h-0 flex-1 flex-col max-[900px]:border-t max-[900px]:border-border max-[900px]:hidden max-[900px]:group-data-open/inspector:flex">
+      <div id={`${base}-body`} className="flex min-h-0 flex-1 flex-col compact:border-t compact:border-border compact:hidden compact:group-data-open/inspector:flex">
       {tabs ? (
         <div ref={listRef} role="tablist" onKeyDown={onKeyDown} className="flex shrink-0 gap-0.5 border-b border-border px-2">
           {tabs.map((t) => (

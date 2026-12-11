@@ -48,6 +48,17 @@ for (const f of files('src', ['.ts', '.tsx'])) {
   for (const m of read(f).matchAll(/(?<![\w-])dark:/g)) errors.push(`${f} : variante dark: (les couleurs suivent le mode par light-dark() dans le style).`)
 }
 
+// 5. tailwind-merge connaît les noms des groupes qui produisent des classes (src/lib/cn.ts).
+const cnSource = read('src/lib/cn.ts')
+for (const [group, g] of Object.entries(contract.groups)) {
+  if (!g.merge) continue
+  const list = cnSource.match(new RegExp(`${g.merge}:\\s*\\[([^\\]]*)\\]`))?.[1] ?? ''
+  for (const t of g.tokens) {
+    const suffix = t.replace(new RegExp(`^${g.merge}-`), '')
+    if (!list.includes(`'${suffix}'`)) errors.push(`src/lib/cn.ts : '${suffix}' manque dans ${g.merge} (groupe ${group}) ; tailwind-merge supprimerait la classe.`)
+  }
+}
+
 if (errors.length) {
   console.error(`Contrat : ${errors.length} écart(s)\n- ` + errors.join('\n- '))
   process.exit(1)

@@ -5,7 +5,7 @@ import { cn } from '../lib/cn'
 export function Table({ className, ...props }: HTMLAttributes<HTMLTableElement>) {
   return (
     <div className="w-full overflow-x-auto">
-      <table className={cn('w-full border-collapse text-[13px] tabular-nums', className)} {...props} />
+      <table className={cn('w-full border-collapse text-dense tabular-nums', className)} {...props} />
     </div>
   )
 }
@@ -36,7 +36,7 @@ export function TableHead({ className, ...props }: ThHTMLAttributes<HTMLTableCel
   return (
     <th
       scope="col"
-      className={cn('px-3 py-1.5 text-left align-bottom text-[0.8rem] font-semibold uppercase tracking-[0.06em] text-muted-foreground first:pl-2 last:pr-2', className)}
+      className={cn('px-3 py-1.5 text-left align-bottom text-label font-semibold uppercase tracking-[0.06em] text-muted-foreground first:pl-2 last:pr-2', className)}
       {...props}
     />
   )

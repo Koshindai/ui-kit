@@ -26,9 +26,9 @@ export function AppShell({ appBar, rail, inspector, statusBar, children, dotted 
     <div className="flex h-dvh min-h-0 flex-col bg-background">
       <a className="skip-link" href="#main">{skipLabel}</a>
       {appBar}
-      <div className="flex min-h-0 flex-1 max-[900px]:flex-col-reverse">
+      <div className="flex min-h-0 flex-1 compact:flex-col-reverse">
         {rail}
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col max-[900px]:order-1">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col compact:order-1">
           <main
             id="main"
             tabIndex={-1}

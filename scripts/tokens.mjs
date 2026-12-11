@@ -14,7 +14,7 @@ const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '')
 export function declarations(file) {
   let css = stripComments(read(file))
   css = removeBlocks(css, /@font-face\s*\{/g)
-  css = removeBlocks(css, /@media[^{]*\{/g)
+  css = removeBlocks(css, /@media[^{;]*\{/g)
   const out = new Map()
   for (const m of css.matchAll(/--([a-z0-9-]+)\s*:\s*([^;{}]+);/g)) out.set(m[1], m[2].trim().replace(/\s+/g, ' '))
   return out
