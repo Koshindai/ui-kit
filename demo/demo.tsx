@@ -32,11 +32,88 @@ const pick = <T extends string>(key: string, allowed: readonly T[], fallback: T)
   return v && allowed.includes(v) ? v : fallback
 }
 
-const parts = [
-  { id: 1, part: 'Top', qty: 1, size: '1200 × 450 × 27', status: <Pill tone="success">Fits</Pill> },
-  { id: 2, part: 'Legs', qty: 4, size: '820 × 70 × 70', status: <Pill tone="caution">Check</Pill> },
-  { id: 3, part: 'Rails', qty: 2, size: '1060 × 90 × 27', status: <Pill tone="destructive">Too short</Pill> },
-]
+/* Contenu de la galerie selon le style : un atelier de menuiserie (nestwright) pour Atelier,
+   une cagnotte entre amis (cagnotte) pour Organic. Les composants restent les mêmes. */
+type TableRow = { id: number; a: string; b: number; c: string; status: ReactNode }
+const COPY = {
+  atelier: {
+    heading: 'Workshop projects',
+    lede: 'Every component of the kit, as a workshop app would use it. Change the style, layout and mode from the settings button.',
+    nav: ['Projects', 'Members', 'History'],
+    newItem: 'New project',
+    iconAction: { icon: 'measure', label: 'Measure' },
+    disabledPrimary: 'Save cut list',
+    segmented: [
+      { label: 'View', options: [{ value: 'plan', label: 'Plan' }, { value: 'front', label: 'Front' }, { value: '3d', label: '3D' }] },
+      { label: 'Unit', options: [{ value: 'mm', label: 'mm' }, { value: 'in', label: 'in' }] },
+    ],
+    inContext: <><span>Waste <b>14%</b></span><Pill tone="brand">Fits the stock</Pill><Pill>Draft</Pill><Pill tone="warning">Grain across</Pill></>,
+    fields: {
+      number: { label: 'Board length', hint: 'In millimetres, before trimming.', value: '1200' },
+      invalid: { label: 'Thickness', error: 'Thicker than the stock you entered (27\u00a0mm).', value: '32' },
+      select: { label: 'Species', options: [{ value: 'oak', label: 'Oak' }, { value: 'ash', label: 'Ash' }, { value: 'walnut', label: 'Walnut' }] },
+      locked: { label: 'Supplier', hint: 'Locked by the order.', value: 'Timber & Co' },
+    },
+    small: { title: 'Hall bench', description: 'Ash, 9 parts. Edited 2 days ago.', pill: 'Fits', meta: '1200 × 450\u00a0mm' },
+    wide: { title: 'Cut list', description: 'Six parts from two oak boards, 27\u00a0mm.', body: <>Waste <b>14%</b> <Pill tone="brand">Fits the stock</Pill> <Pill tone="warning">Grain across</Pill></>, primary: 'Export' },
+    table: {
+      caption: 'Parts',
+      columns: ['Part', 'Qty', <>L × W × T <Unit>(mm)</Unit></>] as ReactNode[],
+      rows: [
+        { id: 1, a: 'Top', b: 1, c: '1200 × 450 × 27', status: <Pill tone="success">Fits</Pill> },
+        { id: 2, a: 'Legs', b: 4, c: '820 × 70 × 70', status: <Pill tone="caution">Check</Pill> },
+        { id: 3, a: 'Rails', b: 2, c: '1060 × 90 × 27', status: <Pill tone="destructive">Too short</Pill> },
+      ] as TableRow[],
+    },
+    dialog: {
+      lead: 'Deleting a board asks for confirmation first.',
+      trigger: 'Delete board…',
+      title: 'Delete this board?',
+      description: 'The three parts cut from it go back to the uncut list. This cannot be undone.',
+      keep: 'Keep it',
+      confirm: 'Delete board',
+    },
+  },
+  organic: {
+    heading: 'Your funds',
+    lede: 'Every component of the kit, as a shared-fund app would use it. Change the style, layout and mode from the settings button.',
+    nav: ['Funds', 'Friends', 'History'],
+    newItem: 'New fund',
+    iconAction: { icon: 'permit', label: 'Receipt' },
+    disabledPrimary: 'Send reminder',
+    segmented: [
+      { label: 'Show', options: [{ value: 'all', label: 'All' }, { value: 'paid', label: 'Paid' }, { value: 'pending', label: 'Pending' }] },
+      { label: 'Split', options: [{ value: 'equal', label: 'Equal' }, { value: 'custom', label: 'Custom' }] },
+    ],
+    inContext: <><span>Collected <b>68%</b></span><Pill tone="brand">On track</Pill><Pill>Draft</Pill><Pill tone="warning">Due Friday</Pill></>,
+    fields: {
+      number: { label: 'Your share', hint: 'In euros. Suggested: 40\u00a0€.', value: '40' },
+      invalid: { label: 'Deadline', error: 'The deadline is already past (2\u00a0Dec).', value: '2 Dec' },
+      select: { label: 'Split', options: [{ value: 'equal', label: 'Equally' }, { value: 'income', label: 'By income' }, { value: 'custom', label: 'Custom amounts' }] },
+      locked: { label: 'Organiser', hint: 'Only the organiser can change this.', value: 'Léa' },
+    },
+    small: { title: 'Sam’s birthday', description: '8 friends. Updated 2 hours ago.', pill: 'Funded', meta: '240\u00a0€ of 240\u00a0€' },
+    wide: { title: 'Weekend in Annecy', description: 'Shared costs for six friends, due 20\u00a0January.', body: <>Collected <b>68%</b> <Pill tone="brand">On track</Pill> <Pill tone="warning">2 late</Pill></>, primary: 'Pay my share' },
+    table: {
+      caption: 'Contributions',
+      columns: ['Friend', 'Shares', <>Amount <Unit>(€)</Unit></>] as ReactNode[],
+      rows: [
+        { id: 1, a: 'Léa', b: 1, c: '80.00', status: <Pill tone="success">Paid</Pill> },
+        { id: 2, a: 'Marc & Inès', b: 2, c: '160.00', status: <Pill tone="caution">Pending</Pill> },
+        { id: 3, a: 'Tom', b: 1, c: '0.00', status: <Pill tone="destructive">Overdue</Pill> },
+      ] as TableRow[],
+    },
+    dialog: {
+      lead: 'Closing a fund asks for confirmation first.',
+      trigger: 'Close fund…',
+      title: 'Close this fund?',
+      description: 'Pending contributions are cancelled and everyone is told. This cannot be undone.',
+      keep: 'Keep it open',
+      confirm: 'Close fund',
+    },
+  },
+} as const satisfies Record<Style, unknown>
+type Copy = (typeof COPY)[Style]
 
 /* Une famille de composants : titre court, une phrase, puis les exemples. */
 function Section({ id, title, description, children }: { id: string; title: string; description?: string; children: ReactNode }) {
@@ -64,9 +141,9 @@ function Specimen({ label, children }: { label: string; children: ReactNode }) {
 const variants = ['default', 'outline', 'secondary', 'ghost', 'destructive', 'destructive-soft', 'link'] as const
 const tones = ['neutral', 'brand', 'success', 'caution', 'warning', 'destructive'] as const
 
-function Gallery() {
+function Gallery({ c }: { c: Copy }) {
   const [open, setOpen] = useState(false)
-  const [picked, setPicked] = useState('oak')
+  const [picked, setPicked] = useState<string>(c.fields.select.options[0].value)
   return (
     <>
       <Section id="buttons" title="Buttons" description="One component; height, radius and font come from the style.">
@@ -78,8 +155,8 @@ function Gallery() {
             <Button size="sm" variant="default">Small</Button>
             <Button variant="default">Default</Button>
             <Button size="lg" variant="default">Large</Button>
-            <Button size="sm" icon="measure">Measure</Button>
-            <Button icon="measure">Measure</Button>
+            <Button size="sm" icon={c.iconAction.icon}>{c.iconAction.label}</Button>
+            <Button icon={c.iconAction.icon}>{c.iconAction.label}</Button>
           </Specimen>
           <Specimen label="Icon only">
             <IconButton label="Select" icon="select" aria-pressed />
@@ -89,14 +166,13 @@ function Gallery() {
             <IconButton label="Search" icon="search" variant="outline" />
           </Specimen>
           <Specimen label="Disabled">
-            <Button variant="default" disabled>Save cut list</Button>
-            <Button disabled>Measure</Button>
+            <Button variant="default" disabled>{c.disabledPrimary}</Button>
+            <Button disabled>{c.iconAction.label}</Button>
             <Button variant="destructive-soft" disabled>Delete</Button>
             <IconButton label="Move" icon="move" disabled />
           </Specimen>
           <Specimen label="Segmented">
-            <Segmented label="View" options={[{ value: 'plan', label: 'Plan' }, { value: 'front', label: 'Front' }, { value: '3d', label: '3D' }]} />
-            <Segmented label="Unit" options={[{ value: 'mm', label: 'mm' }, { value: 'in', label: 'in' }]} />
+            {c.segmented.map((g) => <Segmented key={g.label} label={g.label} options={[...g.options]} />)}
           </Specimen>
         </Panel>
       </Section>
@@ -107,10 +183,7 @@ function Gallery() {
             {tones.map((t) => <Pill key={t} tone={t}>{t[0].toUpperCase() + t.slice(1)}</Pill>)}
           </Specimen>
           <Specimen label="In context">
-            <span>Waste <b>14%</b></span>
-            <Pill tone="brand">Fits the stock</Pill>
-            <Pill>Draft</Pill>
-            <Pill tone="warning">Grain across</Pill>
+            {c.inContext}
           </Specimen>
           <Specimen label="Keys">
             <span className="text-muted-foreground">Press <Kbd>⌘ K</Kbd> to search, <Kbd>Esc</Kbd> to close.</span>
@@ -121,10 +194,10 @@ function Gallery() {
       <Section id="form" title="Form" description="Field ties label, hint and error to the control.">
         <Panel>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Field label="Board length" hint="In millimetres, before trimming."><Input defaultValue="1200" inputMode="numeric" /></Field>
-            <Field label="Thickness" error="Thicker than the stock you entered (27 mm)."><Input defaultValue="32" /></Field>
-            <Field label="Species"><Select value={picked} onChange={(e) => setPicked(e.currentTarget.value)} options={[{ value: 'oak', label: 'Oak' }, { value: 'ash', label: 'Ash' }, { value: 'walnut', label: 'Walnut' }]} /></Field>
-            <Field label="Supplier" hint="Locked by the order."><Input defaultValue="Timber & Co" disabled /></Field>
+            <Field label={c.fields.number.label} hint={c.fields.number.hint}><Input defaultValue={c.fields.number.value} inputMode="numeric" /></Field>
+            <Field label={c.fields.invalid.label} error={c.fields.invalid.error}><Input defaultValue={c.fields.invalid.value} /></Field>
+            <Field label={c.fields.select.label}><Select value={picked} onChange={(e) => setPicked(e.currentTarget.value)} options={[...c.fields.select.options]} /></Field>
+            <Field label={c.fields.locked.label} hint={c.fields.locked.hint}><Input defaultValue={c.fields.locked.value} disabled /></Field>
           </div>
         </Panel>
       </Section>
@@ -136,23 +209,23 @@ function Gallery() {
             <CardHeader>
               <span className="flex items-center justify-between gap-2">
                 <CardTitle>
-                  <a href="#cards" onClick={(e) => e.preventDefault()} className="text-inherit no-underline outline-offset-4 after:absolute after:inset-0 after:rounded-surface after:content-['']">Hall bench</a>
+                  <a href="#cards" onClick={(e) => e.preventDefault()} className="text-inherit no-underline outline-offset-4 after:absolute after:inset-0 after:rounded-surface after:content-['']">{c.small.title}</a>
                 </CardTitle>
                 <Icon name="cube" className="text-muted-foreground group-hover:text-foreground motion-safe:transition-colors" />
               </span>
-              <CardDescription>Ash, 9 parts. Edited 2 days ago.</CardDescription>
+              <CardDescription>{c.small.description}</CardDescription>
             </CardHeader>
-            <CardContent className="flex items-center gap-2"><Pill tone="success">Fits</Pill><span className="text-muted-foreground">1200 × 450 mm</span></CardContent>
+            <CardContent className="flex items-center gap-2"><Pill tone="success">{c.small.pill}</Pill><span className="text-muted-foreground">{c.small.meta}</span></CardContent>
           </Card>
           <Card className="md:col-span-2">
             <CardHeader>
-              <CardTitle>Cut list</CardTitle>
-              <CardDescription>Six parts from two oak boards, 27 mm.</CardDescription>
+              <CardTitle>{c.wide.title}</CardTitle>
+              <CardDescription>{c.wide.description}</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-wrap items-center gap-2">
-              Waste <b>14%</b> <Pill tone="brand">Fits the stock</Pill> <Pill tone="warning">Grain across</Pill>
+              {c.wide.body}
             </CardContent>
-            <CardFooter><Button size="sm" variant="default">Export</Button><Button size="sm" variant="ghost">Edit</Button></CardFooter>
+            <CardFooter><Button size="sm" variant="default">{c.wide.primary}</Button><Button size="sm" variant="ghost">Edit</Button></CardFooter>
           </Card>
         </div>
       </Section>
@@ -160,23 +233,23 @@ function Gallery() {
       <Section id="table" title="Table" description="Tabular figures, numeric columns aligned right.">
         <Panel>
           <DataTable
-            caption="Parts"
+            caption={c.table.caption}
             rowKey={(r) => r.id}
             columns={[
-              { key: 'part', label: 'Part' },
-              { key: 'qty', label: 'Qty', numeric: true },
-              { key: 'size', label: <>L × W × T <Unit>(mm)</Unit></>, numeric: true },
+              { key: 'a', label: c.table.columns[0] },
+              { key: 'b', label: c.table.columns[1], numeric: true },
+              { key: 'c', label: c.table.columns[2], numeric: true },
               { key: 'status', label: 'Status' },
             ]}
-            rows={parts}
+            rows={[...c.table.rows]}
           />
         </Panel>
       </Section>
 
       <Section id="dialog" title="Dialog" description="Native <dialog>: focus trap, Esc and inert background from the browser.">
         <Panel className="flex flex-wrap items-center justify-between gap-3">
-          <span className="text-muted-foreground">Deleting a board asks for confirmation first.</span>
-          <Button variant="destructive-soft" onClick={() => setOpen(true)}>Delete board…</Button>
+          <span className="text-muted-foreground">{c.dialog.lead}</span>
+          <Button variant="destructive-soft" onClick={() => setOpen(true)}>{c.dialog.trigger}</Button>
         </Panel>
       </Section>
 
@@ -196,15 +269,15 @@ function Gallery() {
       <Dialog
         open={open}
         onOpenChange={setOpen}
-        title="Delete this board?"
-        description="The three parts cut from it go back to the uncut list. This cannot be undone."
-        footer={<><Button onClick={() => setOpen(false)}>Keep it</Button><Button variant="destructive" onClick={() => setOpen(false)}>Delete board</Button></>}
+        title={c.dialog.title}
+        description={c.dialog.description}
+        footer={<><Button onClick={() => setOpen(false)}>{c.dialog.keep}</Button><Button variant="destructive" onClick={() => setOpen(false)}>{c.dialog.confirm}</Button></>}
       />
     </>
   )
 }
 
-function ShellDemo() {
+function ShellDemo({ c }: { c: Copy }) {
   const [section, setSection] = useState('plan')
   return (
     <AppShell
@@ -235,26 +308,26 @@ function ShellDemo() {
       }
       statusBar={<StatusBar label="Status bar" start={<>x 412 · y 88 mm <Pill tone="brand">Snap</Pill></>} end={<><span>Scale ≈ 1:10</span><b>100%</b></>} />}
     >
-      <div className="mx-auto flex max-w-[960px] flex-col gap-8 pb-16"><Gallery /></div>
+      <div className="mx-auto flex max-w-[960px] flex-col gap-8 pb-16"><Gallery c={c} /></div>
     </AppShell>
   )
 }
 
-function PageDemo({ name }: { name: string }) {
-  const [tab, setTab] = useState('Projects')
+function PageDemo({ name, c }: { name: string; c: Copy }) {
+  const [tab, setTab] = useState<string>(c.nav[0])
   return (
     <PageShell
       skipLabel="Skip to content"
       navLabel="Main"
       brand={<><span className="grid size-[26px] place-items-center rounded-control bg-foreground text-card"><Icon name="home" className="size-4" /></span><b className="font-display text-lg font-(--display-weight) tracking-(--display-tracking) [text-transform:var(--display-case)] max-sm:hidden">{name}</b></>}
-      nav={['Projects', 'Members', 'History'].map((n) => <a key={n} href={`#${n.toLowerCase()}`} aria-current={tab === n ? 'page' : undefined} onClick={(e) => { e.preventDefault(); setTab(n) }}>{n}</a>)}
-      actions={<Button variant="default" size="sm">New project</Button>}
+      nav={c.nav.map((n) => <a key={n} href={`#${n.toLowerCase()}`} aria-current={tab === n ? 'page' : undefined} onClick={(e) => { e.preventDefault(); setTab(n) }}>{n}</a>)}
+      actions={<Button variant="default" size="sm">{c.newItem}</Button>}
     >
       <header className="flex flex-col gap-1.5 border-b border-(--rule) pt-2 pb-5">
-        <h1 className="m-0 text-[2rem] max-sm:text-[1.6rem]">Workshop fund</h1>
-        <p className="m-0 max-w-[60ch] text-muted-foreground">Every component of the kit, as an app would use it. Change the style, layout and mode from the settings button.</p>
+        <h1 className="m-0 text-[2rem] max-sm:text-[1.6rem]">{c.heading}</h1>
+        <p className="m-0 max-w-[60ch] text-muted-foreground">{c.lede}</p>
       </header>
-      <div className="flex flex-col gap-8 pb-16"><Gallery /></div>
+      <div className="flex flex-col gap-8 pb-16"><Gallery c={c} /></div>
     </PageShell>
   )
 }
@@ -294,8 +367,9 @@ function Switcher(props: {
   }, [open])
 
   const summary = `${STYLE_LABEL[props.style]} · ${LAYOUT_LABEL[props.layout]} · ${MODE_LABEL[props.mode]}`
-  /* Au-dessus de la barre d'état (coque) et de la barre d'onglets du bas (coque, mobile). */
-  const place = props.layout === 'shell' ? 'bottom-[calc(var(--statusbar-height,--spacing(8))+--spacing(2))] max-[900px]:bottom-[calc(var(--statusbar-height,--spacing(8))+--spacing(18))]' : 'bottom-4'
+  /* Coque : au-dessus de la barre d'état ; sous 900 px, en haut à droite sous la barre d'app
+     (le bas est pris par l'inspecteur en tiroir et le rail), le panneau s'ouvrant vers le bas. */
+  const place = props.layout === 'shell' ? 'bottom-[calc(var(--statusbar-height,--spacing(8))+--spacing(2))] max-[900px]:bottom-auto max-[900px]:top-[calc(var(--appbar-height)+--spacing(2))] max-[900px]:flex-col' : 'bottom-4'
 
   return (
     /* Le bouton vient avant le panneau dans le DOM (Tab entre dans le panneau ouvert) ;
@@ -373,7 +447,8 @@ function Demo() {
 
   return (
     <>
-      {layout === 'shell' ? <ShellDemo /> : <PageDemo name={style === 'organic' ? 'Cagnotte' : 'Workshop'} />}
+      {/* Clé sur le style : la galerie repart de zéro avec le contenu de l'autre style. */}
+      {layout === 'shell' ? <ShellDemo key={style} c={COPY[style]} /> : <PageDemo key={style} name={style === 'organic' ? 'Cagnotte' : 'Workshop'} c={COPY[style]} />}
       <Switcher style={style} mode={mode} layout={layout} onStyle={setStyle} onMode={setMode} onLayout={setLayout} />
     </>
   )

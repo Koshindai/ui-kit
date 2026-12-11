@@ -14,6 +14,9 @@ export interface InspectorProps {
   /** Contenu sans onglets. */
   children?: ReactNode
   label?: string
+  /** Sous 900 px, l'inspecteur devient un tiroir replié au-dessus de la barre du bas.
+      Ouvert au départ ? (par défaut : non). */
+  defaultOpen?: boolean
 }
 
 /* Onglet : soulignement qui s'étire depuis le centre (filet au survol, couleur de l'app
@@ -26,9 +29,11 @@ const tabClass = [
 ].join(' ')
 
 /** Panneau de droite de la coque Atelier : réglages et vérifications de ce qui est sélectionné.
-    Masqué sous 900 px (l'app le montre alors en feuille du bas). */
-export function Inspector({ tabs, tab, defaultTab, onTabChange, children, label = 'Inspecteur' }: InspectorProps) {
+    Sous 900 px : tiroir pleine largeur au-dessus de la barre du bas, replié en une ligne
+    (nom et onglet courant) qui l'ouvre sur la moitié de l'écran au plus. */
+export function Inspector({ tabs, tab, defaultTab, onTabChange, children, label = 'Inspecteur', defaultOpen = false }: InspectorProps) {
   const base = useId()
+  const [open, setOpen] = useState(defaultOpen)
   const listRef = useRef<HTMLDivElement>(null)
   const [inner, setInner] = useState(defaultTab ?? tabs?.[0]?.id)
   const current = tab ?? inner
@@ -56,7 +61,26 @@ export function Inspector({ tabs, tab, defaultTab, onTabChange, children, label 
   }
 
   return (
-    <aside aria-label={label} className="flex min-h-0 w-(--inspector-width) shrink-0 flex-col border-l border-border bg-card max-[900px]:hidden">
+    <aside
+      aria-label={label}
+      data-open={open || undefined}
+      className="group/inspector flex min-h-0 w-(--inspector-width) shrink-0 flex-col border-l border-border bg-card max-[900px]:max-h-[50dvh] max-[900px]:w-full max-[900px]:border-t max-[900px]:border-l-0"
+    >
+      {/* Tiroir (sous 900 px seulement) : la ligne qui l'ouvre et le referme. */}
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={`${base}-body`}
+        onClick={() => setOpen(!open)}
+        className="transition-control flex h-11 shrink-0 cursor-pointer items-center gap-2 px-3.5 text-left text-xs font-semibold text-foreground outline-offset-[-2px] hover:bg-accent min-[901px]:hidden"
+      >
+        <span>{label}</span>
+        {active && !open ? <span className="truncate font-normal text-muted-foreground">· {active.label}</span> : null}
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="ml-auto size-4 text-muted-foreground motion-safe:transition-[rotate] motion-safe:duration-(--duration-base) motion-safe:ease-(--ease-standard) group-data-open/inspector:rotate-180">
+          <path d="M6 15l6-6 6 6" />
+        </svg>
+      </button>
+      <div id={`${base}-body`} className="flex min-h-0 flex-1 flex-col max-[900px]:border-t max-[900px]:border-border max-[900px]:hidden max-[900px]:group-data-open/inspector:flex">
       {tabs ? (
         <div ref={listRef} role="tablist" onKeyDown={onKeyDown} className="flex shrink-0 gap-0.5 border-b border-border px-2">
           {tabs.map((t) => (
@@ -90,6 +114,7 @@ export function Inspector({ tabs, tab, defaultTab, onTabChange, children, label 
         >
           {active ? active.content : children}
         </div>
+      </div>
       </div>
     </aside>
   )

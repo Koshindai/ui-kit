@@ -128,6 +128,10 @@
   --icon-stroke: 1.7;
   /* Filet entre lignes de tableau, au-dessus d'un pied de carte. */
   --rule: var(--border);
+  /* Option choisie d'un segmenté : carte bordée du filet des champs (3:1). */
+  --segmented-active: light-dark(var(--card), var(--accent));
+  --segmented-active-foreground: var(--foreground);
+  --segmented-active-edge: var(--input);
   --body-size: 13px;
   --body-leading: 1.45;
 

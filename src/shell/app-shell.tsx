@@ -28,7 +28,7 @@ export function AppShell({ appBar, rail, inspector, statusBar, children, dotted 
       {appBar}
       <div className="flex min-h-0 flex-1 max-[900px]:flex-col-reverse">
         {rail}
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col max-[900px]:order-1">
           <main
             id="main"
             tabIndex={-1}
@@ -41,6 +41,8 @@ export function AppShell({ appBar, rail, inspector, statusBar, children, dotted 
           </main>
           {statusBar}
         </div>
+        {/* Sous 900 px (colonne inversée) : zone de travail en haut, puis l'inspecteur en
+            tiroir, puis le rail en barre du bas (l'ordre 1 remonte la zone de travail). */}
         {inspector}
       </div>
     </div>

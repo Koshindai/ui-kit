@@ -75,7 +75,7 @@ import { cn } from 'ui-kit/lib/cn'
 
 | Famille | Noms |
 |---|---|
-| Couleurs | `background`, `foreground`, `card`, `card-foreground`, `popover`, `popover-foreground`, `muted`, `muted-foreground`, `secondary`, `secondary-foreground`, `accent` (survol, pas la couleur de l'app), `accent-foreground`, `border`, `input`, `ring`, `primary`, `primary-foreground`, `primary-soft`, `primary-ink`, `success`, `success-soft`, `caution`, `caution-soft`, `warning`, `warning-soft`, `destructive`, `destructive-soft`, `destructive-foreground`, `scrim`, `rule` (filet entre lignes, pied de carte) |
+| Couleurs | `background`, `foreground`, `card`, `card-foreground`, `popover`, `popover-foreground`, `muted`, `muted-foreground`, `secondary`, `secondary-foreground`, `accent` (survol, pas la couleur de l'app), `accent-foreground`, `border`, `input`, `ring`, `primary`, `primary-foreground`, `primary-soft`, `primary-ink`, `success`, `success-soft`, `caution`, `caution-soft`, `warning`, `warning-soft`, `destructive`, `destructive-soft`, `destructive-foreground`, `scrim`, `rule` (filet entre lignes, pied de carte), `segmented-active`, `segmented-active-foreground`, `segmented-active-edge` (option choisie d'un segmenté : carte bordée en Atelier, aplat de l'app en Organic) |
 | Polices | `font-sans`, `font-display`, `font-control` |
 | Titres | `display-weight`, `display-case`, `display-tracking` |
 | Forme | `radius-inner`, `radius-control`, `radius-surface`, `radius-overlay`, `radius-pill`, `card-border`, `icon-stroke` |
@@ -91,7 +91,7 @@ Les espacements sont ceux de Tailwind (pas de 4 px), communs aux deux styles. Un
 | Fichier | Exporte | Notes |
 |---|---|---|
 | `ui/button` | `Button`, `IconButton`, `buttonVariants` | variants shadcn : `default` (action principale), `outline` (par défaut), `secondary`, `ghost`, `destructive` (plein : la confirmation), `destructive-soft` (le bouton qui l'ouvre), `link` ; tailles `default`, `sm`, `lg`, `icon`, `icon-sm`, toutes tirées de `control-height`. Désactivé : état neutre `muted`. `IconButton` exige un `label`. |
-| `ui/segmented` | `Segmented` | choix exclusif court : groupe radio (flèches, Début, Fin), option choisie bordée de `input`. |
+| `ui/segmented` | `Segmented` | choix exclusif court : groupe radio (flèches, Début, Fin), option choisie aux couleurs `segmented-active*` du style. |
 | `ui/field` | `Field` | relie étiquette, aide et erreur au contrôle (`aria-describedby`, `aria-invalid`) ; l'erreur a une icône, un fond et un bord doublés. |
 | `ui/input`, `ui/select` | `Input`, `Select` | `Select` natif. |
 | `ui/pill` | `Pill`, `pillVariants` | tons `neutral`, `brand`, `success`, `caution`, `warning`, `destructive` (Badge chez shadcn). |
@@ -100,7 +100,7 @@ Les espacements sont ceux de Tailwind (pas de 4 px), communs aux deux styles. Un
 | `ui/table` | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`, `DataTable` | chiffres tabulaires, colonnes `numeric` à droite ; `Unit` garde la casse d'une unité dans un en-tête en capitales. |
 | `ui/dialog` | `Dialog` | sur `<dialog>` natif : focus, Échap et fond inerte gérés par le navigateur ; le focus revient au déclencheur, même après un clic sur le voile. |
 | `ui/icon` | `Icon`, `iconNames` | icônes de nestwright, trait `icon-stroke` (Atelier 1,7, Organic 2,25) ; sinon Lucide au même trait. |
-| `shell/*` | `AppShell`, `AppBar`, `Rail`, `Inspector`, `StatusBar` | gabarit Atelier ; `Rail` accepte `renderLink` pour le `<Link>` d'Inertia. |
+| `shell/*` | `AppShell`, `AppBar`, `Rail`, `Inspector`, `StatusBar` | gabarit Atelier ; `Rail` accepte `renderLink` pour le `<Link>` d'Inertia. Sous 900 px, l'`Inspector` devient un tiroir replié au-dessus du rail (`defaultOpen` pour l'ouvrir au départ). |
 | `page/page-shell` | `PageShell` | gabarit Page. |
 
 À venir : `CommandPalette` (⌘K), menus, info-bulles, toasts.

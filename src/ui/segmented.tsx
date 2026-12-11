@@ -25,7 +25,7 @@ const optionRadius = 'rounded-[max(0px,calc(var(--radius-control)-2px))]'
 /** Choix exclusif entre 2 à 5 options courtes, toutes visibles (vue, unité).
     Groupe de boutons radio (motif WAI-ARIA) : Tab entre dans le groupe sur l'option choisie,
     les flèches, Début et Fin changent le choix. Un indicateur glisse sous l'option choisie,
-    avec un filet `--input` (3:1) pour que l'état ne repose pas sur une nuance de fond ;
+    avec un filet (`--segmented-active-edge`, 3:1) ou un aplat franc pour que l'état ne repose pas sur une nuance de fond ;
     avant la première mesure, l'option choisie porte elle-même le fond. */
 export function Segmented<T extends string>({ label, options, value, defaultValue, onChange, className }: SegmentedProps<T>) {
   const [inner, setInner] = useState<T | undefined>(defaultValue ?? options[0]?.value)
@@ -73,7 +73,9 @@ export function Segmented<T extends string>({ label, options, value, defaultValu
     groupRef.current?.querySelectorAll<HTMLButtonElement>('[role=radio]')[next]?.focus()
   }
 
-  const selectedBg = 'bg-[light-dark(var(--card),var(--accent))] shadow-[0_0_0_1px_var(--input),var(--shadow-sm)]'
+  /* Couleurs de l'option choisie prises sur le style : carte bordée en Atelier, aplat de la
+     couleur de l'app en Organic (comme cagnotte). */
+  const selectedBg = 'bg-(--segmented-active) shadow-[0_0_0_1px_var(--segmented-active-edge),var(--shadow-sm)]'
 
   return (
     <div
@@ -108,9 +110,9 @@ export function Segmented<T extends string>({ label, options, value, defaultValu
             className={cn(
               'transition-control h-full cursor-pointer select-none px-2.5 text-xs font-semibold text-muted-foreground',
               optionRadius,
-              'hover:bg-[color-mix(in_oklab,var(--card)_55%,transparent)] hover:text-foreground aria-checked:text-foreground aria-checked:hover:bg-transparent',
+              'hover:bg-[color-mix(in_oklab,var(--card)_55%,transparent)] hover:text-foreground aria-checked:text-(--segmented-active-foreground) aria-checked:hover:bg-transparent',
               'focus-visible:outline-offset-0 disabled:pointer-events-none disabled:opacity-45',
-              indicator ? null : 'aria-checked:bg-[light-dark(var(--card),var(--accent))] aria-checked:shadow-[0_0_0_1px_var(--input)]'
+              indicator ? null : 'aria-checked:bg-(--segmented-active) aria-checked:shadow-[0_0_0_1px_var(--segmented-active-edge)]'
             )}
           >
             {o.label}

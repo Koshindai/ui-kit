@@ -125,6 +125,10 @@
   --icon-stroke: 2.25;          /* trait plus gras, à côté d'une display grasse */
   /* Organic préfère le blanc aux règles : filet très pâle entre les lignes. */
   --rule: #efe4d2;
+  /* Option choisie d'un segmenté : aplat terre cuite, texte blanc (6,8:1), comme cagnotte. */
+  --segmented-active: var(--primary);
+  --segmented-active-foreground: var(--primary-foreground);
+  --segmented-active-edge: transparent;
   --body-size: 15px;
   --body-leading: 1.55;
   /* Gabarits : barre un peu plus haute qu'en Atelier (contrôles de 36 px) ; coque reprise d'Atelier. */
