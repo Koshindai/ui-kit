@@ -1,8 +1,9 @@
 /* Démonstration : la même galerie dans les deux styles, les deux gabarits et les deux modes,
-   avec un sélecteur en bas à droite. Construite par `npm run demo` dans demo-dist/,
-   lancée par ./demo.sh. Réglages repris dans l'adresse : ?style=organic&mode=dark&layout=page */
+   avec un sélecteur en bas à droite. Servie par Vite : `npm run dev` ou ./demo.sh. Réglages repris dans l'adresse : ?style=organic&mode=dark&layout=page */
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import atelierCss from './atelier.css?url'
+import organicCss from './organic.css?url'
 import { Button, IconButton } from '../src/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Panel } from '../src/ui/card'
 import { Dialog } from '../src/ui/dialog'
@@ -202,7 +203,8 @@ function Demo() {
 
   useEffect(() => {
     const link = document.getElementById('style-css') as HTMLLinkElement
-    if (!link.href.endsWith(`/${style}.css`)) link.href = `./${style}.css`
+    const href = style === 'organic' ? organicCss : atelierCss
+    if (link.getAttribute('href') !== href) link.href = href
     const root = document.documentElement
     if (mode === 'system') delete root.dataset.theme
     else root.dataset.theme = mode
@@ -218,5 +220,8 @@ function Demo() {
     </>
   )
 }
+
+/* Pose le bon style avant le premier rendu, pour éviter un éclair du mauvais. */
+;(document.getElementById('style-css') as HTMLLinkElement).href = params.get('style') === 'organic' ? organicCss : atelierCss
 
 createRoot(document.getElementById('root')!).render(<Demo />)

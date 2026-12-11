@@ -106,16 +106,23 @@ Les espacements sont ceux de Tailwind (pas de 4 px), communs aux deux styles. Un
 ## Démonstration
 
 ```bash
+npm run dev
+```
+
+ou, si `npm` n'est pas encore dans le terminal :
+
+```bash
 ./demo.sh
 ```
 
-Le script charge Node par nvm si le terminal ne le connaît pas, installe les dépendances au premier lancement, construit la page, la sert en local et l'ouvre dans le navigateur (Ctrl+C pour arrêter).
+Vite sert la page sur http://localhost:5180 et l'ouvre ; toute modification d'un composant ou d'un CSS s'affiche aussitôt (rechargement à chaud). Ctrl+C pour arrêter. `./demo.sh` charge Node par nvm si besoin et installe les dépendances au premier lancement.
 
-Tout se règle ensuite dans la page, par le panneau en bas à droite : **style** (Atelier, Organic), **gabarit** (coque avec rail et inspecteur, ou page simple) et **mode** (système, clair, sombre). Les réglages restent dans l'adresse (`?style=organic&mode=dark&layout=page`), qu'on peut garder en favori. `./demo.sh organic`, `./demo.sh dark` et `./demo.sh page` ouvrent directement une combinaison.
+Tout se règle dans la page, par le panneau en bas à droite : **style** (Atelier, Organic), **gabarit** (coque avec rail et inspecteur, ou page simple) et **mode** (système, clair, sombre). Les réglages restent dans l'adresse (`?style=organic&mode=dark&layout=page`). `./demo.sh organic`, `./demo.sh dark` et `./demo.sh page` ouvrent directement une combinaison.
 
 La même galerie s'affiche dans les deux styles : c'est la preuve que les composants ne supposent rien du style.
 
-Vérifier les types : `npm run typecheck`.
+- `npm run demo:build` : version statique dans `demo-dist/`.
+- `npm run typecheck` : vérification des types.
 
 ## Polices
 

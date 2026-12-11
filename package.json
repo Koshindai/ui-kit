@@ -4,7 +4,9 @@
   "private": true,
   "description": "Design system commun des apps perso : contrat de jetons, styles Atelier et Organic, composants React pour Tailwind 4.",
   "type": "module",
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
     "./css/*": "./css/*",
     "./fonts/*": "./fonts/*",
@@ -15,11 +17,10 @@
     "./apps.json": "./apps.json"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "demo:css": "tailwindcss -i demo/atelier.css -o demo-dist/atelier.css && tailwindcss -i demo/organic.css -o demo-dist/organic.css",
-    "demo:js": "esbuild demo/demo.tsx --bundle --format=esm --jsx=automatic --outfile=demo-dist/demo.js --define:process.env.NODE_ENV='\"production\"'",
-    "demo:html": "cp demo/index.html demo-dist/index.html",
-    "demo": "npm run demo:css && npm run demo:js && npm run demo:html"
+    "dev": "vite",
+    "demo": "vite",
+    "demo:build": "vite build",
+    "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
     "react": ">=19",
@@ -32,13 +33,14 @@
   },
   "devDependencies": {
     "@fontsource-variable/inter": "^5.2.6",
-    "@tailwindcss/cli": "^4.1.11",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
-    "esbuild": "^0.25.6",
+    "@vitejs/plugin-react": "^6.3.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "tailwindcss": "^4.1.11",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "vite": "^8.4.2"
   }
 }

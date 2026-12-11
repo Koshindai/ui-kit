@@ -4,15 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ui-kit</title>
-  <link id="style-css" rel="stylesheet" href="./atelier.css">
-  <script>
-    /* Charge le bon style avant le premier rendu, pour éviter un éclair du mauvais. */
-    var s = new URLSearchParams(location.search).get('style');
-    if (s === 'organic') document.getElementById('style-css').href = './organic.css';
-  </script>
+  <!-- Le style (atelier.css ou organic.css) est posé ici par demo.tsx avant le premier rendu. -->
+  <link id="style-css" rel="stylesheet">
 </head>
 <body>
   <div id="root"></div>
-  <script type="module" src="./demo.js"></script>
+  <script type="module" src="./demo.tsx"></script>
 </body>
 </html>
