@@ -1,0 +1,43 @@
+{
+  "name": "ui-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Design system commun des apps perso : contrat de jetons, styles Atelier et Organic, composants React pour Tailwind 4.",
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "exports": {
+    "./css/*": "./css/*",
+    "./fonts/*": "./fonts/*",
+    "./ui/*": "./src/ui/*.tsx",
+    "./shell/*": "./src/shell/*.tsx",
+    "./page/*": "./src/page/*.tsx",
+    "./lib/*": "./src/lib/*.ts",
+    "./apps.json": "./apps.json"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "demo:css": "tailwindcss -i demo/atelier.css -o demo-dist/atelier.css && tailwindcss -i demo/organic.css -o demo-dist/organic.css",
+    "demo:js": "esbuild demo/demo.tsx --bundle --format=esm --jsx=automatic --outfile=demo-dist/demo.js --define:process.env.NODE_ENV='\"production\"'",
+    "demo": "npm run demo:css && npm run demo:js"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "tailwindcss": ">=4.1"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.2.6",
+    "@tailwindcss/cli": "^4.1.11",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "esbuild": "^0.25.6",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.11",
+    "typescript": "^5.8.3"
+  }
+}

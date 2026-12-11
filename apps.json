@@ -1,0 +1,10 @@
+{
+  "$comment": "Liste des apps pour le hub. url : adresse en ligne ou locale, à compléter.",
+  "apps": [
+    { "id": "nestwright", "name": "nestwright", "description": "Plans et dossier de permis d'une maison.", "style": "atelier", "layout": "app-shell", "accent": "#2e6e52", "icon": "plan", "url": null },
+    { "id": "benchwright", "name": "Benchwright", "description": "Apprendre la menuiserie, projet par projet.", "style": "atelier", "layout": "app-shell", "accent": null, "icon": "measure", "url": null },
+    { "id": "ecostack", "name": "EcoStack", "description": "Éco-construction.", "style": "atelier", "layout": "page", "accent": "#587339", "icon": "site", "url": null },
+    { "id": "cagnotte", "name": "Cagnotte", "description": "Cagnottes de groupe.", "style": "organic", "layout": "page", "accent": "#8c491a", "icon": "home", "url": null },
+    { "id": "adonis-starter", "name": "adonis-starter", "description": "Point de départ des nouvelles apps.", "style": "atelier", "layout": "page", "accent": null, "icon": "cube", "url": null }
+  ]
+}

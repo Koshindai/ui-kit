@@ -1,0 +1,120 @@
+/*
+  ui-kit · style Atelier — nestwright, Benchwright, EcoStack, adonis-starter, le hub.
+  Valeurs reprises du code de nestwright (inertia/css/plans.css, shell.css), avec Inter.
+  Donne une valeur à chaque nom du contrat (voir README) ; à importer AVANT base.css.
+  Clair et sombre : chaque couleur s'écrit light-dark(clair, sombre) et suit color-scheme,
+  réglé par base.css d'après <html data-theme>.
+*/
+
+/* Inter, variable (400 à 700 dans un seul fichier par sous-ensemble). */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/inter-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/inter-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+/* Barlow Condensed : 500, 600, 700, latin et latin-ext. */
+@font-face { font-family: 'Barlow Condensed'; font-weight: 500; font-display: swap;
+  src: url('../fonts/barlow-condensed-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 500; font-display: swap;
+  src: url('../fonts/barlow-condensed-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; font-display: swap;
+  src: url('../fonts/barlow-condensed-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; font-display: swap;
+  src: url('../fonts/barlow-condensed-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-display: swap;
+  src: url('../fonts/barlow-condensed-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-display: swap;
+  src: url('../fonts/barlow-condensed-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* Ce que Tailwind transforme en classes : font-sans, font-display, font-control,
+   rounded-control, rounded-surface…, shadow-sm… (static : toujours émis, les composants
+   les lisent aussi en var()). */
+@theme static {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-control: var(--font-sans);
+
+  --radius-inner: 5px;
+  --radius-control: 7px;
+  --radius-surface: 10px;
+  --radius-overlay: 14px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px light-dark(rgba(31, 38, 35, 0.06), rgba(0, 0, 0, 0.3));
+  --shadow-md: 0 1px 2px light-dark(rgba(31, 38, 35, 0.06), rgba(0, 0, 0, 0.3)),
+    0 8px 24px light-dark(rgba(31, 38, 35, 0.08), rgba(0, 0, 0, 0.35));
+  --shadow-lg: 0 12px 32px light-dark(rgba(31, 38, 35, 0.16), rgba(0, 0, 0, 0.45));
+  --shadow-lift: 0 24px 64px light-dark(rgba(31, 38, 35, 0.28), rgba(0, 0, 0, 0.5));
+}
+
+:root {
+  /* Couleurs du contrat (noms shadcn + ui-kit). */
+  --background: light-dark(#f4f1ea, #121716);
+  --foreground: light-dark(#1f2623, #e3ebe8);
+  --card: light-dark(#ffffff, #1a2120);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --muted: light-dark(#efebe2, #232c2b);
+  --muted-foreground: light-dark(#5b625e, #98a7a2);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: light-dark(#f3f2ed, #232c2b); /* survol, PAS la couleur de l'app */
+  --accent-foreground: var(--foreground);
+  --border: light-dark(#e2dccf, #2e3937);
+  --input: var(--border);
+
+  /* Couleur de l'app : vert de nestwright par défaut, redéfinie par chaque app. */
+  --primary: light-dark(#2e6e52, #5cc49a);
+  --primary-foreground: light-dark(#ffffff, #121716);
+  --primary-soft: light-dark(#e6efeb, #173a2e);
+  --primary-ink: light-dark(#1f4d39, #9be0c3);
+  --ring: var(--primary);
+
+  --success: light-dark(#2e6e52, #5cc49a);
+  --success-soft: light-dark(#d9efe6, #173a2e);
+  --caution: light-dark(#7a4e0c, #e0b060);
+  --caution-soft: light-dark(#f5e6c8, #3a2f1a);
+  --warning: light-dark(#7a3a0e, #e8b98a);
+  --warning-soft: light-dark(#fbf1e8, #33261b);
+  --destructive: light-dark(#a83a2e, #ec7a6b);
+  --destructive-soft: light-dark(#f7e1dd, #3a2320);
+  --scrim: light-dark(rgba(31, 38, 35, 0.28), rgba(0, 0, 0, 0.5));
+
+  /* Forme, titres et densité. */
+  --display-weight: 600;
+  --display-case: uppercase;
+  --display-tracking: 0.05em;
+  --card-border: var(--border);
+  --control-height: 30px;
+  --field-height: 36px;
+  --control-weight: 500;
+  --body-size: 13px;
+  --body-leading: 1.45;
+
+  /* Gabarit Atelier (coque). */
+  --appbar-height: 48px;
+  --rail-width: 72px;
+  --inspector-width: 356px;
+  --statusbar-height: 32px;
+}

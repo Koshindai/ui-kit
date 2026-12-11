@@ -1,0 +1,111 @@
+/*
+  ui-kit · style Organic — cagnotte.
+  Valeurs reprises de cagnotte (inertia/css/app.css et _design/…/design-system/styles.css) :
+  crème et terre cuite, Caprasimo pour les titres et les boutons, Figtree pour le texte,
+  boutons en pilule, cartes pleines sans filet, ombres teintées de brun.
+  Clair seulement pour l'instant. À importer AVANT base.css.
+*/
+
+@font-face {
+  font-family: 'Caprasimo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/caprasimo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Caprasimo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/caprasimo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/figtree-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/figtree-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme static {
+  --font-sans: 'Figtree', system-ui, sans-serif;
+  --font-display: 'Caprasimo', system-ui, sans-serif;
+  --font-control: var(--font-display);
+
+  --radius-inner: 8px;
+  --radius-control: 999px;
+  --radius-surface: 16px;
+  --radius-overlay: 28px;
+  --radius-pill: 999px;
+
+  /* Deux couches par ombre, contact et ambiance, teintées du brun #3d2a18. */
+  --shadow-sm: 0 1px 2px rgba(61, 42, 24, 0.12), 0 2px 6px -2px rgba(61, 42, 24, 0.1);
+  --shadow-md: 0 1px 2px rgba(61, 42, 24, 0.08), 0 8px 24px -8px rgba(61, 42, 24, 0.24);
+  --shadow-lg: 0 2px 4px rgba(61, 42, 24, 0.08), 0 24px 48px -16px rgba(61, 42, 24, 0.32);
+  --shadow-lift: 0 2px 4px rgba(61, 42, 24, 0.08), 0 24px 48px -16px rgba(61, 42, 24, 0.32);
+}
+
+:root,
+:root[data-theme] {
+  color-scheme: light; /* pas de sombre : on ignore data-theme */
+
+  --background: #f5ead8;
+  --foreground: #201e1d;
+  --card: #ebddc5;              /* surface pleine (cagnotte --color-surface) */
+  --card-foreground: var(--foreground);
+  --popover: #f9f4ed;           /* neutral-100 : modales et menus, plus clairs que le fond */
+  --popover-foreground: var(--foreground);
+  --muted: #eee7db;             /* neutral-200 */
+  --muted-foreground: #645c50;  /* neutral-700 : 5,5:1 sur le fond, 4,9:1 sur card */
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: #e6dbca;            /* survol : l'encre à 7 % sur le fond */
+  --accent-foreground: var(--foreground);
+  --border: #d6cbb9;            /* l'encre à 16 % sur le fond (cagnotte --color-divider) */
+  --input: var(--border);
+
+  /* Couleur de l'app : la terre cuite. L'aplat prend la teinte 700 (#c67139 ne donnait que 3,0:1). */
+  --primary: #8c491a;           /* blanc dessus : 6,8:1 ; sur le fond : 5,7:1 */
+  --primary-foreground: #ffffff;
+  --primary-soft: #ffe1d0;      /* accent-200 */
+  --primary-ink: #643312;       /* accent-800 : 8,4:1 sur primary-soft */
+  --ring: var(--primary);
+
+  --success: #56633f;           /* accent-2-700 (vert sauge) : 6,0:1 sur success-soft */
+  --success-soft: #f0fae1;
+  --caution: #7a4e0c;
+  --caution-soft: #f5e6c8;
+  --warning: #7a3a0e;
+  --warning-soft: #fbf1e8;
+  --destructive: #a83a2e;       /* 5,3:1 sur le fond */
+  --destructive-soft: #f7e1dd;
+  --scrim: rgba(32, 30, 29, 0.32);
+
+  --display-weight: 400;
+  --display-case: none;
+  --display-tracking: -0.015em;
+  --card-border: transparent;
+  --control-height: 36px;
+  --field-height: 36px;
+  --control-weight: 400;
+  --body-size: 15px;
+  --body-leading: 1.55;
+}

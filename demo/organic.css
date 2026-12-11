@@ -1,0 +1,5 @@
+/* Page de démonstration, style organic : exactement ce qu'une app écrit. */
+@import "tailwindcss";
+@import "../css/organic.css";
+@import "../css/base.css";
+@source "./";

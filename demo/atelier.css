@@ -1,0 +1,5 @@
+/* Page de démonstration, style atelier : exactement ce qu'une app écrit. */
+@import "tailwindcss";
+@import "../css/atelier.css";
+@import "../css/base.css";
+@source "./";
