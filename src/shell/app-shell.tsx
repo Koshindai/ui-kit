@@ -9,6 +9,8 @@ export interface AppShellProps {
   children: ReactNode
   /** Fond pointillé de la zone de travail (par défaut : oui). */
   dotted?: boolean
+  /** Lien d'évitement (français par défaut). */
+  skipLabel?: string
 }
 
 /* Pointillé du plan de travail : un point net de 1 px centré dans chaque case de 20 px
@@ -19,10 +21,10 @@ const dots =
 
 /** Gabarit Atelier : barre en haut, rail à gauche, zone de travail, inspecteur à droite,
     barre d'état en bas. Occupe toute la fenêtre. */
-export function AppShell({ appBar, rail, inspector, statusBar, children, dotted = true }: AppShellProps) {
+export function AppShell({ appBar, rail, inspector, statusBar, children, dotted = true, skipLabel = 'Aller au contenu' }: AppShellProps) {
   return (
     <div className="flex h-dvh min-h-0 flex-col bg-background">
-      <a className="skip-link" href="#main">Aller au contenu</a>
+      <a className="skip-link" href="#main">{skipLabel}</a>
       {appBar}
       <div className="flex min-h-0 flex-1 max-[900px]:flex-col-reverse">
         {rail}

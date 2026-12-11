@@ -19,9 +19,9 @@ export interface InspectorProps {
 /* Onglet : soulignement qui s'étire depuis le centre (filet au survol, couleur de l'app
    quand il est actif). */
 const tabClass = [
-  'relative h-10 cursor-pointer px-2.5 text-xs font-medium text-muted-foreground outline-offset-[-2px] hover:text-foreground motion-safe:transition-colors motion-safe:duration-150',
+  'relative h-10 cursor-pointer px-2.5 text-xs font-medium text-muted-foreground outline-offset-[-2px] hover:text-foreground transition-control',
   'aria-selected:font-semibold aria-selected:text-foreground',
-  "after:absolute after:inset-x-1.5 after:bottom-0 after:h-0.5 after:scale-x-0 after:rounded-pill after:bg-border after:content-[''] motion-safe:after:transition-[scale,background-color] motion-safe:after:duration-200 motion-safe:after:ease-out",
+  "after:absolute after:inset-x-1.5 after:bottom-0 after:h-0.5 after:scale-x-0 after:rounded-pill after:bg-border after:content-[''] motion-safe:after:transition-[scale,background-color] motion-safe:after:duration-(--duration-base) motion-safe:after:ease-(--ease-standard)",
   'hover:after:scale-x-100 aria-selected:after:scale-x-100 aria-selected:after:bg-primary',
 ].join(' ')
 
@@ -86,7 +86,7 @@ export function Inspector({ tabs, tab, defaultTab, onTabChange, children, label 
         {/* Clé sur l'onglet : le contenu entre en fondu à chaque changement. */}
         <div
           key={active?.id}
-          className="flex flex-col gap-3 motion-safe:transition-[opacity,translate] motion-safe:duration-200 motion-safe:ease-out motion-safe:starting:translate-y-1 motion-safe:starting:opacity-0"
+          className="flex flex-col gap-3 motion-safe:transition-[opacity,translate] motion-safe:duration-(--duration-base) motion-safe:ease-(--ease-standard) motion-safe:starting:translate-y-1 motion-safe:starting:opacity-0"
         >
           {active ? active.content : children}
         </div>

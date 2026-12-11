@@ -15,6 +15,7 @@ export interface AppBarProps {
   /** Ouvre la palette ⌘K ; sans lui, pas de bouton de recherche. */
   onSearch?: () => void
   searchText?: string
+  /** Nom annoncé ; par défaut le texte visible et le raccourci (le nom doit contenir ce qu'on lit, WCAG 2.5.3). */
   searchLabel?: string
   shortcut?: string
   crumbLabel?: string
@@ -30,7 +31,7 @@ const sep = (
 /** Barre du haut de la coque Atelier : logo, fil d'Ariane, actions, recherche. */
 export function AppBar({
   title, page, children, actions, logo = 'home', onSearch,
-  searchText = 'Aller à, chercher…', searchLabel = 'Chercher ou lancer une commande',
+  searchText = 'Aller à, chercher…', searchLabel,
   shortcut = '⌘ K', crumbLabel = "Fil d'Ariane",
 }: AppBarProps) {
   return (
@@ -54,8 +55,9 @@ export function AppBar({
           <button
             type="button"
             onClick={onSearch}
-            aria-label={searchLabel}
-            className="group flex h-(--control-height) min-w-[200px] cursor-pointer items-center gap-2 rounded-control border border-border bg-background px-2.5 text-muted-foreground hover:border-ring/40 hover:bg-card hover:text-foreground hover:shadow-sm motion-safe:transition-[background-color,border-color,color,box-shadow] motion-safe:duration-150 max-md:size-(--control-height) max-md:min-w-0 max-md:justify-center max-md:px-0"
+            aria-label={searchLabel ?? `${searchText} (${shortcut})`}
+            aria-keyshortcuts="Meta+K"
+            className="group flex h-(--control-height) min-w-[200px] cursor-pointer items-center gap-2 rounded-control border border-border bg-background px-2.5 text-muted-foreground hover:border-ring/40 hover:bg-card hover:text-foreground hover:shadow-sm transition-control max-md:size-(--control-height) max-md:min-w-0 max-md:justify-center max-md:px-0"
           >
             <Icon name="search" size="sm" className="shrink-0" />
             <span className="max-md:sr-only">{searchText}</span>

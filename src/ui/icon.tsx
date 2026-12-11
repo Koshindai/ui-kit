@@ -1,8 +1,9 @@
 import type { SVGProps } from 'react'
 import { cn } from '../lib/cn'
 
-/* Icônes au trait de nestwright (grille 24 × 24, trait 1,7, bouts arrondis).
-   Pour les autres, Lucide au même trait : <SomeIcon strokeWidth={1.7} />. */
+/* Icônes au trait de nestwright (grille 24 × 24, bouts arrondis). Le trait vient du style,
+   `--icon-stroke` (Atelier 1,7, Organic 2,25) ; `sm` l'épaissit de 0,3.
+   Pour les autres, Lucide au même trait : <SomeIcon className="[stroke-width:var(--icon-stroke)]" />. */
 const PATHS = {
   home: ['M3 12l9-7 9 7', 'M5 11v8h14v-8'],
   plan: ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'M12 3.5v8.5l6 3'],
@@ -17,6 +18,7 @@ const PATHS = {
   move: ['M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3'],
   pin: ['M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'],
   search: ['M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z', 'M16 16l4 4'],
+  alert: ['M12 3.5l9 16H3z', 'M12 10v4.5M12 17.2v.01'],
 } as const
 
 export type IconName = keyof typeof PATHS
@@ -24,7 +26,7 @@ export const iconNames = Object.keys(PATHS) as IconName[]
 
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'name'> {
   name: IconName
-  /** `sm` : 15 px, trait 2. Par défaut : 18 px, trait 1,7. */
+  /** `sm` : 15 px. Par défaut : 18 px. */
   size?: 'sm' | 'md'
 }
 
@@ -38,8 +40,11 @@ export function Icon({ name, size = 'md', className, ...props }: IconProps) {
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
-      strokeWidth={size === 'sm' ? 2 : 1.7}
-      className={cn('shrink-0', size === 'sm' ? 'size-[15px]' : 'size-[18px]', className)}
+      className={cn(
+        'shrink-0',
+        size === 'sm' ? 'size-[15px] [stroke-width:calc(var(--icon-stroke,1.7)+0.3)]' : 'size-[18px] [stroke-width:var(--icon-stroke,1.7)]',
+        className
+      )}
       {...props}
     >
       {PATHS[name].map((d) => (

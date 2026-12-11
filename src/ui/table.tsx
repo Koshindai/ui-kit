@@ -16,6 +16,8 @@ export function TableBody({ className, ...props }: HTMLAttributes<HTMLTableSecti
     <tbody
       className={cn(
         '[&>tr]:transition-colors [&>tr]:duration-(--duration-fast) [&>tr]:ease-(--ease-standard) [&>tr:hover]:bg-[color-mix(in_oklab,var(--accent)_70%,transparent)]',
+        /* Bande de survol aux bouts arrondis (au rayon intérieur du style). */
+        '[&>tr:hover>td:first-child]:rounded-l-inner [&>tr:hover>td:last-child]:rounded-r-inner',
         className
       )}
       {...props}
@@ -23,19 +25,24 @@ export function TableBody({ className, ...props }: HTMLAttributes<HTMLTableSecti
   )
 }
 export function TableRow({ className, ...props }: HTMLAttributes<HTMLTableRowElement>) {
-  return <tr className={cn('border-b border-border', className)} {...props} />
+  return <tr className={cn('border-b border-(--rule)', className)} {...props} />
+}
+/* En-têtes en petites capitales espacées. Une unité doit garder sa casse (« mm », pas « MM ») :
+   la mettre dans <Unit>, ou `label: <>Length <Unit>(mm)</Unit></>` dans DataTable. */
+export function Unit({ className, ...props }: HTMLAttributes<HTMLSpanElement>) {
+  return <span className={cn('normal-case tracking-normal', className)} {...props} />
 }
 export function TableHead({ className, ...props }: ThHTMLAttributes<HTMLTableCellElement>) {
   return (
     <th
       scope="col"
-      className={cn('px-1 py-1.5 text-left align-bottom text-[0.8rem] font-semibold uppercase tracking-[0.06em] text-muted-foreground', className)}
+      className={cn('px-3 py-1.5 text-left align-bottom text-[0.8rem] font-semibold uppercase tracking-[0.06em] text-muted-foreground first:pl-2 last:pr-2', className)}
       {...props}
     />
   )
 }
 export function TableCell({ className, ...props }: TdHTMLAttributes<HTMLTableCellElement>) {
-  return <td className={cn('px-1 py-1.5 text-left align-top', className)} {...props} />
+  return <td className={cn('px-3 py-1.5 text-left align-top first:pl-2 last:pr-2', className)} {...props} />
 }
 
 export interface Column<Row> {
@@ -54,14 +61,20 @@ export interface DataTableProps<Row> {
   rowKey?: (row: Row, index: number) => string | number
 }
 
+/* Chiffres à droite ; une colonne alignée à gauche qui suit des chiffres prend de l'air,
+   sinon « 27 » et la pastille suivante se lisent d'un bloc. */
+function colClass<Row>(columns: Column<Row>[], j: number) {
+  return cn(columns[j].numeric && 'text-right', !columns[j].numeric && columns[j - 1]?.numeric && 'pl-6')
+}
+
 export function DataTable<Row extends Record<string, unknown>>({ columns, rows, caption, rowKey }: DataTableProps<Row>) {
   return (
     <Table>
       {caption ? <caption className="sr-only">{caption}</caption> : null}
       <TableHeader>
         <TableRow>
-          {columns.map((c) => (
-            <TableHead key={c.key} className={c.numeric ? 'text-right' : undefined}>
+          {columns.map((c, j) => (
+            <TableHead key={c.key} className={colClass(columns, j)}>
               {c.label}
             </TableHead>
           ))}
@@ -70,8 +83,8 @@ export function DataTable<Row extends Record<string, unknown>>({ columns, rows, 
       <TableBody>
         {rows.map((row, i) => (
           <TableRow key={rowKey ? rowKey(row, i) : i}>
-            {columns.map((c) => (
-              <TableCell key={c.key} className={c.numeric ? 'text-right' : undefined}>
+            {columns.map((c, j) => (
+              <TableCell key={c.key} className={colClass(columns, j)}>
                 {c.render ? c.render(row) : (row[c.key] as ReactNode)}
               </TableCell>
             ))}

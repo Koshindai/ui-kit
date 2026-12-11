@@ -5,29 +5,43 @@ import { Icon, type IconName } from './icon'
 
 /* API de shadcn (variant, size) ; la forme vient du style : hauteur `--control-height`,
    rayon `rounded-control`, police `font-control`. Atelier : rectangle de 30 px en Inter ;
-   Organic : pilule de 36 px en Caprasimo. */
+   Organic : pilule de 36 px en Caprasimo. `destructive` est plein (confirmation),
+   `destructive-soft` sert au bouton qui ouvre la confirmation. */
 export const buttonVariants = cva(
-  'transition-control inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-control border font-control font-(--control-weight) disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 [&_svg]:pointer-events-none',
+  [
+    'transition-control inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-control border font-control font-(--control-weight) [&_svg]:pointer-events-none',
+    /* Désactivé : un état neutre, le même dans les deux styles et les deux modes (une opacité
+       sur un aplat saturé gardait l'air actif). Les variants pleins passent sur muted. */
+    'disabled:pointer-events-none disabled:shadow-none disabled:text-muted-foreground aria-disabled:pointer-events-none aria-disabled:shadow-none aria-disabled:text-muted-foreground',
+  ].join(' '),
   {
     variants: {
       variant: {
+        /* Survol : un cran vers l'encre (plus foncé en clair, plus clair en sombre), jamais
+           plus pâle : le contraste du texte ne baisse pas. */
         default:
-          'pressable border-transparent bg-primary text-primary-foreground shadow-sm hover:bg-primary/88 hover:shadow-md active:bg-primary active:shadow-none',
+          'pressable border-transparent bg-primary text-primary-foreground shadow-sm hover:bg-[color-mix(in_oklab,var(--primary),var(--foreground)_14%)] hover:shadow-md active:bg-[color-mix(in_oklab,var(--primary),var(--foreground)_22%)] active:shadow-none disabled:border-transparent disabled:bg-muted aria-disabled:border-transparent aria-disabled:bg-muted',
         outline:
           'pressable border-border bg-card text-card-foreground shadow-sm hover:border-[color-mix(in_oklab,var(--border),var(--foreground)_18%)] hover:bg-accent active:bg-[color-mix(in_oklab,var(--accent),var(--foreground)_5%)] active:shadow-none',
-        secondary: 'pressable border-transparent bg-secondary text-secondary-foreground hover:bg-accent active:bg-[color-mix(in_oklab,var(--accent),var(--foreground)_5%)]',
+        secondary: 'pressable border-transparent bg-secondary text-secondary-foreground hover:bg-accent active:bg-[color-mix(in_oklab,var(--accent),var(--foreground)_5%)] disabled:border-transparent disabled:bg-muted aria-disabled:border-transparent aria-disabled:bg-muted',
         ghost: 'pressable border-transparent bg-transparent text-foreground hover:bg-accent active:bg-[color-mix(in_oklab,var(--accent),var(--foreground)_5%)]',
+        /* Destructif plein : la confirmation d'un geste irréversible (pied de Dialog). */
         destructive:
-          'pressable border-transparent bg-destructive-soft text-destructive hover:bg-destructive hover:text-destructive-soft active:bg-destructive/90',
+          'pressable border-transparent bg-destructive text-destructive-foreground shadow-sm hover:bg-[color-mix(in_oklab,var(--destructive),var(--foreground)_14%)] hover:shadow-md active:bg-[color-mix(in_oklab,var(--destructive),var(--foreground)_22%)] active:shadow-none disabled:border-transparent disabled:bg-muted aria-disabled:border-transparent aria-disabled:bg-muted',
+        /* Destructif doux : le bouton qui ouvre la confirmation. Le survol renforce sans inverser. */
+        'destructive-soft':
+          'pressable border-transparent bg-destructive-soft text-destructive hover:bg-[color-mix(in_oklab,var(--destructive-soft),var(--destructive)_16%)] active:bg-[color-mix(in_oklab,var(--destructive-soft),var(--destructive)_24%)] disabled:border-transparent disabled:bg-muted aria-disabled:border-transparent aria-disabled:bg-muted',
         /* Un lien ne s'enfonce pas : soulignement seulement. */
         link: 'h-auto border-transparent px-0 text-primary decoration-1 underline-offset-4 hover:underline active:opacity-80',
       },
       size: {
-        default: 'h-(--control-height) px-2.5 text-[13px]',
-        sm: 'h-[26px] px-2 text-xs',
-        lg: 'h-11 px-4 text-sm',
-        icon: 'size-[34px] p-0',
-        'icon-sm': 'size-7 p-0',
+        /* Toutes les hauteurs dérivent du contrat : un bouton d'icône tombe sur la même ligne
+           qu'un bouton texte, et tout passe à 44 px au doigt (base.css). */
+        default: 'h-(--control-height) px-2.5 text-(length:--control-font-size)',
+        sm: 'h-(--control-height-sm) px-2 text-[calc(var(--control-font-size)-1px)]',
+        lg: 'h-[max(44px,calc(var(--control-height)+8px))] px-4 text-[calc(var(--control-font-size)+1px)]',
+        icon: 'size-(--control-height) p-0',
+        'icon-sm': 'size-(--control-height-sm) p-0',
       },
     },
     defaultVariants: { variant: 'outline', size: 'default' },
@@ -69,7 +83,7 @@ export function IconButton({ label, icon, size = 'default', variant = 'ghost', c
       variant={variant}
       size={size === 'sm' ? 'icon-sm' : 'icon'}
       className={cn(
-        'text-muted-foreground hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground aria-pressed:shadow-[inset_0_0_0_1px_var(--border)]',
+        'text-muted-foreground hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground aria-pressed:shadow-[inset_0_0_0_1px_var(--input)]',
         className
       )}
       {...props}

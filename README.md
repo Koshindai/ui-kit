@@ -75,11 +75,11 @@ import { cn } from 'ui-kit/lib/cn'
 
 | Famille | Noms |
 |---|---|
-| Couleurs | `background`, `foreground`, `card`, `card-foreground`, `popover`, `popover-foreground`, `muted`, `muted-foreground`, `secondary`, `secondary-foreground`, `accent` (survol, pas la couleur de l'app), `accent-foreground`, `border`, `input`, `ring`, `primary`, `primary-foreground`, `primary-soft`, `primary-ink`, `success`, `success-soft`, `caution`, `caution-soft`, `warning`, `warning-soft`, `destructive`, `destructive-soft`, `scrim` |
+| Couleurs | `background`, `foreground`, `card`, `card-foreground`, `popover`, `popover-foreground`, `muted`, `muted-foreground`, `secondary`, `secondary-foreground`, `accent` (survol, pas la couleur de l'app), `accent-foreground`, `border`, `input`, `ring`, `primary`, `primary-foreground`, `primary-soft`, `primary-ink`, `success`, `success-soft`, `caution`, `caution-soft`, `warning`, `warning-soft`, `destructive`, `destructive-soft`, `destructive-foreground`, `scrim`, `rule` (filet entre lignes, pied de carte) |
 | Polices | `font-sans`, `font-display`, `font-control` |
 | Titres | `display-weight`, `display-case`, `display-tracking` |
-| Forme | `radius-inner`, `radius-control`, `radius-surface`, `radius-overlay`, `radius-pill`, `card-border` |
-| Densité | `control-height`, `field-height`, `control-weight`, `body-size`, `body-leading` |
+| Forme | `radius-inner`, `radius-control`, `radius-surface`, `radius-overlay`, `radius-pill`, `card-border`, `icon-stroke` |
+| Densité | `control-height`, `control-height-sm`, `field-height`, `control-weight`, `control-font-size`, `field-font-size`, `body-size`, `body-leading`. Au doigt (`pointer: coarse`), `base.css` passe contrôles et champs à 44 px et le texte des champs à 16 px. |
 | Ombres | `shadow-sm`, `shadow-md`, `shadow-lg`, `shadow-lift` |
 | Gabarits | `appbar-height`, `rail-width`, `inspector-width`, `statusbar-height` |
 | Mouvement (défauts dans `base.css`) | `duration-fast` (120 ms), `duration-base` (180 ms), `ease-standard`, `press-scale`, `enter-scale`, `enter-offset` |
@@ -90,16 +90,16 @@ Les espacements sont ceux de Tailwind (pas de 4 px), communs aux deux styles. Un
 
 | Fichier | Exporte | Notes |
 |---|---|---|
-| `ui/button` | `Button`, `IconButton`, `buttonVariants` | variants shadcn : `default` (action principale), `outline` (par défaut), `secondary`, `ghost`, `destructive`, `link` ; tailles `default`, `sm`, `lg`, `icon`, `icon-sm`. `IconButton` exige un `label`. |
-| `ui/segmented` | `Segmented` | choix exclusif court, `aria-pressed`. |
-| `ui/field` | `Field` | relie étiquette, aide et erreur au contrôle (`aria-describedby`, `aria-invalid`). |
+| `ui/button` | `Button`, `IconButton`, `buttonVariants` | variants shadcn : `default` (action principale), `outline` (par défaut), `secondary`, `ghost`, `destructive` (plein : la confirmation), `destructive-soft` (le bouton qui l'ouvre), `link` ; tailles `default`, `sm`, `lg`, `icon`, `icon-sm`, toutes tirées de `control-height`. Désactivé : état neutre `muted`. `IconButton` exige un `label`. |
+| `ui/segmented` | `Segmented` | choix exclusif court : groupe radio (flèches, Début, Fin), option choisie bordée de `input`. |
+| `ui/field` | `Field` | relie étiquette, aide et erreur au contrôle (`aria-describedby`, `aria-invalid`) ; l'erreur a une icône, un fond et un bord doublés. |
 | `ui/input`, `ui/select` | `Input`, `Select` | `Select` natif. |
 | `ui/pill` | `Pill`, `pillVariants` | tons `neutral`, `brand`, `success`, `caution`, `warning`, `destructive` (Badge chez shadcn). |
 | `ui/kbd` | `Kbd` | |
-| `ui/card` | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`, `Panel` | filet `card-border` et ombre `shadow-sm` donnés par le style ; `interactive` pour une carte cliquable (levée au survol, appui). |
-| `ui/table` | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`, `DataTable` | chiffres tabulaires, colonnes `numeric` à droite. |
-| `ui/dialog` | `Dialog` | sur `<dialog>` natif : focus, Échap et fond inerte gérés par le navigateur. |
-| `ui/icon` | `Icon`, `iconNames` | icônes de nestwright ; sinon Lucide au trait 1,7. |
+| `ui/card` | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`, `Panel` | filet `card-border` et ombre `shadow-sm` donnés par le style ; `interactive` pour une carte cliquable (levée au survol, appui ; lien étiré sur le titre). `CardTitle as` et `Panel titleAs` : `h3` par défaut. |
+| `ui/table` | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`, `DataTable` | chiffres tabulaires, colonnes `numeric` à droite ; `Unit` garde la casse d'une unité dans un en-tête en capitales. |
+| `ui/dialog` | `Dialog` | sur `<dialog>` natif : focus, Échap et fond inerte gérés par le navigateur ; le focus revient au déclencheur, même après un clic sur le voile. |
+| `ui/icon` | `Icon`, `iconNames` | icônes de nestwright, trait `icon-stroke` (Atelier 1,7, Organic 2,25) ; sinon Lucide au même trait. |
 | `shell/*` | `AppShell`, `AppBar`, `Rail`, `Inspector`, `StatusBar` | gabarit Atelier ; `Rail` accepte `renderLink` pour le `<Link>` d'Inertia. |
 | `page/page-shell` | `PageShell` | gabarit Page. |
 

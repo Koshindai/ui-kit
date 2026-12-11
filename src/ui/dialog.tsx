@@ -21,10 +21,17 @@ export function Dialog({ open, onOpenChange, title, description, footer, childre
   const titleId = useId()
   const descId = useId()
 
+  /* Le déclencheur, pour lui rendre le focus quelle que soit la fermeture (Échap, bouton,
+     clic sur le voile). */
+  const opener = useRef<HTMLElement | null>(null)
+
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    if (open && !el.open) el.showModal()
+    if (open && !el.open) {
+      opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+      el.showModal()
+    }
     if (!open && el.open) el.close()
   }, [open])
 
@@ -33,8 +40,12 @@ export function Dialog({ open, onOpenChange, title, description, footer, childre
       ref={ref}
       aria-labelledby={titleId}
       aria-describedby={description ? descId : undefined}
-      onClose={() => onOpenChange(false)}
-      onMouseDown={(e) => {
+      onClose={() => {
+        onOpenChange(false)
+        opener.current?.focus()
+        opener.current = null
+      }}
+      onClick={(e) => {
         if (e.target === e.currentTarget) onOpenChange(false)
       }}
       className={cn(
@@ -43,7 +54,7 @@ export function Dialog({ open, onOpenChange, title, description, footer, childre
       )}
     >
       <div className="px-4.5 pt-4">
-        <h2 id={titleId} className="m-0 text-[1.15rem] leading-tight">
+        <h2 id={titleId} className="m-0 text-[1.2rem] leading-tight">
           {title}
         </h2>
       </div>

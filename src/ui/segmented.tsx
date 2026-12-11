@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { cn } from '../lib/cn'
 
 export interface SegmentedOption<T extends string> {
@@ -18,9 +18,15 @@ export interface SegmentedProps<T extends string> {
 
 type Indicator = { left: number; width: number; animate: boolean }
 
+/* Forme prise sur le style : piste au rayon des contrôles (rectangle en Atelier, pilule en
+   Organic), options 2 px plus petites ; la piste a la hauteur d'un bouton. */
+const optionRadius = 'rounded-[max(0px,calc(var(--radius-control)-2px))]'
+
 /** Choix exclusif entre 2 à 5 options courtes, toutes visibles (vue, unité).
-    Un indicateur glisse sous l'option choisie ; avant la première mesure (rendu serveur,
-    premier affichage), l'option choisie porte elle-même le fond. */
+    Groupe de boutons radio (motif WAI-ARIA) : Tab entre dans le groupe sur l'option choisie,
+    les flèches, Début et Fin changent le choix. Un indicateur glisse sous l'option choisie,
+    avec un filet `--input` (3:1) pour que l'état ne repose pas sur une nuance de fond ;
+    avant la première mesure, l'option choisie porte elle-même le fond. */
 export function Segmented<T extends string>({ label, options, value, defaultValue, onChange, className }: SegmentedProps<T>) {
   const [inner, setInner] = useState<T | undefined>(defaultValue ?? options[0]?.value)
   const current = value ?? inner
@@ -32,7 +38,7 @@ export function Segmented<T extends string>({ label, options, value, defaultValu
     const group = groupRef.current
     if (!group) return
     const measure = () => {
-      const active = group.querySelector<HTMLElement>('[aria-pressed="true"]')
+      const active = group.querySelector<HTMLElement>('[aria-checked="true"]')
       if (!active) return setIndicator(null)
       const next = { left: active.offsetLeft, width: active.offsetWidth }
       setIndicator((prev) =>
@@ -47,42 +53,70 @@ export function Segmented<T extends string>({ label, options, value, defaultValu
     return () => ro.disconnect()
   }, [current, optionsKey])
 
+  const select = (v: T) => {
+    setInner(v)
+    onChange?.(v)
+  }
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const i = Math.max(0, options.findIndex((o) => o.value === current))
+    const n = options.length
+    const next =
+      e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i + 1) % n
+      : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i - 1 + n) % n
+      : e.key === 'Home' ? 0
+      : e.key === 'End' ? n - 1
+      : -1
+    if (next < 0) return
+    e.preventDefault()
+    select(options[next].value)
+    groupRef.current?.querySelectorAll<HTMLButtonElement>('[role=radio]')[next]?.focus()
+  }
+
+  const selectedBg = 'bg-[light-dark(var(--card),var(--accent))] shadow-[0_0_0_1px_var(--input),var(--shadow-sm)]'
+
   return (
     <div
       ref={groupRef}
-      role="group"
+      role="radiogroup"
       aria-label={label}
-      className={cn('relative isolate inline-flex gap-0.5 rounded-[calc(var(--radius-inner)+2px)] bg-muted p-0.5', className)}
+      onKeyDown={onKeyDown}
+      className={cn('relative isolate inline-flex h-(--control-height) gap-0.5 rounded-control bg-muted p-0.5', className)}
     >
       {indicator ? (
         <span
           aria-hidden="true"
           className={cn(
-            'pointer-events-none absolute inset-y-0.5 left-0 -z-10 rounded-inner bg-card shadow-sm',
-            indicator.animate && 'transition-[translate,width] duration-(--duration-base) ease-(--ease-standard)'
+            'pointer-events-none absolute inset-y-0.5 left-0 -z-10',
+            optionRadius,
+            selectedBg,
+            indicator.animate && 'motion-safe:transition-[translate,width] motion-safe:duration-(--duration-base) motion-safe:ease-(--ease-standard)'
           )}
           style={{ width: indicator.width, translate: `${indicator.left}px 0` }}
         />
       ) : null}
-      {options.map((o) => (
-        <button
-          key={o.value}
-          type="button"
-          aria-pressed={o.value === current}
-          onClick={() => {
-            setInner(o.value)
-            onChange?.(o.value)
-          }}
-          className={cn(
-            'transition-control h-[26px] cursor-pointer select-none rounded-inner px-2.5 text-xs font-semibold text-muted-foreground',
-            'hover:bg-[color-mix(in_oklab,var(--card)_55%,transparent)] hover:text-foreground aria-pressed:text-foreground aria-pressed:hover:bg-transparent',
-            'focus-visible:outline-offset-0 disabled:pointer-events-none disabled:opacity-45',
-            indicator ? null : 'aria-pressed:bg-card aria-pressed:shadow-sm'
-          )}
-        >
-          {o.label}
-        </button>
-      ))}
+      {options.map((o) => {
+        const checked = o.value === current
+        return (
+          <button
+            key={o.value}
+            type="button"
+            role="radio"
+            aria-checked={checked}
+            tabIndex={checked ? 0 : -1}
+            onClick={() => select(o.value)}
+            className={cn(
+              'transition-control h-full cursor-pointer select-none px-2.5 text-xs font-semibold text-muted-foreground',
+              optionRadius,
+              'hover:bg-[color-mix(in_oklab,var(--card)_55%,transparent)] hover:text-foreground aria-checked:text-foreground aria-checked:hover:bg-transparent',
+              'focus-visible:outline-offset-0 disabled:pointer-events-none disabled:opacity-45',
+              indicator ? null : 'aria-checked:bg-[light-dark(var(--card),var(--accent))] aria-checked:shadow-[0_0_0_1px_var(--input)]'
+            )}
+          >
+            {o.label}
+          </button>
+        )
+      })}
     </div>
   )
 }

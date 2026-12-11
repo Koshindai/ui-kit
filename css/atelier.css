@@ -108,9 +108,10 @@
   --caution: light-dark(#7a4e0c, #e0b060);
   --caution-soft: light-dark(#f5e6c8, #3a2f1a);
   --warning: light-dark(#7a3a0e, #e8b98a);
-  --warning-soft: light-dark(#fbf1e8, #33261b);
+  --warning-soft: light-dark(#f6e2cf, #3d2c1d); /* 1,26 / 1,23:1 contre card : la pastille se voit ; texte 6,9 / 7,5:1 */
   --destructive: light-dark(#a83a2e, #ec7a6b);
   --destructive-soft: light-dark(#f7e1dd, #3a2320);
+  --destructive-foreground: light-dark(#ffffff, #121716); /* sur destructive : 6,4 / 6,5:1 */
   --scrim: light-dark(rgba(31, 38, 35, 0.28), rgba(0, 0, 0, 0.5));
 
   /* Forme, titres et densité. */
@@ -119,8 +120,14 @@
   --display-tracking: 0.05em;
   --card-border: var(--border);
   --control-height: 30px;
+  --control-height-sm: 26px;
   --field-height: 36px;
   --control-weight: 500;
+  --control-font-size: 13px;
+  --field-font-size: 13px;
+  --icon-stroke: 1.7;
+  /* Filet entre lignes de tableau, au-dessus d'un pied de carte. */
+  --rule: var(--border);
   --body-size: 13px;
   --body-leading: 1.45;
 

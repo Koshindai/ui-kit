@@ -1,5 +1,6 @@
 import { cloneElement, isValidElement, useId, type ReactElement, type ReactNode } from 'react'
 import { cn } from '../lib/cn'
+import { Icon } from './icon'
 
 export interface FieldProps {
   label: ReactNode
@@ -24,8 +25,9 @@ export function Field({ label, hint, error, children, className }: FieldProps) {
       </label>
       {cloneElement(children, { id, 'aria-describedby': describedBy, 'aria-invalid': error ? true : undefined })}
       {error ? (
-        <span id={`${id}-error`} className="text-xs text-destructive">
-          {error}
+        <span id={`${id}-error`} className="flex items-start gap-1 text-xs font-medium text-destructive">
+          <Icon name="alert" size="sm" className="mt-px size-[14px]" />
+          <span>{error}</span>
         </span>
       ) : hint ? (
         <span id={`${id}-hint`} className="text-xs text-muted-foreground">

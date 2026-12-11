@@ -99,13 +99,15 @@
   --ring: var(--primary);
 
   --success: #56633f;           /* accent-2-700 (vert sauge) : 6,0:1 sur success-soft */
-  --success-soft: #f0fae1;
+  --success-soft: #dde9c4;     /* 1,2:1 contre card (la pastille se voit) ; success dessus 5,1:1 */
   --caution: #7a4e0c;
   --caution-soft: #f5e6c8;
   --warning: #7a3a0e;
-  --warning-soft: #fbf1e8;
-  --destructive: #a83a2e;       /* 5,3:1 sur le fond */
-  --destructive-soft: #f7e1dd;
+  --warning-soft: #f6dcc4;     /* 1,24:1 contre card ; warning dessus 6,5:1 */
+  /* Rouge plus froid que la terre cuite : #a83a2e se confondait avec primary au focus. */
+  --destructive: #b3261e;       /* 5,5:1 sur le fond, 6,2:1 sur card, blanc dessus 6,5:1 */
+  --destructive-soft: #f9dcd6;  /* 1,22:1 contre card ; destructive dessus 5,1:1 */
+  --destructive-foreground: #ffffff;
   --scrim: rgba(61, 42, 24, 0.34); /* voile brun, pas gris : le gris ternissait le crème */
 
   --display-weight: 400;
@@ -115,8 +117,14 @@
      cartes claires ne fondent pas dans le crème. */
   --card-border: #e9ddc9;
   --control-height: 36px;
+  --control-height-sm: 30px;
   --field-height: 36px;
   --control-weight: 400;
+  --control-font-size: 14px;    /* Caprasimo se bouche à 13 px (cagnotte : .btn 14 px) */
+  --field-font-size: 15px;      /* = corps */
+  --icon-stroke: 2.25;          /* trait plus gras, à côté d'une display grasse */
+  /* Organic préfère le blanc aux règles : filet très pâle entre les lignes. */
+  --rule: #efe4d2;
   --body-size: 15px;
   --body-leading: 1.55;
   /* Gabarits : barre un peu plus haute qu'en Atelier (contrôles de 36 px) ; coque reprise d'Atelier. */

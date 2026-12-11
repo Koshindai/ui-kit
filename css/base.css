@@ -50,12 +50,16 @@
   --color-warning-soft: var(--warning-soft);
   --color-destructive: var(--destructive);
   --color-destructive-soft: var(--destructive-soft);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-rule: var(--rule);
   --color-scrim: var(--scrim);
 }
 
 @layer base {
   *, ::before, ::after { border-color: var(--border); }
-  html { -webkit-text-size-adjust: 100%; }
+  /* L'en-tête collant (PageShell) ne doit pas cacher l'élément qui reçoit le focus ni la
+     cible d'une ancre (WCAG 2.4.11). */
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--appbar-height, 0px) + 12px); }
   body {
     margin: 0;
     background: var(--background);
@@ -156,6 +160,20 @@
   &[open]::backdrop { background-color: var(--scrim); }
   @starting-style {
     &[open]::backdrop { background-color: transparent; }
+  }
+}
+
+/* Densité tactile : au doigt, contrôles et champs à 44 px, texte des champs à 16 px (en
+   dessous, Safari iOS zoome à chaque focus). Même spécificité que les :root des styles,
+   et importé après eux : passe devant. */
+@media (pointer: coarse) {
+  :root,
+  :root[data-theme] {
+    --control-height: 44px;
+    --control-height-sm: 44px;
+    --field-height: 44px;
+    --field-font-size: 16px;
+    --appbar-height: 56px;
   }
 }
 

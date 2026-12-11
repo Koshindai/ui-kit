@@ -14,7 +14,7 @@ import { Kbd } from '../src/ui/kbd'
 import { Pill } from '../src/ui/pill'
 import { Segmented } from '../src/ui/segmented'
 import { Select } from '../src/ui/select'
-import { DataTable } from '../src/ui/table'
+import { DataTable, Unit } from '../src/ui/table'
 import { AppBar } from '../src/shell/app-bar'
 import { AppShell } from '../src/shell/app-shell'
 import { Inspector } from '../src/shell/inspector'
@@ -41,9 +41,9 @@ const parts = [
 /* Une famille de composants : titre court, une phrase, puis les exemples. */
 function Section({ id, title, description, children }: { id: string; title: string; description?: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={`${id}-title`} className="flex scroll-mt-20 flex-col gap-3">
+    <section aria-labelledby={`${id}-title`} className="flex flex-col gap-4">
       <header className="flex flex-col gap-0.5">
-        <h2 id={`${id}-title`} className="m-0 text-[1.15rem] leading-tight">{title}</h2>
+        <h2 id={`${id}-title`} className="m-0 text-[1.35rem] leading-tight">{title}</h2>
         {description ? <p className="m-0 text-muted-foreground">{description}</p> : null}
       </header>
       {children}
@@ -54,14 +54,14 @@ function Section({ id, title, description, children }: { id: string; title: stri
 /* Une ligne d'exemples avec son étiquette, à gauche sur grand écran. */
 function Specimen({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="grid items-center gap-2 border-t border-border py-3 first:border-t-0 first:pt-0 last:pb-0 sm:grid-cols-[110px_1fr]">
+    <div className="grid items-center gap-2 border-t border-(--rule) py-3 first:border-t-0 first:pt-0 last:pb-0 sm:grid-cols-[110px_1fr]">
       <span className="text-xs font-medium text-muted-foreground">{label}</span>
       <div className="flex flex-wrap items-center gap-2">{children}</div>
     </div>
   )
 }
 
-const variants = ['default', 'outline', 'secondary', 'ghost', 'destructive', 'link'] as const
+const variants = ['default', 'outline', 'secondary', 'ghost', 'destructive', 'destructive-soft', 'link'] as const
 const tones = ['neutral', 'brand', 'success', 'caution', 'warning', 'destructive'] as const
 
 function Gallery() {
@@ -72,7 +72,7 @@ function Gallery() {
       <Section id="buttons" title="Buttons" description="One component; height, radius and font come from the style.">
         <Panel>
           <Specimen label="Variants">
-            {variants.map((v) => <Button key={v} variant={v}>{v[0].toUpperCase() + v.slice(1)}</Button>)}
+            {variants.map((v) => <Button key={v} variant={v}>{v[0].toUpperCase() + v.slice(1).replace('-', ' ')}</Button>)}
           </Specimen>
           <Specimen label="Sizes">
             <Button size="sm" variant="default">Small</Button>
@@ -91,7 +91,7 @@ function Gallery() {
           <Specimen label="Disabled">
             <Button variant="default" disabled>Save cut list</Button>
             <Button disabled>Measure</Button>
-            <Button variant="destructive" disabled>Delete</Button>
+            <Button variant="destructive-soft" disabled>Delete</Button>
             <IconButton label="Move" icon="move" disabled />
           </Specimen>
           <Specimen label="Segmented">
@@ -107,7 +107,7 @@ function Gallery() {
             {tones.map((t) => <Pill key={t} tone={t}>{t[0].toUpperCase() + t.slice(1)}</Pill>)}
           </Specimen>
           <Specimen label="In context">
-            <span>Waste <b>14 %</b></span>
+            <span>Waste <b>14%</b></span>
             <Pill tone="brand">Fits the stock</Pill>
             <Pill>Draft</Pill>
             <Pill tone="warning">Grain across</Pill>
@@ -122,7 +122,7 @@ function Gallery() {
         <Panel>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Field label="Board length" hint="In millimetres, before trimming."><Input defaultValue="1200" inputMode="numeric" /></Field>
-            <Field label="Thickness" error="Thicker than the stock you entered (27 mm)."><Input defaultValue="32" /></Field>
+            <Field label="Thickness" error="Thicker than the stock you entered (27 mm)."><Input defaultValue="32" /></Field>
             <Field label="Species"><Select value={picked} onChange={(e) => setPicked(e.currentTarget.value)} options={[{ value: 'oak', label: 'Oak' }, { value: 'ash', label: 'Ash' }, { value: 'walnut', label: 'Walnut' }]} /></Field>
             <Field label="Supplier" hint="Locked by the order."><Input defaultValue="Timber & Co" disabled /></Field>
           </div>
@@ -130,30 +130,27 @@ function Gallery() {
       </Section>
 
       <Section id="cards" title="Cards" description="A border in Atelier, a filled surface in Organic.">
-        <div className="grid gap-4 md:grid-cols-3">
-          <a
-            href="#cards"
-            onClick={(e) => e.preventDefault()}
-            className="group block rounded-surface text-inherit no-underline outline-offset-2"
-          >
-            <Card interactive className="flex h-full flex-col">
-              <CardHeader>
-                <span className="flex items-center justify-between gap-2">
-                  <CardTitle>Hall bench</CardTitle>
-                  <Icon name="cube" className="text-muted-foreground group-hover:text-foreground motion-safe:transition-colors" />
-                </span>
-                <CardDescription>Ash, 9 parts. Edited 2 days ago.</CardDescription>
-              </CardHeader>
-              <CardContent className="mt-auto flex items-center gap-2"><Pill tone="success">Fits</Pill><span className="text-muted-foreground">Clickable card</span></CardContent>
-            </Card>
-          </a>
+        <div className="grid items-start gap-4 md:grid-cols-3">
+          {/* Lien étiré : le lien n'entoure que le titre, son ::after couvre la carte. */}
+          <Card interactive className="group">
+            <CardHeader>
+              <span className="flex items-center justify-between gap-2">
+                <CardTitle>
+                  <a href="#cards" onClick={(e) => e.preventDefault()} className="text-inherit no-underline outline-offset-4 after:absolute after:inset-0 after:rounded-surface after:content-['']">Hall bench</a>
+                </CardTitle>
+                <Icon name="cube" className="text-muted-foreground group-hover:text-foreground motion-safe:transition-colors" />
+              </span>
+              <CardDescription>Ash, 9 parts. Edited 2 days ago.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex items-center gap-2"><Pill tone="success">Fits</Pill><span className="text-muted-foreground">1200 × 450 mm</span></CardContent>
+          </Card>
           <Card className="md:col-span-2">
             <CardHeader>
               <CardTitle>Cut list</CardTitle>
               <CardDescription>Six parts from two oak boards, 27 mm.</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-wrap items-center gap-2">
-              Waste <b>14 %</b> <Pill tone="brand">Fits the stock</Pill> <Pill tone="warning">Grain across</Pill>
+              Waste <b>14%</b> <Pill tone="brand">Fits the stock</Pill> <Pill tone="warning">Grain across</Pill>
             </CardContent>
             <CardFooter><Button size="sm" variant="default">Export</Button><Button size="sm" variant="ghost">Edit</Button></CardFooter>
           </Card>
@@ -168,7 +165,7 @@ function Gallery() {
             columns={[
               { key: 'part', label: 'Part' },
               { key: 'qty', label: 'Qty', numeric: true },
-              { key: 'size', label: 'L × W × T (mm)', numeric: true },
+              { key: 'size', label: <>L × W × T <Unit>(mm)</Unit></>, numeric: true },
               { key: 'status', label: 'Status' },
             ]}
             rows={parts}
@@ -179,15 +176,15 @@ function Gallery() {
       <Section id="dialog" title="Dialog" description="Native <dialog>: focus trap, Esc and inert background from the browser.">
         <Panel className="flex flex-wrap items-center justify-between gap-3">
           <span className="text-muted-foreground">Deleting a board asks for confirmation first.</span>
-          <Button variant="destructive" onClick={() => setOpen(true)}>Delete board…</Button>
+          <Button variant="destructive-soft" onClick={() => setOpen(true)}>Delete board…</Button>
         </Panel>
       </Section>
 
-      <Section id="icons" title="Icons" description="nestwright strokes on a 24 px grid; Lucide at 1.7 for the rest.">
+      <Section id="icons" title="Icons" description="nestwright strokes on a 24 px grid; the stroke width comes from the style.">
         <Panel>
           <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(84px,1fr))] gap-1 p-0">
             {iconNames.map((n) => (
-              <li key={n} className="flex flex-col items-center gap-1.5 rounded-control py-2.5 text-muted-foreground hover:bg-accent hover:text-foreground motion-safe:transition-colors">
+              <li key={n} className="flex flex-col items-center gap-1.5 py-2.5 text-muted-foreground">
                 <Icon name={n} />
                 <span className="text-[11px]">{n}</span>
               </li>
@@ -211,9 +208,11 @@ function ShellDemo() {
   const [section, setSection] = useState('plan')
   return (
     <AppShell
-      appBar={<AppBar title="Oak workbench" page="Cut list" onSearch={() => {}} actions={<Button size="sm" variant="default">Export</Button>} />}
+      skipLabel="Skip to content"
+      appBar={<AppBar title="Oak workbench" page="Cut list" crumbLabel="Breadcrumb" searchText="Go to, search…" onSearch={() => {}} actions={<Button variant="default">Export</Button>} />}
       rail={
         <Rail
+          label="Sections"
           current={section}
           onSelect={setSection}
           items={[
@@ -227,13 +226,14 @@ function ShellDemo() {
       }
       inspector={
         <Inspector
+          label="Inspector"
           tabs={[
             { id: 'checks', label: 'Checks', content: <><div className="flex items-center justify-between gap-3">Top fits the board <Pill tone="success">Fits</Pill></div><div className="flex items-center justify-between gap-3">Rail tenon length <Pill tone="destructive">Too short</Pill></div></> },
-            { id: 'notes', label: 'Notes', content: <p className="text-muted-foreground">No notes yet.</p> },
+            { id: 'notes', label: 'Notes', content: <><p className="m-0 text-muted-foreground">No notes yet. Notes stay with this project and print with the cut list.</p><Button size="sm" className="self-start">Add a note</Button></> },
           ]}
         />
       }
-      statusBar={<StatusBar start={<>x 412 · y 88 mm <Pill tone="brand">Snap</Pill></>} end={<><span>Scale ≈ 1:10</span><b>100 %</b></>} />}
+      statusBar={<StatusBar label="Status bar" start={<>x 412 · y 88 mm <Pill tone="brand">Snap</Pill></>} end={<><span>Scale ≈ 1:10</span><b>100%</b></>} />}
     >
       <div className="mx-auto flex max-w-[960px] flex-col gap-8 pb-16"><Gallery /></div>
     </AppShell>
@@ -244,11 +244,13 @@ function PageDemo({ name }: { name: string }) {
   const [tab, setTab] = useState('Projects')
   return (
     <PageShell
-      brand={<><span className="grid size-[26px] place-items-center rounded-control bg-foreground text-card"><Icon name="home" className="size-4" /></span><b className="font-display text-lg max-sm:hidden">{name}</b></>}
+      skipLabel="Skip to content"
+      navLabel="Main"
+      brand={<><span className="grid size-[26px] place-items-center rounded-control bg-foreground text-card"><Icon name="home" className="size-4" /></span><b className="font-display text-lg font-(--display-weight) tracking-(--display-tracking) [text-transform:var(--display-case)] max-sm:hidden">{name}</b></>}
       nav={['Projects', 'Members', 'History'].map((n) => <a key={n} href={`#${n.toLowerCase()}`} aria-current={tab === n ? 'page' : undefined} onClick={(e) => { e.preventDefault(); setTab(n) }}>{n}</a>)}
       actions={<Button variant="default" size="sm">New project</Button>}
     >
-      <header className="flex flex-col gap-1.5 pt-2">
+      <header className="flex flex-col gap-1.5 border-b border-(--rule) pt-2 pb-5">
         <h1 className="m-0 text-[2rem] max-sm:text-[1.6rem]">Workshop fund</h1>
         <p className="m-0 max-w-[60ch] text-muted-foreground">Every component of the kit, as an app would use it. Change the style, layout and mode from the settings button.</p>
       </header>
@@ -261,8 +263,8 @@ function PageDemo({ name }: { name: string }) {
    Replié en un petit bouton qui résume les réglages ; déplié en panneau au-dessus de lui.
    Échap ou un clic ailleurs le replie. */
 const STYLE_LABEL: Record<Style, string> = { atelier: 'Atelier', organic: 'Organic' }
-const LAYOUT_LABEL: Record<Layout, string> = { shell: 'Coque', page: 'Page' }
-const MODE_LABEL: Record<Mode, string> = { system: 'Système', light: 'Clair', dark: 'Sombre' }
+const LAYOUT_LABEL: Record<Layout, string> = { shell: 'Shell', page: 'Page' }
+const MODE_LABEL: Record<Mode, string> = { system: 'System', light: 'Light', dark: 'Dark' }
 
 function Switcher(props: {
   style: Style; mode: Mode; layout: Layout
@@ -296,47 +298,49 @@ function Switcher(props: {
   const place = props.layout === 'shell' ? 'bottom-[calc(var(--statusbar-height,--spacing(8))+--spacing(2))] max-[900px]:bottom-[calc(var(--statusbar-height,--spacing(8))+--spacing(18))]' : 'bottom-4'
 
   return (
-    <aside ref={root} aria-label="Réglages de la démo" className={`fixed right-3 z-50 flex flex-col items-end gap-2 ${place}`}>
-      {open ? (
-        <div
-          id="demo-settings"
-          className="flex w-[264px] flex-col gap-2 rounded-surface border border-border bg-popover p-3 text-popover-foreground shadow-lg motion-safe:origin-bottom-right motion-safe:transition-[opacity,scale] motion-safe:duration-150 motion-safe:ease-out motion-safe:starting:scale-95 motion-safe:starting:opacity-0"
-        >
-          <b className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">Démo ui-kit</b>
-          <Row label="Style">
-            <Segmented label="Style" value={props.style} onChange={props.onStyle}
-              options={[{ value: 'atelier', label: 'Atelier' }, { value: 'organic', label: 'Organic' }]} />
-          </Row>
-          <Row label="Gabarit">
-            <Segmented label="Gabarit" value={props.layout} onChange={props.onLayout}
-              options={[{ value: 'shell', label: 'Coque' }, { value: 'page', label: 'Page' }]} />
-          </Row>
-          <Row label="Mode">
-            <Segmented label="Mode" value={props.mode} onChange={props.onMode}
-              options={[{ value: 'system', label: 'Système' }, { value: 'light', label: 'Clair' }, { value: 'dark', label: 'Sombre' }]} />
-          </Row>
-          {props.style === 'organic' && props.mode !== 'light' ? (
-            <p className="m-0 text-xs text-muted-foreground">Organic n'a pas encore de mode sombre : il reste clair.</p>
-          ) : null}
-        </div>
-      ) : null}
+    /* Le bouton vient avant le panneau dans le DOM (Tab entre dans le panneau ouvert) ;
+       flex-col-reverse garde le panneau au-dessus à l'écran. */
+    <aside ref={root} aria-label="Demo settings" className={`fixed right-3 z-50 flex flex-col-reverse items-end gap-2 ${place}`}>
       <button
         ref={toggle}
         type="button"
         aria-expanded={open}
         aria-controls={open ? 'demo-settings' : undefined}
-        title="Réglages de la démo"
+        title="Demo settings"
         onClick={() => setOpen(!open)}
-        className="flex h-8 cursor-pointer items-center gap-2 rounded-pill border border-border bg-popover pl-2.5 pr-3 text-xs font-medium text-popover-foreground shadow-md hover:bg-accent motion-safe:transition-[background-color,scale] motion-safe:duration-150 motion-safe:active:scale-95"
+        className="transition-control pressable flex h-8 pointer-coarse:h-11 cursor-pointer items-center gap-2 rounded-pill border border-border bg-popover pl-2.5 pr-3 text-xs font-medium text-popover-foreground shadow-md hover:bg-accent"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 text-muted-foreground" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">
           <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
           <circle cx="16" cy="7" r="2" />
           <circle cx="10" cy="17" r="2" />
         </svg>
-        <span className="sr-only">Réglages de la démo : </span>
+        <span className="sr-only">Demo settings: </span>
         <span className="max-sm:sr-only">{summary}</span>
       </button>
+      {open ? (
+        <div
+          id="demo-settings"
+          className="flex w-[264px] flex-col gap-2 rounded-surface border border-border bg-popover p-3 text-popover-foreground shadow-lg motion-safe:origin-bottom-right motion-safe:transition-[opacity,scale] motion-safe:duration-(--duration-fast) motion-safe:ease-(--ease-standard) motion-safe:starting:scale-95 motion-safe:starting:opacity-0"
+        >
+          <b className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">ui-kit demo</b>
+          <Row label="Style">
+            <Segmented label="Style" value={props.style} onChange={props.onStyle}
+              options={[{ value: 'atelier', label: 'Atelier' }, { value: 'organic', label: 'Organic' }]} />
+          </Row>
+          <Row label="Layout">
+            <Segmented label="Layout" value={props.layout} onChange={props.onLayout}
+              options={[{ value: 'shell', label: 'Shell' }, { value: 'page', label: 'Page' }]} />
+          </Row>
+          <Row label="Mode">
+            <Segmented label="Mode" value={props.mode} onChange={props.onMode}
+              options={[{ value: 'system', label: 'System' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} />
+          </Row>
+          {props.style === 'organic' && props.mode !== 'light' ? (
+            <p className="m-0 text-xs text-muted-foreground">Organic has no dark mode yet: it stays light.</p>
+          ) : null}
+        </div>
+      ) : null}
     </aside>
   )
 }
