@@ -6,6 +6,16 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
+### Ajouté
+- `Toolbar` et `ToolbarSeparator` (`ui/toolbar`) : barre d'outils sur une surface de carte (`role="toolbar"`), qui passe à la ligne quand la place manque. Le placement reste à l'app.
+- `Segmented` : options `disabled`, `title` et `data` (attributs `data-*` posés sur le bouton de l'option) ; props `disabled` (tout le groupe) et `id`.
+
+### Corrigé
+- `Segmented` sans option choisie (valeur hors liste) : la première option active reste joignable au clavier (avant, aucune n'avait `tabIndex=0`). Les flèches sautent les options désactivées.
+
+### Visuel
+- `Button` `variant="ghost"` avec `aria-pressed` ou `aria-expanded` vrai : fond `muted`, comme un outil actif.
+
 ## [0.2.2] — 12/12/2026
 
 ### Visuel

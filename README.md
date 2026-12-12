@@ -97,7 +97,8 @@ Les espacements sont ceux de Tailwind (pas de 4 px), communs aux deux styles. Un
 | Fichier | Exporte | Notes |
 |---|---|---|
 | `ui/button` | `Button`, `IconButton`, `buttonVariants` | variants shadcn : `default` (action principale), `outline` (par défaut), `secondary`, `ghost`, `destructive` (plein : la confirmation), `destructive-soft` (le bouton qui l'ouvre), `link` ; tailles `default`, `sm`, `lg`, `icon`, `icon-sm`, toutes tirées de `control-height`. Désactivé : état neutre `muted`. `IconButton` exige un `label`. |
-| `ui/segmented` | `Segmented` | choix exclusif court : groupe radio (flèches, Début, Fin), option choisie aux couleurs `segmented-active*` du style. |
+| `ui/segmented` | `Segmented` | choix exclusif court : groupe radio (flèches, Début, Fin), option choisie aux couleurs `segmented-active*` du style. Options désactivables, avec info-bulle et attributs `data-*`. |
+| `ui/toolbar` | `Toolbar`, `ToolbarSeparator` | barre d'outils sur un dessin : `IconButton` avec `aria-pressed`, `Button variant="ghost" size="sm"` (bascule, menu), `Segmented`. Placement par `className`. |
 | `ui/field` | `Field` | relie étiquette, aide et erreur au contrôle (`aria-describedby`, `aria-invalid`) ; l'erreur a une icône, un fond et un bord doublés. |
 | `ui/input`, `ui/select` | `Input`, `Select` | `Select` natif. |
 | `ui/pill` | `Pill`, `pillVariants` | tons `neutral`, `brand`, `success`, `caution`, `warning`, `destructive` (Badge chez shadcn). |

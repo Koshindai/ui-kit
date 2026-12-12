@@ -4,6 +4,11 @@ import { cn } from '../lib/cn'
 export interface SegmentedOption<T extends string> {
   value: T
   label: string
+  disabled?: boolean
+  /** Info-bulle de l'option. */
+  title?: string
+  /** Attributs `data-*` posés sur le bouton de l'option (repères de l'app ou de ses tests). */
+  data?: Record<`data-${string}`, string>
 }
 
 export interface SegmentedProps<T extends string> {
@@ -13,6 +18,9 @@ export interface SegmentedProps<T extends string> {
   value?: T
   defaultValue?: T
   onChange?: (value: T) => void
+  /** Désactive tout le groupe (contenu pas encore prêt). */
+  disabled?: boolean
+  id?: string
   className?: string
 }
 
@@ -26,8 +34,9 @@ const optionRadius = 'rounded-[max(0px,calc(var(--radius-control)-2px))]'
     Groupe de boutons radio (motif WAI-ARIA) : Tab entre dans le groupe sur l'option choisie,
     les flèches, Début et Fin changent le choix. Un indicateur glisse sous l'option choisie,
     avec un filet (`--segmented-active-edge`, 3:1) ou un aplat franc pour que l'état ne repose pas sur une nuance de fond ;
-    avant la première mesure, l'option choisie porte elle-même le fond. */
-export function Segmented<T extends string>({ label, options, value, defaultValue, onChange, className }: SegmentedProps<T>) {
+    avant la première mesure, l'option choisie porte elle-même le fond.
+    Sans option choisie (valeur hors liste), la première option active reste joignable au clavier. */
+export function Segmented<T extends string>({ label, options, value, defaultValue, onChange, disabled = false, id, className }: SegmentedProps<T>) {
   const [inner, setInner] = useState<T | undefined>(defaultValue ?? options[0]?.value)
   const current = value ?? inner
   const groupRef = useRef<HTMLDivElement>(null)
@@ -58,20 +67,27 @@ export function Segmented<T extends string>({ label, options, value, defaultValu
     onChange?.(v)
   }
 
+  const off = (o: SegmentedOption<T>) => disabled || o.disabled === true
+  const enabled = options.filter((o) => !off(o))
+  /* L'option qui reçoit Tab : la choisie si elle est active, sinon la première active. */
+  const tabStop = enabled.find((o) => o.value === current) ?? enabled[0]
+
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    const i = Math.max(0, options.findIndex((o) => o.value === current))
-    const n = options.length
+    const n = enabled.length
+    if (n === 0) return
+    const i = Math.max(0, enabled.findIndex((o) => o.value === current))
     const next =
       e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i + 1) % n
       : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i - 1 + n) % n
       : e.key === 'Home' ? 0
       : e.key === 'End' ? n - 1
       : -1
-    const target = options[next]
+    const target = enabled[next]
     if (!target) return
     e.preventDefault()
     select(target.value)
-    groupRef.current?.querySelectorAll<HTMLButtonElement>('[role=radio]')[next]?.focus()
+    const index = options.indexOf(target)
+    groupRef.current?.querySelectorAll<HTMLButtonElement>('[role=radio]')[index]?.focus()
   }
 
   /* Couleurs de l'option choisie prises sur le style : carte bordée en Atelier, aplat de la
@@ -83,6 +99,8 @@ export function Segmented<T extends string>({ label, options, value, defaultValu
       ref={groupRef}
       role="radiogroup"
       aria-label={label}
+      aria-disabled={disabled || undefined}
+      id={id}
       onKeyDown={onKeyDown}
       className={cn('relative isolate inline-flex h-(--control-height) gap-0.5 rounded-control bg-muted p-0.5', className)}
     >
@@ -106,7 +124,10 @@ export function Segmented<T extends string>({ label, options, value, defaultValu
             type="button"
             role="radio"
             aria-checked={checked}
-            tabIndex={checked ? 0 : -1}
+            tabIndex={o === tabStop ? 0 : -1}
+            disabled={off(o)}
+            title={o.title}
+            {...o.data}
             onClick={() => select(o.value)}
             className={cn(
               'transition-control h-full cursor-pointer select-none px-2.5 text-xs font-semibold text-muted-foreground',

@@ -24,7 +24,8 @@ export const buttonVariants = cva(
         outline:
           'pressable border-border bg-card text-card-foreground shadow-sm hover:border-[color-mix(in_oklab,var(--border),var(--foreground)_18%)] hover:bg-accent active:bg-[color-mix(in_oklab,var(--accent),var(--foreground)_5%)] active:shadow-none',
         secondary: 'pressable border-transparent bg-secondary text-secondary-foreground hover:bg-accent active:bg-[color-mix(in_oklab,var(--accent),var(--foreground)_5%)] disabled:border-transparent disabled:bg-muted aria-disabled:border-transparent aria-disabled:bg-muted',
-        ghost: 'pressable border-transparent bg-transparent text-foreground hover:bg-accent active:bg-[color-mix(in_oklab,var(--accent),var(--foreground)_5%)]',
+        /* Bascule ou menu ouvert (aria-pressed, aria-expanded) : fond muted, comme un outil actif. */
+        ghost: 'pressable border-transparent bg-transparent text-foreground hover:bg-accent active:bg-[color-mix(in_oklab,var(--accent),var(--foreground)_5%)] aria-pressed:bg-muted aria-expanded:bg-muted',
         /* Destructif plein : la confirmation d'un geste irréversible (pied de Dialog). */
         destructive:
           'pressable border-transparent bg-destructive text-destructive-foreground shadow-sm hover:bg-[color-mix(in_oklab,var(--destructive),var(--foreground)_14%)] hover:shadow-md active:bg-[color-mix(in_oklab,var(--destructive),var(--foreground)_22%)] active:shadow-none disabled:border-transparent disabled:bg-muted aria-disabled:border-transparent aria-disabled:bg-muted',

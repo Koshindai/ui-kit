@@ -13,6 +13,7 @@ import { Input } from '../src/ui/input'
 import { Kbd } from '../src/ui/kbd'
 import { Pill } from '../src/ui/pill'
 import { Segmented } from '../src/ui/segmented'
+import { Toolbar, ToolbarSeparator } from '../src/ui/toolbar'
 import { Select } from '../src/ui/select'
 import { DataTable, Unit } from '../src/ui/table'
 import { AppBar } from '../src/shell/app-bar'
@@ -129,6 +130,25 @@ function Section({ id, title, description, children }: { id: string; title: stri
 }
 
 /* Une ligne d'exemples avec son étiquette, à gauche sur grand écran. */
+/* A floating toolbar as over a drawing: tools, a menu toggle, a short choice with one option not ready yet. */
+function DemoToolbar() {
+  const [tool, setTool] = useState('select')
+  const [layers, setLayers] = useState(false)
+  return (
+    <Toolbar label="Drawing tools">
+      {(['select', 'measure', 'move'] as const).map((t) => (
+        <IconButton key={t} label={t[0]!.toUpperCase() + t.slice(1)} icon={t} aria-pressed={tool === t} onClick={() => setTool(t)} />
+      ))}
+      <ToolbarSeparator />
+      <Button variant="ghost" size="sm" aria-pressed={layers} onClick={() => setLayers(!layers)}>Layers</Button>
+      <ToolbarSeparator />
+      <Segmented label="Season" defaultValue="summer" options={[
+        { value: 'winter', label: 'Winter' }, { value: 'summer', label: 'Summer' }, { value: 'night', label: 'Night', disabled: true, title: 'Not ready yet' },
+      ]} />
+    </Toolbar>
+  )
+}
+
 function Specimen({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="grid items-center gap-2 border-t border-(--rule) py-3 first:border-t-0 first:pt-0 last:pb-0 sm:grid-cols-[110px_1fr]">
@@ -173,6 +193,9 @@ function Gallery({ c }: { c: Copy }) {
           </Specimen>
           <Specimen label="Segmented">
             {c.segmented.map((g) => <Segmented key={g.label} label={g.label} options={[...g.options]} />)}
+          </Specimen>
+          <Specimen label="Toolbar">
+            <DemoToolbar />
           </Specimen>
         </Panel>
       </Section>
