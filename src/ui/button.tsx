@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../lib/cn'
 import { Icon, type IconName } from './icon'
@@ -55,6 +55,8 @@ export interface ButtonProps
   /** Icône de nestwright placée avant le texte. */
   icon?: IconName
   children?: ReactNode
+  /** Le bouton du DOM (React 19 : `ref` est une prop), pour lui rendre le focus. */
+  ref?: Ref<HTMLButtonElement>
 }
 
 /** Bouton. Un seul `variant="default"` (l'action principale) par zone. */

@@ -6,6 +6,12 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
+### Ajouté
+- `Button` et `IconButton` acceptent `ref` (le bouton du DOM), pour lui rendre le focus.
+
+### Corrigé
+- `Segmented` dans une app sans le reset de Tailwind (preflight, comme nestwright) : les options gardaient la bordure et le fond gris du navigateur. Elles posent maintenant `border-0`, `bg-transparent`, `m-0` et la police héritée.
+
 ## [0.2.3] — 12/12/2026
 
 ### Ajouté
