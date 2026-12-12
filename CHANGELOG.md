@@ -6,6 +6,8 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
+## [0.2.3] — 12/12/2026
+
 ### Ajouté
 - `Toolbar` et `ToolbarSeparator` (`ui/toolbar`) : barre d'outils sur une surface de carte (`role="toolbar"`), qui passe à la ligne quand la place manque. Le placement reste à l'app.
 - `Segmented` : options `disabled`, `title` et `data` (attributs `data-*` posés sur le bouton de l'option) ; props `disabled` (tout le groupe) et `id`.
