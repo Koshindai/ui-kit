@@ -6,6 +6,8 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
+## [0.2.4] — 12/12/2026
+
 ### Ajouté
 - `Button` et `IconButton` acceptent `ref` (le bouton du DOM), pour lui rendre le focus.
 
