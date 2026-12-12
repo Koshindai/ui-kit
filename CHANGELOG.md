@@ -6,6 +6,8 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
+## [0.2.2] — 12/12/2026
+
 ### Visuel
 - `AppBar` sous 900 px : la page et les chevrons du fil ne sont plus affichés, seulement lus (le rail montre la page). Quand le fil a des éléments (`children`), le titre est lu seulement aussi, pour leur laisser la largeur.
 - `AppBar` : la recherche se réduit à son icône sous 900 px (`compact:`) au lieu de 768 px.
