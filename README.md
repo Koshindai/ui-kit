@@ -22,7 +22,7 @@ Le style n'est pas le gabarit : `AppShell` (rail et inspecteur) sert aux apps de
 ## Installer dans une app
 
 ```bash
-npm install github:Koshindai/ui-kit#v0.2.4
+npm install github:Koshindai/ui-kit#v0.2.5
 ```
 
 Toujours un tag exact, jamais `#main` : on monte de version exprès, dans un commit à part (voir « Versions »). Pas de `npm link` ni de `file:../ui-kit` : ils doublent React.
@@ -103,7 +103,7 @@ Les espacements sont ceux de Tailwind (pas de 4 px), communs aux deux styles. Un
 | `ui/input`, `ui/select` | `Input`, `Select` | `Select` natif. |
 | `ui/pill` | `Pill`, `pillVariants` | tons `neutral`, `brand`, `success`, `caution`, `warning`, `destructive` (Badge chez shadcn). |
 | `ui/kbd` | `Kbd` | |
-| `ui/card` | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`, `Panel` | filet `card-border` et ombre `shadow-sm` donnés par le style ; `interactive` pour une carte cliquable (levée au survol, appui ; lien étiré sur le titre). `CardTitle as` et `Panel titleAs` : `h3` par défaut. |
+| `ui/card` | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`, `Panel` | filet `card-border` et ombre `shadow-sm` donnés par le style ; `interactive` pour une carte cliquable (levée au survol, appui ; lien étiré sur le titre). `Card as` : `div` par défaut, ou `section`, `aside`, `article`. `CardTitle as` et `Panel titleAs` : `h3` par défaut. |
 | `ui/table` | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`, `DataTable` | chiffres tabulaires, colonnes `numeric` à droite ; `Unit` garde la casse d'une unité dans un en-tête en capitales. |
 | `ui/dialog` | `Dialog` | sur `<dialog>` natif : focus, Échap et fond inerte gérés par le navigateur ; le focus revient au déclencheur, même après un clic sur le voile. |
 | `ui/icon` | `Icon`, `iconNames` | icônes de nestwright, trait `icon-stroke` (Atelier 1,7, Organic 2,25) ; sinon Lucide au même trait. |

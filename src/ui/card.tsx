@@ -7,11 +7,13 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   /** Carte cliquable (lien ou action sur toute la carte) : levée au survol, appui, curseur.
       Pour le clavier, mettre un vrai <a> ou <button> dedans, ou `tabIndex` et `role`. */
   interactive?: boolean
+  /** Élément rendu : une carte peut être un repère de page (`section`, `aside`, `article`). `div` par défaut. */
+  as?: 'div' | 'section' | 'aside' | 'article'
 }
 
-export function Card({ className, interactive, ...props }: CardProps) {
+export function Card({ as: Tag = 'div', className, interactive, ...props }: CardProps) {
   return (
-    <div
+    <Tag
       className={cn(
         'rounded-surface border border-(--card-border) bg-card shadow-sm text-card-foreground',
         interactive &&

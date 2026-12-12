@@ -6,6 +6,11 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
+## [0.2.5] — 12/12/2026
+
+### Ajouté
+- `Card` : prop `as` (`div` par défaut, `section`, `aside` ou `article`), pour qu'une carte soit un repère de page.
+
 ## [0.2.4] — 12/12/2026
 
 ### Ajouté
