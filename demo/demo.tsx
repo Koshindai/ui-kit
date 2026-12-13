@@ -13,6 +13,9 @@ import { Input } from '../src/ui/input'
 import { Kbd } from '../src/ui/kbd'
 import { Pill } from '../src/ui/pill'
 import { Segmented } from '../src/ui/segmented'
+import { Checkbox } from '../src/ui/checkbox'
+import { Switch } from '../src/ui/switch'
+import { TabList, TabPanel } from '../src/ui/tabs'
 import { Toolbar, ToolbarSeparator } from '../src/ui/toolbar'
 import { Select } from '../src/ui/select'
 import { DataTable, Unit } from '../src/ui/table'
@@ -158,6 +161,40 @@ function Specimen({ label, children }: { label: string; children: ReactNode }) {
   )
 }
 
+const demoTabs = [
+  { value: 'areas', label: 'Areas', id: 'dt-areas', controls: 'dp-areas' },
+  { value: 'notes', label: 'Notes', id: 'dt-notes', controls: 'dp-notes' },
+  { value: 'history', label: 'History', id: 'dt-history', controls: 'dp-history' },
+  { value: 'todo', label: 'To check', id: 'dt-todo', controls: 'dp-todo' },
+] as const
+
+function DemoTabs() {
+  const [tab, setTab] = useState<string>('areas')
+  return (
+    <div className="w-full max-w-md overflow-hidden rounded-surface border border-border">
+      <TabList label="Panes" tabs={[...demoTabs]} value={tab} onChange={setTab} />
+      {demoTabs.map((t) => (
+        <TabPanel key={t.value} id={t.controls} labelledBy={t.id} hidden={t.value !== tab} className="p-3 text-sm text-muted-foreground">
+          {t.label} pane
+        </TabPanel>
+      ))}
+    </div>
+  )
+}
+
+function DemoChoices() {
+  const [paint, setPaint] = useState(true)
+  return (
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+      <label className="inline-flex items-center gap-2"><Checkbox defaultChecked />Dimensions</label>
+      <label className="inline-flex items-center gap-2"><Checkbox />Mezzanine</label>
+      <label className="inline-flex items-center gap-2 text-muted-foreground"><Checkbox disabled />Furniture</label>
+      <span className="inline-flex items-center gap-2"><Switch id="demo-paint" checked={paint} onCheckedChange={setPaint} aria-labelledby="demo-paint-l" /><span id="demo-paint-l">Outside paint</span></span>
+      <span className="inline-flex items-center gap-2 text-muted-foreground"><Switch checked={false} onCheckedChange={() => {}} disabled aria-label="Night" />Night</span>
+    </div>
+  )
+}
+
 const variants = ['default', 'outline', 'secondary', 'ghost', 'destructive', 'destructive-soft', 'link'] as const
 const tones = ['neutral', 'brand', 'success', 'caution', 'warning', 'destructive'] as const
 
@@ -197,6 +234,9 @@ function Gallery({ c }: { c: Copy }) {
           <Specimen label="Toolbar">
             <DemoToolbar />
           </Specimen>
+          <Specimen label="Tabs">
+            <DemoTabs />
+          </Specimen>
         </Panel>
       </Section>
 
@@ -222,6 +262,9 @@ function Gallery({ c }: { c: Copy }) {
             <Field label={c.fields.select.label}><Select value={picked} onChange={(e) => setPicked(e.currentTarget.value)} options={[...c.fields.select.options]} /></Field>
             <Field label={c.fields.locked.label} hint={c.fields.locked.hint}><Input defaultValue={c.fields.locked.value} disabled /></Field>
           </div>
+          <Specimen label="Choices">
+            <DemoChoices />
+          </Specimen>
         </Panel>
       </Section>
 

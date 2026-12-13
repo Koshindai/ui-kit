@@ -6,6 +6,11 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
+### Ajouté
+- `TabList` et `TabPanel` (`ui/tabs`) : onglets d'un volet (motif WAI-ARIA, flèches, Début, Fin), onglet choisi en carte au filet `input`.
+- `Checkbox` (`ui/checkbox`) : case à cocher native aux couleurs de l'app.
+- `Switch` (`ui/switch`) : interrupteur `role="switch"`, piste `primary` quand il est allumé.
+
 ## [0.2.5] — 12/12/2026
 
 ### Ajouté
