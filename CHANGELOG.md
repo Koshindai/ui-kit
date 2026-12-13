@@ -6,6 +6,14 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
+## [0.2.11] — 13/12/2026
+
+### Ajouté
+- `PropertyList` et `Property` (`ui/property-list`) : liste encadrée de lignes libellé / valeur, valeur à droite en chiffres tabulaires, ton facultatif (`success`, `warning`, `destructive`).
+
+### Visuel
+- Démo : la section Status montre une liste de propriétés.
+
 ## [0.2.10] — 13/12/2026
 
 ### Corrigé

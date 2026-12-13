@@ -12,6 +12,7 @@ import { Icon, iconNames } from '../src/ui/icon'
 import { Input } from '../src/ui/input'
 import { Kbd } from '../src/ui/kbd'
 import { Pill } from '../src/ui/pill'
+import { Property, PropertyList } from '../src/ui/property-list'
 import { Segmented } from '../src/ui/segmented'
 import { Checkbox } from '../src/ui/checkbox'
 import { Switch } from '../src/ui/switch'
@@ -268,6 +269,14 @@ function Gallery({ c }: { c: Copy }) {
           </Specimen>
           <Specimen label="In context">
             {c.inContext}
+          </Specimen>
+          <Specimen label="Properties">
+            <PropertyList className="w-72">
+              <Property label="Area">12.4 m²</Property>
+              <Property label="Announced">12.0 m²</Property>
+              <Property label="Gap" tone="success">+0.4 m²</Property>
+              <Property label="Headroom" tone="warning">1.92 m</Property>
+            </PropertyList>
           </Specimen>
           <Specimen label="Keys">
             <span className="text-muted-foreground">Press <Kbd>⌘ K</Kbd> to search, <Kbd>Esc</Kbd> to close.</span>
