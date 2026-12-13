@@ -139,8 +139,9 @@ Un changement visible est noté dans la rubrique « Visuel » du [CHANGELOG](CHA
 
 | Commande | Ce qu'elle vérifie |
 |---|---|
-| `npm run check` | typecheck strict + contrat + contrastes, en quelques secondes. Lancée aussi par le hook pre-commit (`.githooks/`, à activer une fois par `npm run hooks`). |
+| `npm run check` | typecheck strict + contrat + classes + contrastes, en quelques secondes. Lancée aussi par le hook pre-commit (`.githooks/`, à activer une fois par `npm run hooks`). |
 | `npm run check:contract` | chaque style définit tous les jetons de [`contract.json`](contract.json), aucun jeton hors contrat, couleurs reliées par `@theme inline`, et dans `src/` ni couleur en dur, ni `dark:`, ni jeton inconnu. |
+| `npm run check:merge` | chaque liste de classes de `src/` passée dans `cn()` : aucune classe retirée par tailwind-merge (comme `font-[inherit]` pris pour une graisse à côté de `font-semibold`). |
 | `npm run check:contrast` | les paires de `contract.json` dans chaque style et chaque mode, et les accents d'`apps.json`. `--accent '#2e6e52' --style atelier` teste un accent avant de l'adopter. |
 | `npm run check:visual` | 16 captures de la démo (Atelier clair et sombre, Organic, Organic sous `data-theme="dark"`, coque et page, bureau et mobile), comparées aux références de `visual/`. Démo lancée (`./demo.sh`). `npm run visual:update` régénère les références après un changement voulu. |
 
