@@ -6,6 +6,11 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
+## [0.2.7] — 13/12/2026
+
+### Visuel
+- `TabList` : onglets à la hauteur `control-height` (30 px en Atelier) au lieu de `control-height-sm`, comme un bouton : 26 px était trop serré pour un volet.
+
 ## [0.2.6] — 13/12/2026
 
 ### Ajouté
