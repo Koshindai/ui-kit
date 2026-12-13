@@ -6,6 +6,11 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
+## [0.2.10] — 13/12/2026
+
+### Corrigé
+- `CommandPalette` : Échap ferme la palette sans atteindre les raccourcis de la page derrière (écouteurs `keydown` du document).
+
 ## [0.2.9] — 13/12/2026
 
 ### Ajouté

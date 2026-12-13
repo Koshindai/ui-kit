@@ -39,7 +39,7 @@ export interface CommandPaletteProps {
 }
 
 /** Palette de commandes (⌘K) sur `<dialog>` natif : fond inerte, Échap et clic sur le voile
-    ferment. Le champ est une combobox (↑ ↓ choisissent, Entrée lance) ; la recherche ignore
+    ferment, et Échap ne va pas plus loin que la palette. Le champ est une combobox (↑ ↓ choisissent, Entrée lance) ; la recherche ignore
     casse et accents. La palette se ferme, rend le focus au déclencheur, puis lance la commande.
     Le raccourci qui l'ouvre reste à l'app. */
 export function CommandPalette({ open, onOpenChange, commands, label, inputLabel, placeholder, empty, footer, className }: CommandPaletteProps) {
@@ -100,6 +100,11 @@ export function CommandPalette({ open, onOpenChange, commands, label, inputLabel
       }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onOpenChange(false)
+      }}
+      /* Échap ferme la palette (le navigateur) et s'arrête là : les raccourcis de la page
+         derrière (plein écran, sélection) ne la reçoivent pas. */
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') e.stopPropagation()
       }}
       className={cn(
         'm-auto mt-[72px] w-[560px] max-w-[calc(100%-24px)] overflow-hidden rounded-overlay border border-(--card-border) bg-popover p-0 text-popover-foreground shadow-lift dialog-motion',
