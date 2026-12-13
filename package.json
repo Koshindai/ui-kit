@@ -1,6 +1,6 @@
 {
   "name": "ui-kit",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "private": true,
   "description": "Design system commun des apps perso : contrat de jetons, styles Atelier et Organic, composants React pour Tailwind 4.",
   "type": "module",
