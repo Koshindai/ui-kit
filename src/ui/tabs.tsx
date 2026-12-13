@@ -75,8 +75,8 @@ export function TabList<T extends string>({ label, tabs, value, onChange, id, cl
             {...t.data}
             onClick={() => onChange(t.value)}
             className={cn(
-              /* m-0, border-0, bg-transparent, font-[inherit] : sans le reset de Tailwind (preflight), le bouton garderait le style du navigateur. */
-              'transition-control m-0 h-(--control-height) min-w-0 cursor-pointer select-none truncate rounded-control border-0 bg-transparent px-1 font-[inherit] text-sm font-semibold text-muted-foreground',
+              /* m-0, border-0, bg-transparent, [font-family:inherit] : sans le reset de Tailwind (preflight), le bouton garderait le style du navigateur. */
+              'transition-control m-0 min-h-(--control-height) min-w-0 cursor-pointer select-none hyphens-auto text-balance rounded-control border-0 bg-transparent px-1 py-1 [font-family:inherit] text-sm font-semibold leading-tight text-muted-foreground',
               'hover:text-foreground aria-selected:bg-card aria-selected:text-foreground aria-selected:shadow-[0_0_0_1px_var(--input),var(--shadow-sm)]',
               'focus-visible:outline-offset-[-2px] disabled:pointer-events-none disabled:opacity-45'
             )}

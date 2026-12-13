@@ -6,6 +6,14 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
+## [0.2.8] — 13/12/2026
+
+### Corrigé
+- `Segmented` et `TabList` dans une app sans le reset de Tailwind (preflight, comme nestwright) : ils s'affichaient en Arial. `tailwind-merge` prenait `font-[inherit]` pour une graisse et le retirait devant `font-semibold` ; ils posent maintenant `[font-family:inherit]`.
+
+### Visuel
+- `TabList` : un libellé trop long passe à la ligne, avec césure (`hyphens-auto`, selon le `lang` de la page), au lieu d'être coupé par des points de suspension ; l'onglet garde au moins `control-height`.
+
 ## [0.2.7] — 13/12/2026
 
 ### Visuel

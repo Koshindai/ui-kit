@@ -130,8 +130,8 @@ export function Segmented<T extends string>({ label, options, value, defaultValu
             {...o.data}
             onClick={() => select(o.value)}
             className={cn(
-              /* m-0, border-0, bg-transparent, font-[inherit] : sans le reset de Tailwind (preflight), le bouton garderait le style du navigateur. */
-              'transition-control m-0 h-full cursor-pointer select-none border-0 bg-transparent px-2.5 font-[inherit] text-xs font-semibold text-muted-foreground',
+              /* m-0, border-0, bg-transparent, [font-family:inherit] : sans le reset de Tailwind (preflight), le bouton garderait le style du navigateur. */
+              'transition-control m-0 h-full cursor-pointer select-none border-0 bg-transparent px-2.5 [font-family:inherit] text-xs font-semibold text-muted-foreground',
               optionRadius,
               'hover:bg-[color-mix(in_oklab,var(--card)_55%,transparent)] hover:text-foreground aria-checked:text-(--segmented-active-foreground) aria-checked:hover:bg-transparent',
               'focus-visible:outline-offset-0 disabled:pointer-events-none disabled:opacity-45',
