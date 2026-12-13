@@ -22,7 +22,7 @@ Le style n'est pas le gabarit : `AppShell` (rail et inspecteur) sert aux apps de
 ## Installer dans une app
 
 ```bash
-npm install github:Koshindai/ui-kit#v0.2.8
+npm install github:Koshindai/ui-kit#v0.2.9
 ```
 
 Toujours un tag exact, jamais `#main` : on monte de version exprès, dans un commit à part (voir « Versions »). Pas de `npm link` ni de `file:../ui-kit` : ils doublent React.
@@ -101,6 +101,8 @@ Les espacements sont ceux de Tailwind (pas de 4 px), communs aux deux styles. Un
 | `ui/toolbar` | `Toolbar`, `ToolbarSeparator` | barre d'outils sur un dessin : `IconButton` avec `aria-pressed`, `Button variant="ghost" size="sm"` (bascule, menu), `Segmented`. Placement par `className`. |
 | `ui/tabs` | `TabList`, `TabPanel` | onglets d'un volet en colonnes égales : flèches, Début, Fin (activation automatique) ; l'onglet choisi a un filet `input`. Les panneaux restent à l'app, cachés par `hidden`. |
 | `ui/checkbox`, `ui/switch` | `Checkbox`, `Switch` | `Checkbox` : case native aux couleurs de l'app (`accent-color`). `Switch` : `role="switch"`, `checked` et `onCheckedChange`, cible de 44 px au doigt. |
+| `ui/popover` | `PopoverPanel`, `MenuLabel`, `MenuCheckboxItem`, `usePopoverDismiss` | panneau à divulgation sous un bouton (`aria-expanded`, vrais contrôles atteints par Tab) : surface `popover`, ombre `shadow-lg` ; Échap ou appui à côté le ferme. Le placement reste à l'app. |
+| `ui/command-palette` | `CommandPalette`, `commandMatches` | palette ⌘K sur `<dialog>` natif : combobox (↑ ↓, Entrée), recherche sans casse ni accents, groupes, indices et raccourcis ; ferme, rend le focus, puis lance la commande. Le raccourci reste à l'app. |
 | `ui/field` | `Field` | relie étiquette, aide et erreur au contrôle (`aria-describedby`, `aria-invalid`) ; l'erreur a une icône, un fond et un bord doublés. |
 | `ui/input`, `ui/select` | `Input`, `Select` | `Select` natif. |
 | `ui/pill` | `Pill`, `pillVariants` | tons `neutral`, `brand`, `success`, `caution`, `warning`, `destructive` (Badge chez shadcn). |
@@ -112,7 +114,7 @@ Les espacements sont ceux de Tailwind (pas de 4 px), communs aux deux styles. Un
 | `shell/*` | `AppShell`, `AppBar`, `Rail`, `Inspector`, `StatusBar` | gabarit Atelier ; `Rail` accepte `renderLink` pour le `<Link>` d'Inertia. Sous 900 px, l'`Inspector` devient un tiroir replié au-dessus du rail (`defaultOpen` pour l'ouvrir au départ). |
 | `page/page-shell` | `PageShell` | gabarit Page. |
 
-À venir : `CommandPalette` (⌘K), menus, info-bulles, toasts.
+À venir : info-bulles, toasts.
 
 ## Versions
 

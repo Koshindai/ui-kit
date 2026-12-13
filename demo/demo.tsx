@@ -1,6 +1,6 @@
 /* Démonstration : la même galerie dans les deux styles, les deux gabarits et les deux modes,
    avec un sélecteur en bas à droite. Servie par Vite : `npm run dev` ou ./demo.sh. Réglages repris dans l'adresse : ?style=organic&mode=dark&layout=page */
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import atelierCss from './atelier.css?url'
 import organicCss from './organic.css?url'
@@ -16,6 +16,8 @@ import { Segmented } from '../src/ui/segmented'
 import { Checkbox } from '../src/ui/checkbox'
 import { Switch } from '../src/ui/switch'
 import { TabList, TabPanel } from '../src/ui/tabs'
+import { MenuCheckboxItem, MenuLabel, PopoverPanel, usePopoverDismiss } from '../src/ui/popover'
+import { CommandPalette, type Command } from '../src/ui/command-palette'
 import { Toolbar, ToolbarSeparator } from '../src/ui/toolbar'
 import { Select } from '../src/ui/select'
 import { DataTable, Unit } from '../src/ui/table'
@@ -137,13 +139,32 @@ function Section({ id, title, description, children }: { id: string; title: stri
 function DemoToolbar() {
   const [tool, setTool] = useState('select')
   const [layers, setLayers] = useState(false)
+  const [shown, setShown] = useState({ dimensions: true, grain: true, offcuts: false })
+  const root = useRef<HTMLDivElement>(null)
+  const button = useRef<HTMLButtonElement>(null)
+  const close = useCallback((refocus: boolean) => {
+    setLayers(false)
+    if (refocus) button.current?.focus()
+  }, [])
+  usePopoverDismiss(layers, close, root)
   return (
     <Toolbar label="Drawing tools">
       {(['select', 'measure', 'move'] as const).map((t) => (
         <IconButton key={t} label={t[0]!.toUpperCase() + t.slice(1)} icon={t} aria-pressed={tool === t} onClick={() => setTool(t)} />
       ))}
       <ToolbarSeparator />
-      <Button variant="ghost" size="sm" aria-pressed={layers} onClick={() => setLayers(!layers)}>Layers</Button>
+      <div ref={root} className="relative">
+        <Button ref={button} variant="ghost" size="sm" aria-expanded={layers} aria-controls="demo-layers" onClick={() => setLayers(!layers)}>Layers</Button>
+        <PopoverPanel id="demo-layers" role="group" aria-label="Layers" hidden={!layers} className="absolute left-0 top-[calc(100%+10px)] w-56">
+          <MenuLabel aria-hidden="true">Layers</MenuLabel>
+          {(['dimensions', 'grain', 'offcuts'] as const).map((k, i) => (
+            <MenuCheckboxItem key={k} checked={shown[k]} onChange={(e) => setShown({ ...shown, [k]: e.currentTarget.checked })}>
+              {k[0]!.toUpperCase() + k.slice(1)}
+              <Kbd aria-hidden="true" className="ml-auto">{'DGO'[i]}</Kbd>
+            </MenuCheckboxItem>
+          ))}
+        </PopoverPanel>
+      </div>
       <ToolbarSeparator />
       <Segmented label="Season" defaultValue="summer" options={[
         { value: 'winter', label: 'Winter' }, { value: 'summer', label: 'Summer' }, { value: 'night', label: 'Night', disabled: true, title: 'Not ready yet' },
@@ -343,12 +364,35 @@ function Gallery({ c }: { c: Copy }) {
   )
 }
 
+const demoCommands = (go: (id: string) => void): Command[] => [
+  ...[['plan', 'Plan'], ['3d', '3D'], ['section', 'Section'], ['steps', 'Steps'], ['sources', 'Sources']].map(([id, label], i) => ({
+    id: id!, group: 'Go to', label: label!, shortcut: String(i + 1), onSelect: () => go(id!),
+  })),
+  { id: 'oak', group: 'Projects', label: 'Oak workbench', hint: 'shown', onSelect: () => {} },
+  { id: 'hall', group: 'Projects', label: 'Hall bench', hint: 'ash, 9 parts', onSelect: () => {} },
+]
+
 function ShellDemo({ c }: { c: Copy }) {
   const [section, setSection] = useState('plan')
+  const [palette, setPalette] = useState(false)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault()
+        setPalette(true)
+      }
+    }
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  }, [])
   return (
+    <>
+    <CommandPalette open={palette} onOpenChange={setPalette} commands={demoCommands(setSection)} label="Command palette"
+      inputLabel="Go to a section or open a project" placeholder="Go to, search…" empty={(q) => `Nothing matches “${q}”.`}
+      footer={<><span>↑ ↓ choose</span><span>↵ open</span><span>Esc close</span></>} />
     <AppShell
       skipLabel="Skip to content"
-      appBar={<AppBar title="Oak workbench" page="Cut list" crumbLabel="Breadcrumb" searchText="Go to, search…" onSearch={() => {}} actions={<Button variant="default">Export</Button>} />}
+      appBar={<AppBar title="Oak workbench" page="Cut list" crumbLabel="Breadcrumb" searchText="Go to, search…" onSearch={() => setPalette(true)} actions={<Button variant="default">Export</Button>} />}
       rail={
         <Rail
           label="Sections"
@@ -376,6 +420,7 @@ function ShellDemo({ c }: { c: Copy }) {
     >
       <div className="mx-auto flex max-w-[960px] flex-col gap-8 pb-16"><Gallery c={c} /></div>
     </AppShell>
+    </>
   )
 }
 

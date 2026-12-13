@@ -6,6 +6,12 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
+## [0.2.9] — 13/12/2026
+
+### Ajouté
+- `PopoverPanel`, `MenuLabel`, `MenuCheckboxItem` et `usePopoverDismiss` (`ui/popover`) : panneau à divulgation sous un bouton (calques, réglages), titre de groupe, ligne à cocher de 32 px (44 px au doigt), fermeture par Échap ou appui à côté.
+- `CommandPalette` et `commandMatches` (`ui/command-palette`) : palette de commandes ⌘K sur `<dialog>` natif.
+
 ## [0.2.8] — 13/12/2026
 
 ### Corrigé
