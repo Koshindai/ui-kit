@@ -6,6 +6,14 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
+## [0.2.12] — 13/12/2026
+
+### Ajouté
+- Icônes `chevron-left` et `chevron-right` (précédent, suivant).
+
+### Visuel
+- Démo : la galerie d'icônes montre les deux chevrons.
+
 ## [0.2.11] — 13/12/2026
 
 ### Ajouté

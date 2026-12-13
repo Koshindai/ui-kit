@@ -19,6 +19,8 @@ const PATHS = {
   pin: ['M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'],
   search: ['M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z', 'M16 16l4 4'],
   alert: ['M12 3.5l9 16H3z', 'M12 10v4.5M12 17.2v.01'],
+  'chevron-left': ['M15 18l-6-6 6-6'],
+  'chevron-right': ['M9 18l6-6-6-6'],
 } as const
 
 export type IconName = keyof typeof PATHS
