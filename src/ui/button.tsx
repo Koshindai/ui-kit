@@ -45,6 +45,8 @@ export const buttonVariants = cva(
         'icon-sm': 'size-(--control-height-sm) p-0',
       },
     },
+    /* Un lien garde la hauteur et l'alignement du texte, quelle que soit la taille. */
+    compoundVariants: [{ variant: 'link', class: 'h-auto px-0' }],
     defaultVariants: { variant: 'outline', size: 'default' },
   }
 )

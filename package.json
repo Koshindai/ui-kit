@@ -11,8 +11,7 @@
     "contract.json",
     "apps.json",
     "README.md",
-    "CHANGELOG.md",
-    "CLAUDE.md"
+    "CHANGELOG.md"
   ],
   "sideEffects": [
     "*.css"
@@ -40,9 +39,12 @@
     "visual:update": "node scripts/visual.mjs --update",
     "hooks": "git config core.hooksPath .githooks"
   },
+  "engines": {
+    "node": ">=22.18"
+  },
   "peerDependencies": {
-    "react": ">=19",
-    "tailwindcss": ">=4.1"
+    "react": "^19",
+    "tailwindcss": "^4.1"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

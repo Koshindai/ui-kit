@@ -6,6 +6,30 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
+### Ajouté
+- `Input` et `Select` acceptent `ref` (donner le focus à un champ en erreur).
+- `cardSurface` (`ui/card`) : les classes de la surface d'une carte, pour un HTML écrit hors de React (rapport exporté). `Panel` s'en sert au lieu de les recopier.
+- Contrôles : `check:merge` essaie chaque combinaison des `cva` (variante × taille) et échoue si une valeur en écrase une autre ; `check:contract` refuse la palette Tailwind dans `src/` et vérifie les dépréciations (alias dans chaque style, classe gardée pour une couleur).
+- Contrastes : `primary`, `success` et `warning` vérifiés comme texte (4,5:1) sur `card` et le fond ; l'accent d'une app aussi (4,5:1 sur le fond, au lieu de 3:1).
+- `.nvmrc` et `engines` (Node 22.18 ou plus, pour les scripts en `.ts`).
+
+### Modifié
+- `deprecated` de `contract.json` donne `{ "ancien": "nouveau" }` ; une couleur dépréciée garde sa classe par `--color-ancien: var(--nouveau)` (README, « Versions »).
+- Le paquet ne livre plus `CLAUDE.md` (règles de qui développe le kit : un agent qui lit `node_modules/ui-kit/` dans une app les prenait pour les siennes).
+- `peerDependencies` : `react ^19`, `tailwindcss ^4.1` (au lieu de `>=`), en accord avec la table des ruptures.
+- README et en-tête de `base.css` : la recette sans le reset de Tailwind, avec `@layer theme, base, components, utilities;` en premier (sinon la base du kit passe devant les utilitaires).
+
+### Corrigé
+- Organic : l'accent de l'app (`:root { --primary… }`) était ignoré dès que `data-theme` était posé ; les jetons sont sur `:root` seul.
+- `Button variant="link"` gardait la hauteur et la marge de la taille (30 px, 10 px) : variante composée `h-auto px-0`.
+- `Switch` éteint : piste en `--input` (3:1 sur `card`, WCAG 1.4.11) au lieu de 2:1.
+- `AppBar` : `aria-keyshortcuts` suit la prop `shortcut` (`⌘ K` → `Meta+K`) au lieu d'être figé.
+
+### Visuel
+- Lien (`variant="link"`) : à la hauteur du texte, sans marge ; dans la démo Organic, la rangée des variantes ne passe plus à la ligne.
+- `Switch` éteint : piste plus marquée.
+- `Kbd` : fond `muted` au lieu d'`accent` (le jeton de survol).
+
 ## [0.2.13] — 14/12/2026
 
 ### Ajouté

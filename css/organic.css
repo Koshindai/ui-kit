@@ -72,6 +72,11 @@
 :root,
 :root[data-theme] {
   color-scheme: light; /* pas de sombre : on ignore data-theme */
+}
+
+/* Les jetons sur :root seul : l'app redéfinit ses primary* dans son propre :root, importé après ;
+   avec :root[data-theme] ici, plus spécifique, son accent était ignoré dès que data-theme était posé. */
+:root {
 
   /* Contrastes calculés (WCAG 2.x) ; « fond » = #f5ead8, « card » = #fcf8f1. */
   --background: #f5ead8;

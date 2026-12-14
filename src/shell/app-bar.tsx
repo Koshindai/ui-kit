@@ -34,6 +34,12 @@ const sep = (
  * Sous 900 px, le fil se resserre : la page n'est plus que lue (le rail la montre), et le titre aussi quand des éléments
  * du fil (`children`) suivent, pour leur laisser la largeur.
  */
+/** « ⌘ K » → « Meta+K » (aria-keyshortcuts) : symboles de touches en noms, espaces en « + ». */
+const KEY_NAMES: Record<string, string> = { '⌘': 'Meta', '⌃': 'Control', '⌥': 'Alt', '⇧': 'Shift', Ctrl: 'Control' }
+function keyShortcuts(shortcut: string) {
+  return shortcut.split(/\s+/).filter(Boolean).map((k) => KEY_NAMES[k] ?? k).join('+')
+}
+
 export function AppBar({
   title, page, children, actions, logo = 'home', onSearch,
   searchText = 'Aller à, chercher…', searchLabel,
@@ -61,7 +67,7 @@ export function AppBar({
             type="button"
             onClick={onSearch}
             aria-label={searchLabel ?? `${searchText} (${shortcut})`}
-            aria-keyshortcuts="Meta+K"
+            aria-keyshortcuts={keyShortcuts(shortcut)}
             className="group flex h-(--control-height) min-w-[200px] cursor-pointer items-center gap-2 rounded-control border border-border bg-background px-2.5 text-muted-foreground hover:border-ring/40 hover:bg-card hover:text-foreground hover:shadow-sm transition-control compact:size-(--control-height) compact:min-w-0 compact:justify-center compact:px-0"
           >
             <Icon name="search" size="sm" className="shrink-0" />

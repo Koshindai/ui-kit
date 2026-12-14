@@ -52,6 +52,19 @@ Dans `inertia/css/app.css` :
 
 Facultatif, `ui-kit/css/strict.css`, importé juste après le thème de Tailwind et avant le style : il vide la palette, les rayons, les ombres et les polices par défaut de Tailwind. `bg-red-500`, `rounded-lg` ou `shadow-xl` ne produisent alors plus rien, et seules les classes du contrat restent. Avec `@import "tailwindcss"` en une ligne, l'importer juste après celle-ci.
 
+**Sans le reset de Tailwind (preflight)**, quand l'app a encore du CSS écrit à la main qu'il déferait, importer Tailwind par morceaux et **déclarer l'ordre des couches en premier**, comme le fait `@import "tailwindcss"` en une ligne. Sans cette ligne, la couche `base` du kit, importée après les utilitaires, passe devant eux : `* { border-color: var(--border) }` écrase `border-input` ou `border-transparent`, et les règles de `body` et des titres battent les classes de l'app.
+
+```css
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "ui-kit/css/strict.css";                       /* facultatif */
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "ui-kit/css/atelier.css";
+@import "ui-kit/css/base.css";
+```
+
+Les captures de référence du kit sont prises avec le reset ; une app sans lui (nestwright) se vérifie aussi par ses propres captures.
+
 Dans le layout racine : `<html lang="fr" data-theme="…">`, avec `data-theme` posé par le serveur depuis un cookie (`light` ou `dark`) ; sans attribut, l'app suit le réglage de l'ordinateur.
 
 Les composants s'importent par chemin :
@@ -131,7 +144,7 @@ Semver appliqué au design system. Tant qu'on est en `0.x`, une rupture fait mon
 
 Un changement visible est noté dans la rubrique « Visuel » du [CHANGELOG](CHANGELOG.md), même quand c'est un correctif : il change toutes les apps.
 
-**Déprécier** (une version de délai) : un jeton garde son ancien nom en alias (`--old: var(--new);`, listé dans `deprecated` de `contract.json`) ; une prop ou un composant prend `/** @deprecated use X */`. Le CHANGELOG donne la ligne « rechercher → remplacer ».
+**Déprécier** (une version de délai) : un jeton garde son ancien nom en alias. `deprecated` de `contract.json` donne `{ "old": "new" }` ; chaque style déclare `--old: var(--new);` et, pour une couleur, `base.css` garde sa classe par `--color-old: var(--new);` dans `@theme inline` (`npm run check:contract` vérifie les trois) ; une prop ou un composant prend `/** @deprecated use X */`. Le CHANGELOG donne la ligne « rechercher → remplacer ».
 
 **Publier** : `npm run check` et `npm run check:visual`, le CHANGELOG passé de « Non publié » à la version, `npm version x.y.z` (commit et tag), puis push du tag.
 

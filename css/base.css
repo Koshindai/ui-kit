@@ -5,6 +5,10 @@
     @import "ui-kit/css/atelier.css";   (ou organic.css)
     @import "ui-kit/css/base.css";
 
+  Avec Tailwind importé par morceaux (sans preflight), déclarer d'abord
+  `@layer theme, base, components, utilities;` : sinon cette couche base, importée après les
+  utilitaires, passe devant eux (README, « Installer dans une app »).
+
   Elle transforme le contrat en classes Tailwind, règle le mode clair/sombre et pose les
   quelques règles de base communes. Aucune valeur de style ici : elles viennent du style.
 */

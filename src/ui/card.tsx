@@ -11,11 +11,15 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   as?: 'div' | 'section' | 'aside' | 'article'
 }
 
+/** La surface d'une carte (filet, fond, ombre, encre), pour un élément qui n'est pas un composant React : un
+    rapport HTML écrit par un outil, un rendu côté serveur sans React. */
+export const cardSurface = 'rounded-surface border border-(--card-border) bg-card shadow-sm text-card-foreground'
+
 export function Card({ as: Tag = 'div', className, interactive, ...props }: CardProps) {
   return (
     <Tag
       className={cn(
-        'rounded-surface border border-(--card-border) bg-card shadow-sm text-card-foreground',
+        cardSurface,
         interactive &&
           'relative transition-control cursor-pointer hover:border-[color-mix(in_oklab,var(--card-border),var(--foreground)_12%)] hover:shadow-md focus-within:shadow-md active:shadow-sm motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0',
         className
@@ -55,7 +59,7 @@ export interface PanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
 export function Panel({ title, titleAs: Title = 'h3', description, className, children, ...props }: PanelProps) {
   return (
     <section
-      className={cn('rounded-surface border border-(--card-border) bg-card shadow-sm px-4.5 py-4 text-card-foreground', className)}
+      className={cn(cardSurface, 'px-4.5 py-4', className)}
       {...props}
     >
       {title ? <Title className="m-0 mb-2.5 text-base leading-tight">{title}</Title> : null}

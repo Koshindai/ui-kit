@@ -163,7 +163,7 @@
   },
   "deprecated": {},
   "contrast": {
-    "$comment": "Paires [texte ou trait, fond, seuil] vérifiées dans chaque style et chaque mode. 4.5 : texte (WCAG 1.4.3) ; 3 : bord de champ, anneau de focus, état (1.4.11).",
+    "$comment": "Paires [texte ou trait, fond, seuil] vérifiées dans chaque style et chaque mode. 4.5 : texte (WCAG 1.4.3 ; primary, success et warning servent aussi de texte : liens, tons) ; 3 : bord de champ, anneau de focus, état (1.4.11).",
     "pairs": [
       [
         "foreground",
@@ -223,11 +223,21 @@
       [
         "primary",
         "background",
-        3
+        4.5
+      ],
+      [
+        "primary",
+        "card",
+        4.5
       ],
       [
         "success",
         "success-soft",
+        4.5
+      ],
+      [
+        "success",
+        "card",
         4.5
       ],
       [
@@ -238,6 +248,11 @@
       [
         "warning",
         "warning-soft",
+        4.5
+      ],
+      [
+        "warning",
+        "card",
         4.5
       ],
       [
@@ -282,7 +297,7 @@
       ]
     ],
     "accent": {
-      "$comment": "Accents d'apps.json : texte blanc sur l'aplat, et l'aplat contre le fond clair du style.",
+      "$comment": "Accents d'apps.json : texte blanc sur l'aplat, et l'aplat en texte (lien) sur le fond clair du style.",
       "pairs": [
         [
           "#ffffff",
@@ -292,7 +307,7 @@
         [
           "accent",
           "background",
-          3
+          4.5
         ]
       ]
     }

@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes } from 'react'
+import type { InputHTMLAttributes, Ref } from 'react'
 import { cn } from '../lib/cn'
 
 /* Classes partagées par Input et Select. */
@@ -18,6 +18,11 @@ export const fieldControl = [
 ].join(' ')
 
 /** Champ de texte. À placer dans un `Field` pour avoir son étiquette. */
-export function Input({ className, type = 'text', ...props }: InputHTMLAttributes<HTMLInputElement>) {
-  return <input type={type} className={cn(fieldControl, className)} {...props} />
+export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+  /** Pour donner le focus au champ (un champ en erreur, une recherche). */
+  ref?: Ref<HTMLInputElement>
+}
+
+export function Input({ className, type = 'text', ref, ...props }: InputProps) {
+  return <input ref={ref} type={type} className={cn(fieldControl, className)} {...props} />
 }
