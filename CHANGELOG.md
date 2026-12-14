@@ -6,6 +6,8 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
+## [0.2.15] — 14/12/2026
+
 ### Ajouté
 - Échelle de titres dans `base.css` : `text-subheading` (15 px), `text-heading` (17 px), `text-title` (22 px), `text-display` (32 px), chacune avec son interligne. Plutôt que `text-[1.35rem]` dans les apps.
 - Largeurs : `max-w-reading` (720 px), `max-w-page` (1080 px), `w-dialog` (440 px), `w-palette` (560 px) ; plans d'empilement `--z-raised` (10), `--z-sticky` (20), `--z-popover` (30), `--z-top` (100), lus par `z-(--z-sticky)`. Au contrat (groupes `width` et `z-index`), posés par `base.css` : rien à définir dans l'app.

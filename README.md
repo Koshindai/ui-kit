@@ -22,7 +22,7 @@ Le style n'est pas le gabarit : `AppShell` (rail et inspecteur) sert aux apps de
 ## Installer dans une app
 
 ```bash
-npm install github:Koshindai/ui-kit#v0.2.14
+npm install github:Koshindai/ui-kit#v0.2.15
 ```
 
 Toujours un tag exact, jamais `#main` : on monte de version exprès, dans un commit à part (voir « Versions »). Pas de `npm link` ni de `file:../ui-kit` : ils doublent React.
