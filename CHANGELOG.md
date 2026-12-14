@@ -6,6 +6,8 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
+## [0.2.14] — 14/12/2026
+
 ### Ajouté
 - `Input` et `Select` acceptent `ref` (donner le focus à un champ en erreur).
 - `cardSurface` (`ui/card`) : les classes de la surface d'une carte, pour un HTML écrit hors de React (rapport exporté). `Panel` s'en sert au lieu de les recopier.
