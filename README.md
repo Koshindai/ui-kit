@@ -22,7 +22,7 @@ Le style n'est pas le gabarit : `AppShell` (rail et inspecteur) sert aux apps de
 ## Installer dans une app
 
 ```bash
-npm install github:Koshindai/ui-kit#v0.2.12
+npm install github:Koshindai/ui-kit#v0.2.13
 ```
 
 Toujours un tag exact, jamais `#main` : on monte de version exprès, dans un commit à part (voir « Versions »). Pas de `npm link` ni de `file:../ui-kit` : ils doublent React.
@@ -49,6 +49,8 @@ Dans `inertia/css/app.css` :
   --primary-ink:        light-dark(#1f4d39, #9be0c3);
 }
 ```
+
+Facultatif, `ui-kit/css/strict.css`, importé juste après le thème de Tailwind et avant le style : il vide la palette, les rayons, les ombres et les polices par défaut de Tailwind. `bg-red-500`, `rounded-lg` ou `shadow-xl` ne produisent alors plus rien, et seules les classes du contrat restent. Avec `@import "tailwindcss"` en une ligne, l'importer juste après celle-ci.
 
 Dans le layout racine : `<html lang="fr" data-theme="…">`, avec `data-theme` posé par le serveur depuis un cookie (`light` ou `dark`) ; sans attribut, l'app suit le réglage de l'ordinateur.
 

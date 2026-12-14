@@ -6,6 +6,12 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
+## [0.2.13] — 14/12/2026
+
+### Ajouté
+- `css/strict.css`, facultatif : importé après le thème de Tailwind et avant le style, il retire la palette, les rayons, les ombres et les polices par défaut de Tailwind (`bg-red-500`, `rounded-lg`, `shadow-xl` ne produisent plus rien). Les composants du kit n'en utilisent aucun.
+- Contrôle `npm run check:merge` (lancé par `npm run check`) : chaque liste de classes de `src/` passe dans `cn()`, et le contrôle échoue si tailwind-merge en retire une.
+
 ## [0.2.12] — 13/12/2026
 
 ### Ajouté

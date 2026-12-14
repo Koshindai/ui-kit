@@ -1,0 +1,14 @@
+/* Garde-fou facultatif : importé par l'app juste après le thème de Tailwind et avant le style
+   (atelier.css ou organic.css). Il vide la palette, les rayons, les ombres et les polices par
+   défaut de Tailwind : `bg-red-500`, `rounded-lg`, `shadow-xl` ou `font-serif` ne produisent
+   plus rien, seules restent les classes du contrat. Les mots-clés (`transparent`, `current`,
+   `inherit`), `rounded-full`, `rounded-none` et `shadow-none` ne dépendent pas du thème. */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --font-*: initial;
+}
