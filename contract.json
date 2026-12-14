@@ -125,13 +125,38 @@
     },
     "text-scale": {
       "by": "base",
-      "$comment": "Petite échelle de texte (classes text-caption, text-label, text-dense), dans le @theme de base.css.",
+      "$comment": "Échelle de texte (classes text-caption, text-label, text-dense ; titres text-subheading, text-heading, text-title, text-display), dans le @theme de base.css.",
       "tokens": [
         "text-caption",
         "text-label",
-        "text-dense"
+        "text-dense",
+        "text-subheading",
+        "text-heading",
+        "text-title",
+        "text-display"
       ],
       "merge": "text"
+    },
+    "width": {
+      "by": "base",
+      "$comment": "Largeurs (classes max-w-reading, w-dialog…), dans le @theme de base.css.",
+      "tokens": [
+        "container-reading",
+        "container-page",
+        "container-dialog",
+        "container-palette"
+      ],
+      "merge": "container"
+    },
+    "z-index": {
+      "by": "base",
+      "$comment": "Plans d'empilement, lus par z-(--z-sticky)… ; le top layer (<dialog>, popover natif) n'en a pas besoin.",
+      "tokens": [
+        "z-raised",
+        "z-sticky",
+        "z-popover",
+        "z-top"
+      ]
     },
     "motion": {
       "by": "base",

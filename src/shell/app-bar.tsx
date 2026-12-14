@@ -46,7 +46,7 @@ export function AppBar({
   shortcut = '⌘ K', crumbLabel = "Fil d'Ariane",
 }: AppBarProps) {
   return (
-    <header className="relative z-10 flex h-(--appbar-height) shrink-0 items-center gap-3 border-b border-border bg-card pl-3 pr-3 compact:gap-2">
+    <header className="relative z-(--z-raised) flex h-(--appbar-height) shrink-0 items-center gap-3 border-b border-border bg-card pl-3 pr-3 compact:gap-2">
       <div aria-hidden="true" className="grid size-[26px] shrink-0 place-items-center rounded-control bg-foreground text-card shadow-sm">
         <Icon name={logo} className="size-4" strokeWidth={2} />
       </div>

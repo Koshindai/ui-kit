@@ -38,7 +38,7 @@ export function PopoverPanel({ className, ref, ...props }: PopoverPanelProps) {
     <div
       ref={ref}
       className={cn(
-        'z-30 flex flex-col rounded-surface border border-(--card-border) bg-popover p-1.5 text-sm text-popover-foreground shadow-lg [&[hidden]]:hidden',
+        'z-(--z-popover) flex flex-col rounded-surface border border-(--card-border) bg-popover p-1.5 text-sm text-popover-foreground shadow-lg [&[hidden]]:hidden',
         className
       )}
       {...props}

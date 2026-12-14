@@ -10,7 +10,8 @@ const merge = extendTailwindMerge({
       radius: ['inner', 'control', 'surface', 'overlay', 'pill'],
       font: ['display', 'control'],
       shadow: ['lift'],
-      text: ['caption', 'label', 'dense'],
+      text: ['caption', 'label', 'dense', 'subheading', 'heading', 'title', 'display'],
+      container: ['reading', 'page', 'dialog', 'palette'],
     },
   },
 })

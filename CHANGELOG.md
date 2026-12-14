@@ -6,6 +6,26 @@ Pour une rupture, donner la ligne exacte « rechercher → remplacer ».
 
 ## [Non publié]
 
+### Ajouté
+- Échelle de titres dans `base.css` : `text-subheading` (15 px), `text-heading` (17 px), `text-title` (22 px), `text-display` (32 px), chacune avec son interligne. Plutôt que `text-[1.35rem]` dans les apps.
+- Largeurs : `max-w-reading` (720 px), `max-w-page` (1080 px), `w-dialog` (440 px), `w-palette` (560 px) ; plans d'empilement `--z-raised` (10), `--z-sticky` (20), `--z-popover` (30), `--z-top` (100), lus par `z-(--z-sticky)`. Au contrat (groupes `width` et `z-index`), posés par `base.css` : rien à définir dans l'app.
+- `Slider` (`ui/slider`) : curseur natif aux couleurs de l'app.
+- `Progress` (`ui/progress`) : barre fine, avec valeur ou indéterminée (`animate-progress`, immobile si « réduire les animations »).
+- Tests de comportement (`npm test`, dans `npm run check`) : clavier, rappels et ARIA de `TabList`, `Segmented`, `Inspector`, `Switch`, `CommandPalette`, `Progress`, `Slider`. Dépendances de développement seulement (vitest, Testing Library, jsdom).
+- `CommandPalette` : chaque groupe est un groupe ARIA nommé par son titre.
+- `TabList` : un onglet sans `id` en reçoit un, unique.
+
+### Modifié
+- Noms des rappels harmonisés (README, « Versions ») : `value` / `defaultValue` / `onValueChange` pour une valeur choisie.
+
+### Déprécié (retiré en 0.3.0)
+- `TabList` et `Segmented` : `onChange=` → `onValueChange=`.
+- `Inspector` : `tab=` → `value=`, `defaultTab=` → `defaultValue=`, `onTabChange=` → `onValueChange=`.
+
+### Visuel
+- Titre de `Dialog` : 19,2 px → `text-title` (22 px).
+- Démo : une ligne `Slider` et `Progress` sous les cases à cocher (captures de référence mises à jour).
+
 ## [0.2.14] — 14/12/2026
 
 ### Ajouté

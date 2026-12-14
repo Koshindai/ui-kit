@@ -8,8 +8,15 @@ export interface InspectorTab {
 
 export interface InspectorProps {
   tabs?: InspectorTab[]
+  /** Onglet choisi (id), si l'app le pilote. */
+  value?: string
+  defaultValue?: string
+  onValueChange?: (id: string) => void
+  /** @deprecated 0.2.15 : `value` (retiré en 0.3.0). */
   tab?: string
+  /** @deprecated 0.2.15 : `defaultValue` (retiré en 0.3.0). */
   defaultTab?: string
+  /** @deprecated 0.2.15 : `onValueChange` (retiré en 0.3.0). */
   onTabChange?: (id: string) => void
   /** Contenu sans onglets. */
   children?: ReactNode
@@ -31,17 +38,18 @@ const tabClass = [
 /** Panneau de droite de la coque Atelier : réglages et vérifications de ce qui est sélectionné.
     Sous 900 px : tiroir pleine largeur au-dessus de la barre du bas, replié en une ligne
     (nom et onglet courant) qui l'ouvre sur la moitié de l'écran au plus. */
-export function Inspector({ tabs, tab, defaultTab, onTabChange, children, label = 'Inspecteur', defaultOpen = false }: InspectorProps) {
+export function Inspector({ tabs, value, defaultValue, onValueChange, tab, defaultTab, onTabChange, children, label = 'Inspecteur', defaultOpen = false }: InspectorProps) {
   const base = useId()
   const [open, setOpen] = useState(defaultOpen)
   const listRef = useRef<HTMLDivElement>(null)
-  const [inner, setInner] = useState(defaultTab ?? tabs?.[0]?.id)
-  const current = tab ?? inner
+  const [inner, setInner] = useState(defaultValue ?? defaultTab ?? tabs?.[0]?.id)
+  const current = value ?? tab ?? inner
   const active = tabs?.find((t) => t.id === current)
 
+  const change = onValueChange ?? onTabChange
   const select = (id: string) => {
     setInner(id)
-    onTabChange?.(id)
+    change?.(id)
   }
 
   /* Flèches, Début et Fin entre les onglets (motif WAI-ARIA des onglets). */

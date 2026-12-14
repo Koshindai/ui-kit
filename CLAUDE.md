@@ -19,7 +19,7 @@ Le style n'est pas le gabarit : `AppShell` et `PageShell` marchent dans les deux
 ## Règles
 - Un composant ne lit **que des jetons du contrat** : jamais de hex, rgb, oklch, hsl, ni de `dark:`, ni de palette Tailwind (`bg-red-500`) dans `src/`.
 - Ajouter, renommer ou supprimer un jeton : `contract.json`, **les deux styles**, le README (table du contrat) et le CHANGELOG, **dans le même commit**.
-- Pas de valeur arbitraire là où le contrat a un nom : `compact:`/`wide:` plutôt que `max-[900px]:`, `text-caption`/`text-label`/`text-dense` plutôt que `text-[11px]`. Un nouveau nom de classe (rayon, taille de texte) se déclare aussi dans `src/lib/cn.ts`, sinon tailwind-merge le supprime (le contrôle du contrat le signale).
+- Pas de valeur arbitraire là où le contrat a un nom : `compact:`/`wide:` plutôt que `max-[900px]:`, `text-caption`/`text-dense`/`text-title`… plutôt que `text-[11px]`, `max-w-page` plutôt que `max-w-[1080px]`, `z-(--z-sticky)` plutôt que `z-20`. Un nouveau nom de classe (rayon, taille de texte) se déclare aussi dans `src/lib/cn.ts`, sinon tailwind-merge le supprime (le contrôle du contrat le signale).
 - Un jeton de composant (groupe `component-color`) n'est acceptable que si les styles diffèrent vraiment. Sinon, utiliser un jeton sémantique.
 - Changer une prop, une variante, une valeur par défaut ou un export : regarder la table « Versions » du README. Une rupture demande une entrée « Supprimé » ou « Modifié » au CHANGELOG, avec la ligne exacte « rechercher → remplacer ».
 - Un changement visible (couleur, taille, espacement) va dans la rubrique « Visuel » du CHANGELOG, et les captures de référence sont mises à jour exprès (`npm run visual:update`), jamais pour faire passer un test sans comprendre.

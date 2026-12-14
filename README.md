@@ -85,8 +85,12 @@ import { cn } from 'ui-kit/lib/cn'
 - Ombres : `shadow-sm`, `shadow-md`, `shadow-lg`, `shadow-lift`.
 - Densité, en variables : `h-(--control-height)`, `h-(--field-height)`.
 - Petits textes : `text-caption` (11 px : pastilles, touches), `text-label` (0,8 rem : intitulés en capitales), `text-dense` (13 px : tableaux). Plutôt que `text-[11px]`.
+- Titres, avec leur interligne : `text-subheading` (15 px : bloc dans une carte), `text-heading` (17 px : section, intertitre d'un volet), `text-title` (22 px : volet, modale, page de texte), `text-display` (32 px : titre de page). La police reste à choisir à côté (`font-display` ou `font-sans`). Plutôt que `text-[1.35rem]`.
+- Largeurs : `max-w-reading` (720 px), `max-w-page` (1080 px), `w-dialog` (440 px), `w-palette` (560 px).
+- Plans d'empilement : `z-(--z-raised)` (10), `z-(--z-sticky)` (20), `z-(--z-popover)` (30), `z-(--z-top)` (100). Un `<dialog>` ou un popover natif passe devant tout sans z-index.
+- Barre de progression sans valeur : `animate-progress` (utilisée par `Progress`).
 - Point de rupture des gabarits : `compact:` (sous 900 px) et `wide:` (900 px et plus). Plutôt que `max-[900px]:`.
-- Mode sombre : `dark:` (suit `data-theme="dark"`). À éviter dans les composants : les jetons basculent seuls.
+- Mode sombre : `dark:` (suit `data-theme="dark"`). À éviter dans les composants : les jetons basculent seuls. Sous Organic (clair seulement), `dark:` s'appliquerait quand même sous `data-theme="dark"` : ne pas l'y utiliser.
 - Lien d'évitement : `skip-link` (déjà posé par `AppShell` et `PageShell`).
 - Mouvement : `transition-control` (transitions courtes des contrôles), `pressable` (léger enfoncement à l'appui), `select-chevron`, `dialog-motion`. Avec « réduire les animations » sur l'ordinateur, plus d'échelle ni de déplacement : seuls de courts fondus restent.
 
@@ -103,6 +107,9 @@ La liste qui fait foi est [`contract.json`](contract.json) ; `npm run check:cont
 | Densité | `control-height`, `control-height-sm`, `field-height`, `control-weight`, `control-font-size`, `field-font-size`, `body-size`, `body-leading`. Au doigt (`pointer: coarse`), `base.css` passe contrôles et champs à 44 px et le texte des champs à 16 px. |
 | Ombres | `shadow-sm`, `shadow-md`, `shadow-lg`, `shadow-lift` |
 | Gabarits | `appbar-height`, `rail-width`, `inspector-width`, `statusbar-height` |
+| Échelle de texte (`base.css`) | `text-caption`, `text-label`, `text-dense`, `text-subheading`, `text-heading`, `text-title`, `text-display` |
+| Largeurs (`base.css`) | `container-reading`, `container-page`, `container-dialog`, `container-palette` |
+| Plans d'empilement (`base.css`) | `z-raised`, `z-sticky`, `z-popover`, `z-top` |
 | Mouvement (défauts dans `base.css`) | `duration-fast` (120 ms), `duration-base` (180 ms), `ease-standard`, `press-scale`, `enter-scale`, `enter-offset` |
 
 Les espacements sont ceux de Tailwind (pas de 4 px), communs aux deux styles. Un jeton propre à une app (`measure` pour les cotes de nestwright et Benchwright) reste dans cette app.
@@ -112,14 +119,16 @@ Les espacements sont ceux de Tailwind (pas de 4 px), communs aux deux styles. Un
 | Fichier | Exporte | Notes |
 |---|---|---|
 | `ui/button` | `Button`, `IconButton`, `buttonVariants` | variants shadcn : `default` (action principale), `outline` (par défaut), `secondary`, `ghost`, `destructive` (plein : la confirmation), `destructive-soft` (le bouton qui l'ouvre), `link` ; tailles `default`, `sm`, `lg`, `icon`, `icon-sm`, toutes tirées de `control-height`. Désactivé : état neutre `muted`. `IconButton` exige un `label`. |
-| `ui/segmented` | `Segmented` | choix exclusif court : groupe radio (flèches, Début, Fin), option choisie aux couleurs `segmented-active*` du style. Options désactivables, avec info-bulle et attributs `data-*`. |
+| `ui/segmented` | `Segmented` | `value`, `defaultValue`, `onValueChange` ; choix exclusif court : groupe radio (flèches, Début, Fin), option choisie aux couleurs `segmented-active*` du style. Options désactivables, avec info-bulle et attributs `data-*`. |
 | `ui/toolbar` | `Toolbar`, `ToolbarSeparator` | barre d'outils sur un dessin : `IconButton` avec `aria-pressed`, `Button variant="ghost" size="sm"` (bascule, menu), `Segmented`. Placement par `className`. |
-| `ui/tabs` | `TabList`, `TabPanel` | onglets d'un volet en colonnes égales : flèches, Début, Fin (activation automatique) ; l'onglet choisi a un filet `input`. Les panneaux restent à l'app, cachés par `hidden`. |
+| `ui/tabs` | `TabList`, `TabPanel` | `value`, `onValueChange` ; onglets d'un volet en colonnes égales : flèches, Début, Fin (activation automatique) ; l'onglet choisi a un filet `input`. Les panneaux restent à l'app, cachés par `hidden`. |
 | `ui/checkbox`, `ui/switch` | `Checkbox`, `Switch` | `Checkbox` : case native aux couleurs de l'app (`accent-color`). `Switch` : `role="switch"`, `checked` et `onCheckedChange`, cible de 44 px au doigt. |
 | `ui/popover` | `PopoverPanel`, `MenuLabel`, `MenuCheckboxItem`, `usePopoverDismiss` | panneau à divulgation sous un bouton (`aria-expanded`, vrais contrôles atteints par Tab) : surface `popover`, ombre `shadow-lg` ; Échap ou appui à côté le ferme. Le placement reste à l'app. |
 | `ui/command-palette` | `CommandPalette`, `commandMatches` | palette ⌘K sur `<dialog>` natif : combobox (↑ ↓, Entrée), recherche sans casse ni accents, groupes, indices et raccourcis ; ferme, rend le focus, puis lance la commande. Le raccourci reste à l'app. |
 | `ui/field` | `Field` | relie étiquette, aide et erreur au contrôle (`aria-describedby`, `aria-invalid`) ; l'erreur a une icône, un fond et un bord doublés. |
 | `ui/input`, `ui/select` | `Input`, `Select` | `Select` natif. |
+| `ui/slider` | `Slider` | curseur natif (`type="range"`) aux couleurs de l'app ; nom par `<label>` ou `aria-label`, valeur affichée dans un `<output>` voisin. |
+| `ui/progress` | `Progress` | barre fine : `value` (et `max`) ou, sans valeur, un segment qui glisse ; `label` en fait une `progressbar` nommée, sinon elle est décorative. |
 | `ui/pill` | `Pill`, `pillVariants` | tons `neutral`, `brand`, `success`, `caution`, `warning`, `destructive` (Badge chez shadcn). |
 | `ui/kbd` | `Kbd` | |
 | `ui/property-list` | `PropertyList`, `Property` | lignes libellé / valeur d'un objet choisi (`<dl>`) : filet `rule` entre les lignes, valeur à droite en chiffres tabulaires, `tone` `success`, `warning` ou `destructive` quand elle porte un verdict. |
@@ -127,7 +136,7 @@ Les espacements sont ceux de Tailwind (pas de 4 px), communs aux deux styles. Un
 | `ui/table` | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`, `DataTable` | chiffres tabulaires, colonnes `numeric` à droite ; `Unit` garde la casse d'une unité dans un en-tête en capitales. |
 | `ui/dialog` | `Dialog` | sur `<dialog>` natif : focus, Échap et fond inerte gérés par le navigateur ; le focus revient au déclencheur, même après un clic sur le voile. |
 | `ui/icon` | `Icon`, `iconNames` | icônes de nestwright, trait `icon-stroke` (Atelier 1,7, Organic 2,25) ; sinon Lucide au même trait. |
-| `shell/*` | `AppShell`, `AppBar`, `Rail`, `Inspector`, `StatusBar` | gabarit Atelier ; `Rail` accepte `renderLink` pour le `<Link>` d'Inertia. Sous 900 px, l'`Inspector` devient un tiroir replié au-dessus du rail (`defaultOpen` pour l'ouvrir au départ). |
+| `shell/*` | `AppShell`, `AppBar`, `Rail`, `Inspector`, `StatusBar` | gabarit Atelier ; `Rail` accepte `renderLink` pour le `<Link>` d'Inertia. `Inspector` : `value`, `defaultValue`, `onValueChange` (onglet choisi). Sous 900 px, l'`Inspector` devient un tiroir replié au-dessus du rail (`defaultOpen` pour l'ouvrir au départ). |
 | `page/page-shell` | `PageShell` | gabarit Page. |
 
 À venir : info-bulles, toasts.
@@ -142,6 +151,8 @@ Semver appliqué au design system. Tant qu'on est en `0.x`, une rupture fait mon
 | **Mineur** (correctif en 0.x) | nouveau jeton défini par tous les styles ; nouveau composant, prop facultative ou variante ; nouveau style |
 | **Correctif** | bug, accessibilité, valeur retouchée sans changer le sens du jeton ni passer sous un seuil de contraste |
 
+**Noms des rappels** : une valeur choisie s'appelle `value` / `defaultValue` / `onValueChange` (onglets, segmenté, inspecteur) ; un booléen `checked` / `onCheckedChange` ou `open` / `onOpenChange` ; une action `onSelect` (commande, entrée du rail). Un contrôle natif enveloppé (`Input`, `Select`, `Slider`, `Checkbox`) garde `onChange` du DOM.
+
 Un changement visible est noté dans la rubrique « Visuel » du [CHANGELOG](CHANGELOG.md), même quand c'est un correctif : il change toutes les apps.
 
 **Déprécier** (une version de délai) : un jeton garde son ancien nom en alias. `deprecated` de `contract.json` donne `{ "old": "new" }` ; chaque style déclare `--old: var(--new);` et, pour une couleur, `base.css` garde sa classe par `--color-old: var(--new);` dans `@theme inline` (`npm run check:contract` vérifie les trois) ; une prop ou un composant prend `/** @deprecated use X */`. Le CHANGELOG donne la ligne « rechercher → remplacer ».
@@ -154,7 +165,7 @@ Un changement visible est noté dans la rubrique « Visuel » du [CHANGELOG](CHA
 
 | Commande | Ce qu'elle vérifie |
 |---|---|
-| `npm run check` | typecheck strict + contrat + classes + contrastes, en quelques secondes. Lancée aussi par le hook pre-commit (`.githooks/`, à activer une fois par `npm run hooks`). |
+| `npm run check` | typecheck strict + contrat + classes + contrastes + tests de comportement (`npm test` : clavier, rappels et ARIA des composants, vitest et jsdom, dans `tests/`), en quelques secondes. Lancée aussi par le hook pre-commit (`.githooks/`, à activer une fois par `npm run hooks`). |
 | `npm run check:contract` | chaque style définit tous les jetons de [`contract.json`](contract.json), aucun jeton hors contrat, couleurs reliées par `@theme inline`, et dans `src/` ni couleur en dur, ni `dark:`, ni jeton inconnu. |
 | `npm run check:merge` | chaque liste de classes de `src/` passée dans `cn()` : aucune classe retirée par tailwind-merge (comme `font-[inherit]` pris pour une graisse à côté de `font-semibold`). |
 | `npm run check:contrast` | les paires de `contract.json` dans chaque style et chaque mode, et les accents d'`apps.json`. `--accent '#2e6e52' --style atelier` teste un accent avant de l'adopter. |

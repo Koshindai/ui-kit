@@ -16,6 +16,8 @@ import { Property, PropertyList } from '../src/ui/property-list'
 import { Segmented } from '../src/ui/segmented'
 import { Checkbox } from '../src/ui/checkbox'
 import { Switch } from '../src/ui/switch'
+import { Slider } from '../src/ui/slider'
+import { Progress } from '../src/ui/progress'
 import { TabList, TabPanel } from '../src/ui/tabs'
 import { MenuCheckboxItem, MenuLabel, PopoverPanel, usePopoverDismiss } from '../src/ui/popover'
 import { CommandPalette, type Command } from '../src/ui/command-palette'
@@ -194,7 +196,7 @@ function DemoTabs() {
   const [tab, setTab] = useState<string>('areas')
   return (
     <div className="w-full max-w-md overflow-hidden rounded-surface border border-border">
-      <TabList label="Panes" tabs={[...demoTabs]} value={tab} onChange={setTab} />
+      <TabList label="Panes" tabs={[...demoTabs]} value={tab} onValueChange={setTab} />
       {demoTabs.map((t) => (
         <TabPanel key={t.value} id={t.controls} labelledBy={t.id} hidden={t.value !== tab} className="p-3 text-sm text-muted-foreground">
           {t.label} pane
@@ -213,6 +215,8 @@ function DemoChoices() {
       <label className="inline-flex items-center gap-2 text-muted-foreground"><Checkbox disabled />Furniture</label>
       <span className="inline-flex items-center gap-2"><Switch id="demo-paint" checked={paint} onCheckedChange={setPaint} aria-labelledby="demo-paint-l" /><span id="demo-paint-l">Outside paint</span></span>
       <span className="inline-flex items-center gap-2 text-muted-foreground"><Switch checked={false} onCheckedChange={() => {}} disabled aria-label="Night" />Night</span>
+      <label className="inline-flex items-center gap-2">Hour<Slider className="w-36" min={6} max={20} step={0.25} defaultValue={14} /></label>
+      <span className="inline-flex w-40 items-center gap-2">Import<Progress label="Import" value={60} /></span>
     </div>
   )
 }
@@ -519,15 +523,15 @@ function Switcher(props: {
         >
           <b className="text-caption font-semibold uppercase tracking-[0.06em] text-muted-foreground">ui-kit demo</b>
           <Row label="Style">
-            <Segmented label="Style" value={props.style} onChange={props.onStyle}
+            <Segmented label="Style" value={props.style} onValueChange={props.onStyle}
               options={[{ value: 'atelier', label: 'Atelier' }, { value: 'organic', label: 'Organic' }]} />
           </Row>
           <Row label="Layout">
-            <Segmented label="Layout" value={props.layout} onChange={props.onLayout}
+            <Segmented label="Layout" value={props.layout} onValueChange={props.onLayout}
               options={[{ value: 'shell', label: 'Shell' }, { value: 'page', label: 'Page' }]} />
           </Row>
           <Row label="Mode">
-            <Segmented label="Mode" value={props.mode} onChange={props.onMode}
+            <Segmented label="Mode" value={props.mode} onValueChange={props.onMode}
               options={[{ value: 'system', label: 'System' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} />
           </Row>
           {props.style === 'organic' && props.mode !== 'light' ? (

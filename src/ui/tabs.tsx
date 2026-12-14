@@ -1,10 +1,11 @@
-import { useRef, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 'react'
+import { useId, useRef, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 'react'
 import { cn } from '../lib/cn'
 
 export interface TabItem<T extends string> {
   value: T
   label: ReactNode
-  /** Id du bouton de l'onglet (son panneau le cite dans `aria-labelledby`). */
+  /** Id du bouton de l'onglet (son panneau le cite dans `aria-labelledby`). Par défaut, un id
+      unique dérivé de `value`. */
   id?: string
   /** Id du panneau que l'onglet montre. */
   controls?: string
@@ -19,7 +20,9 @@ export interface TabListProps<T extends string> {
   label: string
   tabs: TabItem<T>[]
   value: T
-  onChange: (value: T) => void
+  onValueChange?: (value: T) => void
+  /** @deprecated 0.2.15 : `onValueChange` (retiré en 0.3.0). */
+  onChange?: (value: T) => void
   id?: string
   className?: string
 }
@@ -28,7 +31,9 @@ export interface TabListProps<T extends string> {
     Seul l'onglet choisi est dans l'ordre du clavier ; les flèches, Début et Fin changent d'onglet
     et le choisissent (activation automatique). L'app garde ses panneaux (`TabPanel`), pour
     qu'ils restent dans la page, cachés, quand d'autres éléments les citent. */
-export function TabList<T extends string>({ label, tabs, value, onChange, id, className }: TabListProps<T>) {
+export function TabList<T extends string>({ label, tabs, value, onValueChange, onChange, id, className }: TabListProps<T>) {
+  const base = useId()
+  const choose = (v: T) => (onValueChange ?? onChange)?.(v)
   const listRef = useRef<HTMLDivElement>(null)
   const enabled = tabs.filter((t) => t.disabled !== true)
   const tabStop = enabled.find((t) => t.value === value) ?? enabled[0]
@@ -46,7 +51,7 @@ export function TabList<T extends string>({ label, tabs, value, onChange, id, cl
     const target = enabled[next]
     if (!target) return
     e.preventDefault()
-    onChange(target.value)
+    choose(target.value)
     listRef.current?.querySelectorAll<HTMLButtonElement>('[role=tab]')[tabs.indexOf(target)]?.focus()
   }
 
@@ -66,14 +71,14 @@ export function TabList<T extends string>({ label, tabs, value, onChange, id, cl
             key={t.value}
             type="button"
             role="tab"
-            id={t.id}
+            id={t.id ?? `${base}-${t.value}`}
             aria-controls={t.controls}
             aria-selected={selected}
             tabIndex={t === tabStop ? 0 : -1}
             disabled={t.disabled}
             title={t.title}
             {...t.data}
-            onClick={() => onChange(t.value)}
+            onClick={() => choose(t.value)}
             className={cn(
               /* m-0, border-0, bg-transparent, [font-family:inherit] : sans le reset de Tailwind (preflight), le bouton garderait le style du navigateur. */
               'transition-control m-0 min-h-(--control-height) min-w-0 cursor-pointer select-none hyphens-auto text-balance rounded-control border-0 bg-transparent px-1 py-1 [font-family:inherit] text-sm font-semibold leading-tight text-muted-foreground',

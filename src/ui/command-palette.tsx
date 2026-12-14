@@ -22,6 +22,17 @@ const plain = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').t
 export const commandMatches = (command: Pick<Command, 'label' | 'hint'>, query: string): boolean =>
   plain(`${command.label} ${command.hint ?? ''}`).includes(plain(query.trim()))
 
+/** Commandes visibles regroupées : un groupe ARIA (nommé par son titre) par suite de commandes du même groupe. */
+const sections = (shown: Command[]): { group: string | undefined; items: { c: Command; i: number }[] }[] => {
+  const out: { group: string | undefined; items: { c: Command; i: number }[] }[] = []
+  shown.forEach((c, i) => {
+    const last = out.at(-1)
+    if (last && last.group === c.group) last.items.push({ c, i })
+    else out.push({ group: c.group, items: [{ c, i }] })
+  })
+  return out
+}
+
 export interface CommandPaletteProps {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -107,7 +118,7 @@ export function CommandPalette({ open, onOpenChange, commands, label, inputLabel
         if (e.key === 'Escape') e.stopPropagation()
       }}
       className={cn(
-        'm-auto mt-[72px] w-[560px] max-w-[calc(100%-24px)] overflow-hidden rounded-overlay border border-(--card-border) bg-popover p-0 text-popover-foreground shadow-lift dialog-motion',
+        'm-auto mt-[72px] w-palette max-w-[calc(100%-24px)] overflow-hidden rounded-overlay border border-(--card-border) bg-popover p-0 text-popover-foreground shadow-lift dialog-motion',
         className
       )}
     >
@@ -133,22 +144,25 @@ export function CommandPalette({ open, onOpenChange, commands, label, inputLabel
       </div>
       <div id={listId} role="listbox" aria-label={label} className="max-h-[380px] overflow-auto p-1.5">
         {shown.length === 0 && empty ? <p className="m-0 px-2.5 py-3 text-muted-foreground">{empty(query)}</p> : null}
-        {shown.map((c, i) => (
-          <div key={c.id} role="presentation">
-            {c.group && c.group !== shown[i - 1]?.group ? <MenuLabel role="presentation">{c.group}</MenuLabel> : null}
-            <div
-              id={`${listId}-${c.id}`}
-              ref={i === current ? activeOption : undefined}
-              role="option"
-              aria-selected={i === current}
-              onMouseMove={() => setActive(i)}
-              onClick={() => run(c)}
-              className="flex min-h-8 cursor-pointer items-center gap-2.5 rounded-control px-2.5 pointer-coarse:min-h-11 aria-selected:bg-primary-soft aria-selected:font-semibold aria-selected:text-primary-ink"
-            >
-              <span className="min-w-0 truncate">{c.label}</span>
-              {c.hint ? <span className="shrink-0 text-caption font-normal text-muted-foreground">{c.hint}</span> : null}
-              {c.shortcut ? <Kbd className="ml-auto">{c.shortcut}</Kbd> : null}
-            </div>
+        {sections(shown).map((s, k) => (
+          <div key={k} role={s.group ? 'group' : 'presentation'} aria-labelledby={s.group ? `${listId}-g${k}` : undefined}>
+            {s.group ? <MenuLabel id={`${listId}-g${k}`} role="presentation">{s.group}</MenuLabel> : null}
+            {s.items.map(({ c, i }) => (
+              <div
+                key={c.id}
+                id={`${listId}-${c.id}`}
+                ref={i === current ? activeOption : undefined}
+                role="option"
+                aria-selected={i === current}
+                onMouseMove={() => setActive(i)}
+                onClick={() => run(c)}
+                className="flex min-h-8 cursor-pointer items-center gap-2.5 rounded-control px-2.5 pointer-coarse:min-h-11 aria-selected:bg-primary-soft aria-selected:font-semibold aria-selected:text-primary-ink"
+              >
+                <span className="min-w-0 truncate">{c.label}</span>
+                {c.hint ? <span className="shrink-0 text-caption font-normal text-muted-foreground">{c.hint}</span> : null}
+                {c.shortcut ? <Kbd className="ml-auto">{c.shortcut}</Kbd> : null}
+              </div>
+            ))}
           </div>
         ))}
       </div>

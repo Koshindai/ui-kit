@@ -17,6 +17,8 @@ export interface SegmentedProps<T extends string> {
   options: SegmentedOption<T>[]
   value?: T
   defaultValue?: T
+  onValueChange?: (value: T) => void
+  /** @deprecated 0.2.15 : `onValueChange` (retiré en 0.3.0). */
   onChange?: (value: T) => void
   /** Désactive tout le groupe (contenu pas encore prêt). */
   disabled?: boolean
@@ -36,7 +38,7 @@ const optionRadius = 'rounded-[max(0px,calc(var(--radius-control)-2px))]'
     avec un filet (`--segmented-active-edge`, 3:1) ou un aplat franc pour que l'état ne repose pas sur une nuance de fond ;
     avant la première mesure, l'option choisie porte elle-même le fond.
     Sans option choisie (valeur hors liste), la première option active reste joignable au clavier. */
-export function Segmented<T extends string>({ label, options, value, defaultValue, onChange, disabled = false, id, className }: SegmentedProps<T>) {
+export function Segmented<T extends string>({ label, options, value, defaultValue, onValueChange, onChange, disabled = false, id, className }: SegmentedProps<T>) {
   const [inner, setInner] = useState<T | undefined>(defaultValue ?? options[0]?.value)
   const current = value ?? inner
   const groupRef = useRef<HTMLDivElement>(null)
@@ -62,9 +64,10 @@ export function Segmented<T extends string>({ label, options, value, defaultValu
     return () => ro.disconnect()
   }, [current, optionsKey])
 
+  const change = onValueChange ?? onChange
   const select = (v: T) => {
     setInner(v)
-    onChange?.(v)
+    change?.(v)
   }
 
   const off = (o: SegmentedOption<T>) => disabled || o.disabled === true

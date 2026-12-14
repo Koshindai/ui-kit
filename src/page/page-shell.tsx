@@ -23,7 +23,7 @@ export interface PageShellProps {
   la fond dans la page (comme la barre de cagnotte).
 */
 const headerClass = cn(
-  'sticky top-0 z-20 border-b border-(--card-border) bg-background/80 backdrop-blur-md backdrop-saturate-150',
+  'sticky top-0 z-(--z-sticky) border-b border-(--card-border) bg-background/80 backdrop-blur-md backdrop-saturate-150',
   "after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-4 after:bg-linear-to-b after:from-background/80 after:to-transparent after:content-['']"
 )
 
@@ -50,7 +50,7 @@ export function PageShell({ brand, nav, actions, width = 'wide', skipLabel = 'Al
     <div className="flex min-h-dvh flex-col">
       <a className="skip-link" href="#main">{skipLabel}</a>
       <header className={headerClass}>
-        <div className="mx-auto flex h-(--appbar-height) max-w-[1080px] items-center gap-4 px-4 max-sm:gap-2">
+        <div className="mx-auto flex h-(--appbar-height) max-w-page items-center gap-4 px-4 max-sm:gap-2">
           <div className="flex shrink-0 items-center gap-2">{brand}</div>
           {nav ? (
             <nav aria-label={navLabel} className={navClass}>
@@ -65,7 +65,7 @@ export function PageShell({ brand, nav, actions, width = 'wide', skipLabel = 'Al
         tabIndex={-1}
         className={cn(
           'mx-auto flex w-full flex-1 flex-col gap-5 px-4 py-6 outline-none motion-safe:transition-[opacity,translate] motion-safe:duration-(--duration-base) motion-safe:ease-(--ease-standard) motion-safe:starting:translate-y-1.5 motion-safe:starting:opacity-0',
-          width === 'reading' ? 'max-w-[720px]' : 'max-w-[1080px]',
+          width === 'reading' ? 'max-w-reading' : 'max-w-page',
           className
         )}
       >

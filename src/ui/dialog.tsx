@@ -49,12 +49,12 @@ export function Dialog({ open, onOpenChange, title, description, footer, childre
         if (e.target === e.currentTarget) onOpenChange(false)
       }}
       className={cn(
-        'm-auto mt-[72px] w-[440px] max-w-[calc(100%-24px)] overflow-hidden rounded-overlay border border-(--card-border) bg-popover p-0 text-popover-foreground shadow-lift dialog-motion',
+        'm-auto mt-[72px] w-dialog max-w-[calc(100%-24px)] overflow-hidden rounded-overlay border border-(--card-border) bg-popover p-0 text-popover-foreground shadow-lift dialog-motion',
         className
       )}
     >
       <div className="px-4.5 pt-4">
-        <h2 id={titleId} className="m-0 text-[1.2rem] leading-tight">
+        <h2 id={titleId} className="m-0 text-title">
           {title}
         </h2>
       </div>
